@@ -179,3 +179,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+@keyframes nav-slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+.nav-bar { animation: nav-slide 1s ease-in-out infinite; }

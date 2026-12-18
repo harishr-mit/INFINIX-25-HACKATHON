@@ -1,3 +1,4 @@
+import { SubmitBtn } from "@/components/submit-btn";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
@@ -51,7 +52,7 @@ export default async function Log() {
             <div className="flex items-center justify-between">
               <span>{r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline">{r.title}</a> : r.title}
                 <span className="ml-2 text-muted-foreground">{[r.platform, (r.topics as unknown as { name: string } | null)?.name, r.difficulty].filter(Boolean).join(" · ")}</span></span>
-              <span className="flex items-center gap-3 text-muted-foreground">{fmtDate(r.solved_at)}<ConfirmForm action={deleteSolve} message={`Delete "${r.title}" from your log?`}><input type="hidden" name="id" value={r.id} /><button className="grid size-8 place-items-center rounded-md text-base hover:bg-red-500/15 hover:text-red-400" aria-label={`Delete ${r.title}`} title="Delete">✕</button></ConfirmForm></span>
+              <span className="flex items-center gap-3 text-muted-foreground">{fmtDate(r.solved_at)}<ConfirmForm action={deleteSolve} message={`Delete "${r.title}" from your log?`}><input type="hidden" name="id" value={r.id} /><SubmitBtn className="grid size-8 place-items-center rounded-md text-base hover:bg-red-500/15 hover:text-red-400" aria-label={`Delete ${r.title}`} title="Delete">✕</SubmitBtn></ConfirmForm></span>
             </div>
             <EditBox>
               <form action={updateSolve} className="grid gap-2 sm:grid-cols-2">

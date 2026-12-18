@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { loadActivity } from "@/lib/analytics/load";
 import { progress, type Goal } from "@/lib/analytics/goals";
 import { dayKey, lastDays, streaks } from "@/lib/analytics/streak";
+import { SubmitBtn } from "@/components/submit-btn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
@@ -21,14 +22,14 @@ function Check({ action, id, done, label }: { action: (fd: FormData) => Promise<
   return (
     <form action={action}>
       <input type="hidden" name="id" value={id} /><input type="hidden" name="done" value={String(done)} />
-      <button type="submit" className={`flex items-center gap-2 text-left text-sm ${done ? "text-muted-foreground line-through" : ""}`}>
+      <SubmitBtn type="submit" className={`flex items-center gap-2 text-left text-sm ${done ? "text-muted-foreground line-through" : ""}`}>
         <span className={`grid size-4 place-items-center rounded border ${done ? "border-green-500 bg-green-500 text-black" : ""}`}>{done ? "✓" : ""}</span>{label}
-      </button>
+      </SubmitBtn>
     </form>
   );
 }
 const Del = ({ action, id }: { action: (fd: FormData) => Promise<void>; id: number }) => (
-  <ConfirmForm action={action} message="Delete this? This cannot be undone."><input type="hidden" name="id" value={id} /><button className="grid size-8 place-items-center rounded-md text-sm text-muted-foreground hover:bg-red-500/15 hover:text-red-400" aria-label="delete" title="Delete">✕</button></ConfirmForm>
+  <ConfirmForm action={action} message="Delete this? This cannot be undone."><input type="hidden" name="id" value={id} /><SubmitBtn className="grid size-8 place-items-center rounded-md text-sm text-muted-foreground hover:bg-red-500/15 hover:text-red-400" aria-label="delete" title="Delete">✕</SubmitBtn></ConfirmForm>
 );
 
 export default async function Goals() {

@@ -20,15 +20,17 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
   const sb = createClient();
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setMsg("");
+    setBusy(true);
     const { error } = mode === "in"
       ? await sb.auth.signInWithPassword({ email, password })
       : await sb.auth.signUp({ email, password, options: { data: { full_name: name } } });
-    if (error) return setMsg(error.message);
+    if (error) { setBusy(false); return setMsg(error.message); }
     router.push(mode === "up" ? "/profile" : "/dashboard");
     router.refresh();
   }
@@ -56,7 +58,7 @@ export default function Login() {
         {mode === "up" && <label className="block space-y-1 text-sm"><span className="text-muted-foreground">Full name</span><Input value={name} onChange={(e) => setName(e.target.value)} required autoComplete="name" /></label>}
         <label className="block space-y-1 text-sm"><span className="text-muted-foreground">Email</span><Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" /></label>
         <label className="block space-y-1 text-sm"><span className="text-muted-foreground">Password <span className="text-xs">(at least 6 characters)</span></span><Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required autoComplete={mode === "in" ? "current-password" : "new-password"} /></label>
-        <Button type="submit" className="w-full">{mode === "in" ? "Sign in" : "Sign up"}</Button>
+        <Button type="submit" className="w-full" disabled={busy}>{busy ? "Please wait…" : mode === "in" ? "Sign in" : "Sign up"}</Button>
       </form>
       <Button variant="outline" className="w-full" onClick={google}>Continue with Google</Button>
       {msg && <p role="alert" className="text-sm text-red-400">{msg}</p>}

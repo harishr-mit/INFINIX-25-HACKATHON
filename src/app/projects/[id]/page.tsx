@@ -1,3 +1,4 @@
+import { SubmitBtn } from "@/components/submit-btn";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
@@ -88,14 +89,14 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
                 <li key={m.id} className="space-y-1 px-4 py-2">
                   <div className="flex items-center justify-between gap-2">
                     <form action={toggleMilestone}>{hidden("id", m.id)}{hidden("done", String(m.done))}
-                      <button className={`flex min-h-9 items-center gap-3 rounded-md text-left text-sm hover:text-primary ${m.done ? "text-muted-foreground line-through" : ""}`} aria-label={`${m.done ? "Mark not done" : "Mark done"}: ${m.title}`}>
+                      <SubmitBtn className={`flex min-h-9 items-center gap-3 rounded-md text-left text-sm hover:text-primary ${m.done ? "text-muted-foreground line-through" : ""}`} aria-label={`${m.done ? "Mark not done" : "Mark done"}: ${m.title}`}>
                         <span className={`grid size-5 shrink-0 place-items-center rounded border ${m.done ? "border-green-500 bg-green-500 text-black" : "border-muted-foreground"}`}>{m.done ? "✓" : ""}</span>
                         <span>{m.title}</span>
-                      </button>
+                      </SubmitBtn>
                     </form>
                     <div className="flex shrink-0 items-center gap-2">
                       {m.due && <span className={`text-xs ${overdue ? "font-medium text-amber-400" : "text-muted-foreground"}`}>{overdue && "Overdue: "}Due {fmtDate(m.due)}</span>}
-                      <form action={deleteMilestone}>{hidden("id", m.id)}<button className={xBtn} aria-label={`Delete milestone: ${m.title}`}>✕</button></form>
+                      <form action={deleteMilestone}>{hidden("id", m.id)}<SubmitBtn className={xBtn} aria-label={`Delete milestone: ${m.title}`}>✕</SubmitBtn></form>
                     </div>
                   </div>
                   <EditBox>

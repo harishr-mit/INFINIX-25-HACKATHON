@@ -1,3 +1,4 @@
+import { SubmitBtn } from "@/components/submit-btn";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -40,7 +41,7 @@ export default async function Experience({ params }: { params: Promise<{ id: str
 
       <div className="flex flex-wrap gap-4">
         <EditBox><form action={updateExperience} className="grid gap-3 sm:grid-cols-2">{hidden}<ExperienceFields e={e} /><Button type="submit" className="sm:col-span-2">Save changes</Button></form></EditBox>
-        <ConfirmForm action={deleteExperience} message="Delete this interview, its feedback and your notes? This cannot be undone.">{hidden}<button className="text-xs text-muted-foreground underline hover:text-red-400">Delete interview</button></ConfirmForm>
+        <ConfirmForm action={deleteExperience} message="Delete this interview, its feedback and your notes? This cannot be undone.">{hidden}<SubmitBtn className="text-xs text-muted-foreground underline hover:text-red-400">Delete interview</SubmitBtn></ConfirmForm>
       </div>
 
       <section className="space-y-3 rounded-xl border p-5">
