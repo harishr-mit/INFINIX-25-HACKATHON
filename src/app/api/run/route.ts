@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   if (mode === "run") {
     const stdin = typeof input === "string" && input.trim() ? input : problem.sample_input;
     const r = await runner.run(language as Lang, code, stdin);
-    return NextResponse.json({ ...r, expected: input ? undefined : problem.sample_output });
+    return NextResponse.json({ ...r, expected: stdin.trim() === problem.sample_input.trim() ? problem.sample_output : undefined });
   }
 
   // Submit: hidden tests are read with the service role (no client access); all cases go in ONE run (first line = T)

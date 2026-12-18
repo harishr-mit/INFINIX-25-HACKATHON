@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { solvedIds } from "@/lib/dsa";
 import { Progress } from "@/components/ui/progress";
+import { PracticeTabs } from "@/components/practice-tabs";
 
 export default async function Dsa() {
   const sb = await createClient();
@@ -15,8 +16,9 @@ export default async function Dsa() {
   const total = problems?.length ?? 0;
   return (
     <div className="max-w-3xl space-y-4">
-      <h1 className="text-2xl font-semibold">DSA</h1>
-      <p className="text-sm text-muted-foreground">{solved.size}/{total} built-in problems solved · {manual?.length ?? 0} logged from other platforms</p>
+      <h1 className="text-2xl font-semibold">DSA practice</h1>
+      <PracticeTabs active="roadmap" />
+      <p className="text-sm text-muted-foreground">Pick a topic to see its problem roadmap, then solve in the built-in editor. {solved.size}/{total} built-in problems solved · {manual?.length ?? 0} logged from other platforms</p>
       <div className="space-y-2">
         {topics?.map((t) => {
           const ps = problems?.filter((p) => p.topic_id === t.id) ?? [];

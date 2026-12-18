@@ -29,7 +29,13 @@ async function ensureUser(name: string, email: string) {
 }
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, ".").replace(/^\.|\.$/g, "");
 
-const topics = ok(await sb.from("topics").select("id, slug").eq("area", "dsa"), "topics");
+const topics = ok(await sb.from("topics").select("id, slug, name").eq("area", "dsa"), "topics");
+// believable logged solves: title, topic (by name), real difficulty
+const LOGGED = [
+  { title: "Two Sum", topic: "Hashing", difficulty: "easy" }, { title: "3Sum", topic: "Arrays", difficulty: "medium" }, { title: "Merge Intervals", topic: "Arrays", difficulty: "medium" },
+  { title: "LRU Cache", topic: "Hashing", difficulty: "hard" }, { title: "Word Break", topic: "Dynamic Programming", difficulty: "medium" }, { title: "Valid Parentheses", topic: "Stacks & Queues", difficulty: "easy" },
+  { title: "Trapping Rain Water", topic: "Arrays", difficulty: "hard" }, { title: "Search Insert Position", topic: "Binary Search", difficulty: "easy" },
+];
 const problems = ok(await sb.from("problems").select("id, topic_id, difficulty"), "problems");
 const ids: string[] = [];
 
@@ -58,9 +64,11 @@ for (const s of students) {
       subs.push({ user_id: id, problem_id: p.id, language: pick(["python", "python", "java", "cpp", "javascript"]), code: "# demo data",
         status: rnd() < chance ? "accepted" : pick(["wrong", "wrong", "error", "tle"]), created_at: t.toISOString() });
     }
-    if (rnd() < 0.35) manual.push({ user_id: id, title: pick(["Two Sum", "3Sum", "Merge Intervals", "LRU Cache", "Word Break", "Valid Parentheses", "Trapping Rain Water"]),
-      platform: pick(["LeetCode", "GeeksforGeeks", "Codeforces"]), topic_id: pick(topics).id, difficulty: pick(["easy", "medium", "hard"]),
-      solved_at: new Date(Date.now() - d * 86400000).toISOString() });
+    if (rnd() < 0.35) {
+      const m = pick(LOGGED), platform = pick(["LeetCode", "LeetCode", "GeeksforGeeks", "Codeforces"]);
+      rnd(); rnd(); // keep the random sequence (and so every demo number) identical to earlier seeds
+      manual.push({ user_id: id, title: m.title, platform, topic_id: topics.find((t) => t.name === m.topic)?.id ?? null, difficulty: m.difficulty, solved_at: new Date(Date.now() - d * 86400000).toISOString() });
+    }
   }
   if (subs.length) ok(await sb.from("submissions").insert(subs), "submissions");
   if (manual.length) ok(await sb.from("manual_solves").insert(manual), "manual_solves");
@@ -128,11 +136,11 @@ const daysAgo = (n: number) => new Date(Date.now() - n * 86400000).toISOString()
 const inDays = (n: number) => new Date(Date.now() + n * 86400000).toLocaleDateString("en-CA");
 const arrays = topics.find((t) => t.slug === "arrays")!.id;
 const PROJECTS = [
-  { title: "Campus Placement Tracker", description: "Full-stack web app to track placement drives.", tech_stack: ["React", "Node.js", "MongoDB"], status: "completed" },
-  { title: "Expense Splitter", description: "Split group expenses and settle up.", tech_stack: ["Next.js", "Supabase", "Tailwind"], status: "active" },
-  { title: "Chess Engine", description: "Minimax with alpha-beta pruning.", tech_stack: ["C++", "Python"], status: "active" },
+  { title: "Campus Placement Tracker", description: "Full-stack web app to track placement drives.", tech_stack: ["React", "Node.js", "MongoDB"], status: "completed", repo: "expressjs/express" },
+  { title: "Expense Splitter", description: "Split group expenses and settle up.", tech_stack: ["Next.js", "Supabase", "Tailwind"], status: "active", repo: "vercel/next-learn" },
+  { title: "Chess Engine", description: "Minimax with alpha-beta pruning.", tech_stack: ["C++", "Python"], status: "active", repo: "official-stockfish/Stockfish" },
   { title: "Smart Attendance", description: "Face recognition attendance system.", tech_stack: ["Python", "OpenCV", "Flask"], status: "idea" },
-  { title: "Portfolio Website", description: "Personal portfolio with blog.", tech_stack: ["HTML", "CSS", "JavaScript"], status: "completed" },
+  { title: "Portfolio Website", description: "Personal portfolio with blog.", tech_stack: ["HTML", "CSS", "JavaScript"], status: "completed", repo: "bchiang7/v4" },
 ];
 for (const [si, s] of students.entries()) {
   const id = ids[si];
@@ -152,9 +160,20 @@ for (const [si, s] of students.entries()) {
   ]), "planner");
   for (let k = 0; k < 1 + (si % 2); k++) {
     const pr = PROJECTS[(si + k * 2) % PROJECTS.length];
-    const created = ok(await sb.from("projects").insert({ user_id: id, ...pr, github_url: `https://github.com/${slug(s.name)}/${slug(pr.title)}` }).select("id").single(), "project");
+    const { repo, ...prRow } = pr as typeof pr & { repo?: string }; // demo repos are real public ones (placeholders) so Browse code works; "idea" projects have none
+    const created = ok(await sb.from("projects").insert({ user_id: id, ...prRow, github_url: repo ? `https://github.com/${repo}` : null }).select("id").single(), "project");
     ok(await sb.from("project_milestones").insert(["Design & plan", "Core features", "Testing", "Deploy"].map((title, i) => ({ project_id: created.id, title, done: pr.status === "completed" || i < (pr.status === "idea" ? 0 : 1 + (si % 3)), due: inDays(i * 5 - 5) }))), "milestones");
   }
+}
+
+// ---- notifications: a few per student (first one unread-heavy for the main demo student)
+const hoursAgo = (n: number) => new Date(Date.now() - n * 3600000).toISOString();
+for (const [si] of students.entries()) {
+  ok(await sb.from("notifications").insert([
+    { user_id: ids[si], title: "Interview scheduled", body: "Your mock interview was scheduled by an interviewer. Check the time and meeting link.", link: "/interviews", read: false, created_at: hoursAgo(3) },
+    { user_id: ids[si], title: "Goal almost done", body: "You are close to finishing a goal. Open Goals & planner to see what is left.", link: "/goals", read: false, created_at: hoursAgo(20) },
+    { user_id: ids[si], title: "Welcome to PlacePrep", body: "Start with the Dashboard: it shows your weakest topics and what to practise next.", link: "/dashboard", read: true, created_at: hoursAgo(120) },
+  ]), "notifications");
 }
 
 // demo admin login for the live demo: admin@placeprep.demo

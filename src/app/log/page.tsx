@@ -4,7 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Importer } from "./importer";
 import { EditBox } from "@/components/edit-box";
-import { updateSolve } from "./actions";
+import { deleteSolve, updateSolve } from "./actions";
+import { ConfirmForm } from "@/components/confirm-form";
+import { PracticeTabs } from "@/components/practice-tabs";
+import { fmtDate } from "@/lib/format";
 
 async function add(fd: FormData) {
   "use server";
@@ -30,8 +33,9 @@ export default async function Log() {
   ]);
   return (
     <div className="max-w-3xl space-y-4">
-      <h1 className="text-2xl font-semibold">Problem log</h1>
-      <p className="text-sm text-muted-foreground">Log problems you solved on LeetCode, GFG, Codeforces and other sites.</p>
+      <h1 className="text-2xl font-semibold">DSA practice</h1>
+      <PracticeTabs active="log" />
+      <p className="text-sm text-muted-foreground">Solved problems on LeetCode, GFG, Codeforces or other sites? Add them here (one by one or from a CSV) so your dashboard counts them too.</p>
       <Importer />
       <form action={add} className="grid gap-2 sm:grid-cols-2">
         <Input name="title" placeholder="Problem title" required className="sm:col-span-2" />
@@ -47,7 +51,7 @@ export default async function Log() {
             <div className="flex items-center justify-between">
               <span>{r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline">{r.title}</a> : r.title}
                 <span className="ml-2 text-muted-foreground">{[r.platform, (r.topics as unknown as { name: string } | null)?.name, r.difficulty].filter(Boolean).join(" · ")}</span></span>
-              <span className="text-muted-foreground">{new Date(r.solved_at).toLocaleDateString()}</span>
+              <span className="flex items-center gap-3 text-muted-foreground">{fmtDate(r.solved_at)}<ConfirmForm action={deleteSolve} message={`Delete "${r.title}" from your log?`}><input type="hidden" name="id" value={r.id} /><button className="grid size-8 place-items-center rounded-md text-base hover:bg-red-500/15 hover:text-red-400" aria-label={`Delete ${r.title}`} title="Delete">✕</button></ConfirmForm></span>
             </div>
             <EditBox>
               <form action={updateSolve} className="grid gap-2 sm:grid-cols-2">

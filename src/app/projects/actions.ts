@@ -1,5 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 async function me() {
@@ -9,7 +10,7 @@ async function me() {
   return { sb, user };
 }
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
-const done = () => revalidatePath("/projects");
+const done = () => revalidatePath("/projects", "layout"); // list + detail + code routes
 const httpOrNull = (u: string) => (/^https?:\/\//i.test(u) ? u : null);
 
 export async function addProject(fd: FormData) {
@@ -49,6 +50,7 @@ export async function deleteProject(fd: FormData) {
   const { sb } = await me();
   await sb.from("projects").delete().eq("id", Number(fd.get("id")));
   done();
+  redirect("/projects");
 }
 export async function addMilestone(fd: FormData) {
   const { sb } = await me();

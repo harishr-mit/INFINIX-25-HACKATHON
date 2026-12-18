@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { EditBox } from "@/components/edit-box";
+import { fmtDateTime } from "@/lib/format";
 import { acceptRequest, cancelRequest, rateInterviewer, submitScore, updateRequest } from "../actions";
 
 export default async function InterviewPage({ params }: { params: Promise<{ id: string }> }) {
@@ -44,7 +45,7 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
         <dt className="text-muted-foreground">Topics</dt><dd>{r.topics?.join(", ") || "any"}</dd>
         <dt className="text-muted-foreground">Preferred slots</dt><dd>{r.preferred_slots || "—"}</dd>
         <dt className="text-muted-foreground">Interviewer</dt><dd>{interviewer?.full_name ?? "not assigned yet"}</dd>
-        {r.scheduled_at && <><dt className="text-muted-foreground">When</dt><dd>{new Date(r.scheduled_at).toLocaleString()}</dd></>}
+        {r.scheduled_at && <><dt className="text-muted-foreground">When</dt><dd>{fmtDateTime(r.scheduled_at)}</dd></>}
         {r.meet_link && <><dt className="text-muted-foreground">Meeting link</dt><dd><a href={r.meet_link} target="_blank" rel="noreferrer" className="underline">{r.meet_link}</a></dd></>}
       </dl>
 
@@ -64,7 +65,7 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
           <input type="hidden" name="id" value={id} />
           {RUBRIC.map(([k, label]) => (
             <label key={k} className="flex items-center justify-between text-sm">{label}
-              <select name={k} defaultValue="3" className={sel}>{[1, 2, 3, 4, 5].map((n) => <option key={n}>{n}</option>)}</select>
+              <select name={k} defaultValue="" required className={sel}><option value="" disabled>Pick 1-5</option>{[1, 2, 3, 4, 5].map((n) => <option key={n}>{n}</option>)}</select>
             </label>
           ))}
           <div className="space-y-1 text-sm">

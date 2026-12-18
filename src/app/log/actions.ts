@@ -18,3 +18,11 @@ export async function updateSolve(fd: FormData) {
   }).eq("id", Number(fd.get("id"))).eq("user_id", user.id);
   ["/log", "/dashboard", "/dsa"].forEach((p) => revalidatePath(p));
 }
+
+export async function deleteSolve(fd: FormData) {
+  const sb = await createClient();
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) return;
+  await sb.from("manual_solves").delete().eq("id", Number(fd.get("id"))).eq("user_id", user.id);
+  ["/log", "/dashboard", "/dsa"].forEach((p) => revalidatePath(p));
+}

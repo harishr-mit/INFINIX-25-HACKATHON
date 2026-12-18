@@ -75,7 +75,17 @@ export default async function Code({ params }: { params: Promise<{ id: string; p
 
       <div className={info ? "grid gap-6 lg:grid-cols-[1fr_16rem]" : ""}>
         <div className="min-w-0 space-y-4">
-      {"error" in r && <p className="rounded-lg border p-4 text-sm text-muted-foreground">{r.error}</p>}
+      {"error" in r && (
+        <div className="space-y-3 rounded-lg border p-5 text-sm">
+          <p className="font-medium">We couldn&apos;t load this repository.</p>
+          <p className="text-muted-foreground">{r.error} Check that the GitHub link on the project is correct and the repository is public.</p>
+          <div className="flex flex-wrap gap-2">
+            <Link href={`/projects/${id}?tab=overview`} className="rounded-md border px-3 py-2 hover:bg-muted">Fix the GitHub link</Link>
+            <a href={`https://github.com/${gh.owner}/${gh.repo}`} target="_blank" rel="noreferrer" className="rounded-md border px-3 py-2 hover:bg-muted">Open on GitHub ↗</a>
+            <Link href={`/projects/${id}`} className="rounded-md border px-3 py-2 hover:bg-muted">← Back to project</Link>
+          </div>
+        </div>
+      )}
 
       {"dir" in r && (
         <ul className="divide-y rounded-lg border text-sm">

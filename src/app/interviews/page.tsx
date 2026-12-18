@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { applyInterviewer, requestInterview } from "./actions";
+import { fmtDateTime } from "@/lib/format";
 
 type Req = { id: number; student_id: string; interviewer_id: string | null; type: string; topics: string[]; preferred_slots: string | null; status: string; scheduled_at: string | null; created_at: string };
 
@@ -27,7 +28,7 @@ export default async function Interviews() {
     <Link key={r.id} href={`/interviews/${r.id}`} className="flex items-center justify-between rounded-lg border p-3 hover:bg-muted/40">
       <div>
         <div className="font-medium">{TYPES[r.type]} <span className="font-normal text-muted-foreground">· {who}</span></div>
-        <div className="text-sm text-muted-foreground">{r.topics?.join(", ") || "any topics"}{r.scheduled_at ? ` · ${new Date(r.scheduled_at).toLocaleString()}` : r.preferred_slots ? ` · prefers: ${r.preferred_slots}` : ""}</div>
+        <div className="text-sm text-muted-foreground">{r.topics?.join(", ") || "any topics"}{r.scheduled_at ? ` · ${fmtDateTime(r.scheduled_at)}` : r.preferred_slots ? ` · prefers: ${r.preferred_slots}` : ""}</div>
       </div>
       <Badge variant="outline">{STATUS_LABEL[r.status]}</Badge>
     </Link>
@@ -35,7 +36,7 @@ export default async function Interviews() {
   const sel = "rounded-md border bg-background px-2 py-2 text-sm";
   return (
     <div className="max-w-3xl space-y-8">
-      <h1 className="text-2xl font-semibold">Mock interviews</h1>
+      <div><h1 className="text-2xl font-semibold">Mock interviews</h1><p className="text-sm text-muted-foreground">Practise with a real person: post a request, an approved interviewer picks it up and schedules a call, then scores you on a rubric.</p></div>
 
       <section className="space-y-3">
         <h2 className="text-lg font-medium">Request an interview</h2>

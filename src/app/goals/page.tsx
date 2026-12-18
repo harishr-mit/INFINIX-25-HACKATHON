@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { EditBox } from "@/components/edit-box";
+import { ConfirmForm } from "@/components/confirm-form";
+import { fmtDate } from "@/lib/format";
 import { addGoal, addTask, deleteGoal, deleteTask, generatePlan, toggleGoal, toggleTask, updateGoal, updateTask } from "./actions";
 
 const sel = "rounded-md border bg-background px-2 py-2 text-sm";
@@ -22,7 +24,7 @@ function Check({ action, id, done, label }: { action: (fd: FormData) => Promise<
   );
 }
 const Del = ({ action, id }: { action: (fd: FormData) => Promise<void>; id: number }) => (
-  <form action={action}><input type="hidden" name="id" value={id} /><button className="text-xs text-muted-foreground hover:text-red-400" aria-label="delete">✕</button></form>
+  <ConfirmForm action={action} message="Delete this? This cannot be undone."><input type="hidden" name="id" value={id} /><button className="grid size-8 place-items-center rounded-md text-sm text-muted-foreground hover:bg-red-500/15 hover:text-red-400" aria-label="delete" title="Delete">✕</button></ConfirmForm>
 );
 
 export default async function Goals() {
@@ -42,7 +44,7 @@ export default async function Goals() {
 
   return (
     <div className="max-w-3xl space-y-8">
-      <h1 className="text-2xl font-semibold">Goals &amp; planner</h1>
+      <div><h1 className="text-2xl font-semibold">Goals &amp; planner</h1><p className="text-sm text-muted-foreground">Plan today, set measurable goals (they track your progress automatically) and keep a checklist.</p></div>
 
       <section className="rounded-lg border p-4">
         <div className="flex items-end gap-6">
@@ -80,7 +82,7 @@ export default async function Goals() {
             <div key={g.id} className="space-y-2 rounded-lg border p-3">
               <div className="flex items-center justify-between text-sm">
                 <span className="font-medium">{g.title}</span>
-                <span className="flex items-center gap-3 text-muted-foreground">{p.current}/{p.target} {p.unit}{g.due_date ? ` · due ${g.due_date}` : ""}{p.pct >= 100 ? " ✓" : ""}<Del action={deleteGoal} id={g.id} /></span>
+                <span className="flex items-center gap-3 text-muted-foreground">{p.current}/{p.target} {p.unit}{g.due_date ? ` · due ${fmtDate(g.due_date)}` : ""}{p.pct >= 100 ? " ✓" : ""}<Del action={deleteGoal} id={g.id} /></span>
               </div>
               <Progress value={p.pct} />
               <EditBox>
@@ -93,7 +95,7 @@ export default async function Goals() {
                   <Button type="submit" size="sm" className="sm:col-span-2">Save</Button>
                 </form>
               </EditBox>
-              <div className="text-xs text-muted-foreground">{METRIC[g.metric]}{g.topic_id ? ` · ${a.topicName(g.topic_id)}` : ""} · tracked automatically since {new Date(g.created_at).toLocaleDateString()}</div>
+              <div className="text-xs text-muted-foreground">{METRIC[g.metric]}{g.topic_id ? ` · ${a.topicName(g.topic_id)}` : ""} · tracked automatically since {fmtDate(g.created_at)}</div>
             </div>
           );
         })}
@@ -113,7 +115,7 @@ export default async function Goals() {
         <ul className="space-y-2">
           {todos.map((g) => (
             <li key={g.id} className="rounded-md border p-2">
-              <div className="flex items-center justify-between"><Check action={toggleGoal} id={g.id} done={g.done} label={g.title + (g.due_date ? ` (due ${g.due_date})` : "")} /><Del action={deleteGoal} id={g.id} /></div>
+              <div className="flex items-center justify-between"><Check action={toggleGoal} id={g.id} done={g.done} label={g.title + (g.due_date ? ` (due ${fmtDate(g.due_date)})` : "")} /><Del action={deleteGoal} id={g.id} /></div>
               <EditBox><form action={updateGoal} className="flex gap-2"><input type="hidden" name="id" value={g.id} /><Input name="title" defaultValue={g.title} required /><Input name="due_date" type="date" defaultValue={g.due_date ?? ""} className="w-40" /><Button type="submit" size="sm">Save</Button></form></EditBox>
             </li>
           ))}

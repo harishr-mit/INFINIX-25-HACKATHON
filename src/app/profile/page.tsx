@@ -2,6 +2,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SkillsPanel } from "@/app/projects/skills-panel";
 
 async function save(fd: FormData) {
   "use server";
@@ -31,7 +32,7 @@ export default async function Profile() {
   return (
     <div className="max-w-xl space-y-4">
       <h1 className="text-2xl font-semibold">Profile</h1>
-      <p className="text-sm text-muted-foreground">{user!.email} · role: {p?.role}</p>
+      <p className="text-sm text-muted-foreground">Signed in as {user!.email} · <span className="rounded-full bg-muted px-2 py-0.5 text-xs capitalize">{p?.role}</span>. Complete this once: interviewers and admins use it to understand your background.</p>
       <form action={save} className="space-y-3">
         {f("full_name", "Full name")}{f("college", "College")}{f("branch", "Branch")}
         {f("year", "Year", "number")}{f("cgpa", "CGPA", "number")}
@@ -40,6 +41,7 @@ export default async function Profile() {
         {f("resume_url", "Resume link", "url")}{f("github_url", "GitHub", "url")}{f("linkedin_url", "LinkedIn", "url")}
         <Button type="submit">Save</Button>
       </form>
+      <SkillsPanel />
     </div>
   );
 }

@@ -52,9 +52,11 @@ export function Editor({ slug, starter, sampleInput }: { slug: string; starter: 
         <div className="space-y-2 rounded-md border p-3 text-sm">
           {res.error && <p className="text-red-400">{res.error}</p>}
           {verdict && <p className={res.status === "accepted" ? "font-medium text-green-400" : "font-medium text-red-400"}>{verdict}{res.mock ? " (mock runner)" : ""}</p>}
-          {!verdict && !res.error && <p className="text-muted-foreground">Run: {res.status}</p>}
+          {!verdict && !res.error && <p className="text-muted-foreground">{res.status === "ok" ? "Your code ran without errors." : `Run result: ${res.status}`}</p>}
           {res.stdout !== undefined && <><div className="text-muted-foreground">Output</div><pre className="whitespace-pre-wrap rounded bg-muted p-2">{res.stdout || "(empty)"}</pre></>}
-          {res.expected !== undefined && res.stdout !== undefined && <div className="text-muted-foreground">Expected on sample: <code>{res.expected}</code> {res.stdout.trim() === res.expected.trim() ? "✓ matches" : "✗ differs"}</div>}
+          {res.expected !== undefined && res.stdout !== undefined && (res.stdout.trim() === res.expected.trim()
+            ? <p className="font-medium text-green-400">✓ Output matches the sample. Press Submit to test against all cases.</p>
+            : <p className="font-medium text-amber-400">✗ Output differs from the sample. Expected: <code>{res.expected}</code></p>)}
           {res.stderr && <pre className="whitespace-pre-wrap rounded bg-muted p-2 text-red-300">{res.stderr}</pre>}
         </div>
       )}

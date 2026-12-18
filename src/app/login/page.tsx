@@ -29,7 +29,7 @@ export default function Login() {
       ? await sb.auth.signInWithPassword({ email, password })
       : await sb.auth.signUp({ email, password, options: { data: { full_name: name } } });
     if (error) return setMsg(error.message);
-    router.push("/profile");
+    router.push(mode === "up" ? "/profile" : "/dashboard");
     router.refresh();
   }
 
@@ -53,14 +53,14 @@ export default function Login() {
     <div className="w-full max-w-sm space-y-4 justify-self-center rounded-xl border p-6">
       <h2 className="text-2xl font-semibold">{mode === "in" ? "Sign in" : "Create account"}</h2>
       <form onSubmit={submit} className="space-y-3">
-        {mode === "up" && <Input placeholder="Full name" value={name} onChange={(e) => setName(e.target.value)} required />}
-        <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        <Input type="password" placeholder="Password (min 6)" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required />
+        {mode === "up" && <label className="block space-y-1 text-sm"><span className="text-muted-foreground">Full name</span><Input value={name} onChange={(e) => setName(e.target.value)} required autoComplete="name" /></label>}
+        <label className="block space-y-1 text-sm"><span className="text-muted-foreground">Email</span><Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" /></label>
+        <label className="block space-y-1 text-sm"><span className="text-muted-foreground">Password <span className="text-xs">(at least 6 characters)</span></span><Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required autoComplete={mode === "in" ? "current-password" : "new-password"} /></label>
         <Button type="submit" className="w-full">{mode === "in" ? "Sign in" : "Sign up"}</Button>
       </form>
       <Button variant="outline" className="w-full" onClick={google}>Continue with Google</Button>
-      {msg && <p className="text-sm text-red-400">{msg}</p>}
-      <button className="text-sm text-muted-foreground underline" onClick={() => setMode(mode === "in" ? "up" : "in")}>
+      {msg && <p role="alert" className="text-sm text-red-400">{msg}</p>}
+      <button className="text-sm text-primary underline underline-offset-4" onClick={() => setMode(mode === "in" ? "up" : "in")}>
         {mode === "in" ? "No account? Sign up" : "Have an account? Sign in"}
       </button>
     </div>

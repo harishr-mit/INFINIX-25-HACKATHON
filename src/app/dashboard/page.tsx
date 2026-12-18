@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { createAdmin, createClient } from "@/lib/supabase/server";
 import { forUser, loadRaw } from "@/lib/analytics/load";
 import { aptitudeAreas, codingSummary, dailySubmissions, focusNext, interviewSummary, percentile, quizTrend } from "@/lib/analytics/readiness";
@@ -15,8 +16,9 @@ export default async function Dashboard() {
     loadRaw(sb, user!.id),
     loadRaw(createAdmin()), // service role, used only to compute anonymous aggregates for peer comparison
     sb.from("planner_tasks").select("title, done").eq("user_id", user!.id).eq("date", dayKey(new Date())).order("id"),
-    sb.from("profiles").select("full_name").eq("id", user!.id).single(),
+    sb.from("profiles").select("full_name, role").eq("id", user!.id).single(),
   ]);
+  if (me?.role === "admin") redirect("/admin"); // admins have no practice data; their home is the cohort view
   const d = forUser(raw, user!.id);
   const { readiness } = d;
   const focus = focusNext(readiness.topics);
@@ -75,7 +77,7 @@ export default async function Dashboard() {
       <div className="grid gap-3 sm:grid-cols-3">
         <Tile label="Problems solved" value={coding.solved + coding.logged} sub={`${coding.solved} built-in · ${coding.logged} logged elsewhere`} />
         <Tile label="Acceptance rate" value={`${coding.acceptance}%`} sub={`${coding.submissions} submissions`} />
-        <Tile label="Top language" value={coding.languages[0]?.name ?? "—"} sub={coding.languages.slice(0, 3).map((l) => `${l.name} ${l.n}`).join(" · ")} />
+        <Tile label="Top language" value={<span className="capitalize">{coding.languages[0]?.name ?? "—"}</span>} sub={coding.languages.slice(0, 3).map((l) => `${l.name} ${l.n}`).join(" · ")} />
       </div>
       <div className="grid gap-3 lg:grid-cols-2">
         <ChartCard title="Submissions, last 14 days" table={{ head: ["Day", "Accepted", "Not accepted"], rows: dailySubmissions(d.ds).map((x) => [x.day, x.accepted, x.other]) }}><SubmissionsChart data={dailySubmissions(d.ds)} /></ChartCard>
@@ -86,12 +88,12 @@ export default async function Dashboard() {
 
   const trends = (
     <div className="space-y-3">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Tile label="Mock interviews" value={interviews.count} sub={interviews.count ? `average ${interviews.average}/5` : "none completed yet"} />
-        {areas.map((a) => <Tile key={a.label} label={`${a.label} aptitude`} value={a.attempts ? `${a.accuracy}%` : "—"} sub={a.attempts ? `${a.attempts} ${a.attempts === 1 ? "quiz" : "quizzes"} · avg ${a.avgTime}s` : "not attempted"} />).slice(0, 2)}
+        {areas.map((a) => <Tile key={a.label} label={`${a.label} aptitude`} value={a.attempts ? `${a.accuracy}%` : "—"} sub={a.attempts ? `${a.attempts} ${a.attempts === 1 ? "quiz" : "quizzes"} · avg ${a.avgTime}s` : "not attempted"} />)}
       </div>
       <div className="grid gap-3 lg:grid-cols-2">
-        <ChartCard title="Aptitude accuracy over time (%)" note="one point per quiz attempt" table={{ head: ["Day", "Accuracy %"], rows: quiz.map((q) => [q.day, q.accuracy]) }}>{quiz.length ? <TrendLine data={quiz} yKey="accuracy" name="Accuracy %" domain={[0, 100]} /> : <p className="py-8 text-center text-sm text-muted-foreground">No quizzes yet.</p>}</ChartCard>
+        <ChartCard title="Aptitude accuracy over time (%)" note="one point per day (average of that day's quizzes)" table={{ head: ["Day", "Accuracy %"], rows: quiz.map((q) => [q.day, q.accuracy]) }}>{quiz.length ? <TrendLine data={quiz} yKey="accuracy" name="Accuracy %" domain={[0, 100]} /> : <p className="py-8 text-center text-sm text-muted-foreground">No quizzes yet.</p>}</ChartCard>
         <ChartCard title="Interview score over time (avg of 5 criteria, 1-5)" table={{ head: ["Day", "Score"], rows: interviews.trend.map((q) => [q.day, q.score]) }}>{interviews.trend.length ? <TrendLine data={interviews.trend} yKey="score" name="Score" color="orange" domain={[0, 5]} /> : <p className="py-8 text-center text-sm text-muted-foreground">No scored interviews yet.</p>}</ChartCard>
         <ChartCard title="Interview rubric profile" note="average per criterion across your interviews" table={{ head: ["Criterion", "Average"], rows: interviews.radar.map((r) => [r.label, r.value]) }}>{interviews.count ? <RubricRadar data={interviews.radar} /> : <p className="py-8 text-center text-sm text-muted-foreground">Complete a mock interview to see your profile.</p>}</ChartCard>
         <div className="rounded-lg border p-4"><h3 className="text-sm font-medium">Aptitude by area</h3>
@@ -103,8 +105,8 @@ export default async function Dashboard() {
 
   const peerGroup = others.length ? (
     <ChartCard title={`Where you stand among ${others.length} other students`} note="Percentile = share of the cohort you are ahead of. Anonymous aggregates only."
-      table={{ head: ["Metric", "You", "Cohort average", "Percentile"], rows: peer.map((p) => [p.label, `${p.you}${p.unit}`, `${p.avg}${p.unit}`, p.pct ?? "—"]) }}>
-      <HBars data={peer.map((p) => ({ metric: p.label, percentile: p.pct ?? 0 }))} xKey="metric" yKey="percentile" name="Percentile" />
+      >
+      <HBars data={peer.map((p) => ({ metric: `${p.label}: you ${p.you}${p.unit} vs avg ${p.avg}${p.unit}`, percentile: p.pct ?? 0 }))} xKey="metric" yKey="percentile" name="Percentile (higher = ahead of more students)" labelWidth={250} />
       <table className="mt-2 w-full text-sm"><thead><tr className="text-left text-xs text-muted-foreground"><th>Metric</th><th>You</th><th>Cohort avg</th></tr></thead>
         <tbody>{peer.map((p) => <tr key={p.label}><td>{p.label}</td><td>{p.you}{p.unit}</td><td>{p.avg}{p.unit}</td></tr>)}</tbody></table>
     </ChartCard>
@@ -112,7 +114,7 @@ export default async function Dashboard() {
 
   return (
     <div className="max-w-5xl space-y-4">
-      <h1 className="text-2xl font-semibold">Dashboard <span className="text-base font-normal text-muted-foreground">{me?.full_name}</span></h1>
+      <div><h1 className="text-2xl font-semibold">Welcome back{me?.full_name ? `, ${me.full_name.split(" ")[0]}` : ""}</h1><p className="text-sm text-muted-foreground">Your readiness score, what to practise next, and how you are trending. Start with “Focus next”.</p></div>
       <WidgetToggles groups={[
         { id: "overview", label: "Overview", node: overview }, { id: "coding", label: "Coding analytics", node: codingGroup },
         { id: "trends", label: "Interview & aptitude trends", node: trends }, { id: "peers", label: "Peer comparison", node: peerGroup },

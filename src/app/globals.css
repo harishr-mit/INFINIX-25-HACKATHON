@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -84,47 +84,98 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Neutral near-black surfaces with a faint cool tint; ONE hero colour (indigo, --primary) + ONE warm accent (amber, --warm). */
+  --background: oklch(0.15 0.012 270);
+  --foreground: oklch(0.97 0.005 270);
+  --card: oklch(0.19 0.014 270);
+  --card-foreground: oklch(0.97 0.005 270);
+  --popover: oklch(0.21 0.015 270);
+  --popover-foreground: oklch(0.97 0.005 270);
+  --primary: oklch(0.66 0.19 268);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.26 0.02 270);
+  --secondary-foreground: oklch(0.97 0.005 270);
+  --muted: oklch(0.25 0.015 270);
+  --muted-foreground: oklch(0.74 0.015 270);
+  --accent: oklch(0.28 0.04 268);
+  --accent-foreground: oklch(0.97 0.005 270);
+  --destructive: oklch(0.7 0.19 22);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.72 0.17 268);
+  --warm: oklch(0.8 0.15 75);
+  --chart-1: oklch(0.66 0.19 268);
+  --chart-2: oklch(0.8 0.15 75);
+  --chart-3: oklch(0.56 0.02 270);
+  --chart-4: oklch(0.45 0.02 270);
+  --chart-5: oklch(0.32 0.02 270);
+  --sidebar: oklch(0.175 0.014 270);
+  --sidebar-foreground: oklch(0.97 0.005 270);
+  --sidebar-primary: oklch(0.66 0.19 268);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.28 0.04 268);
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.72 0.17 268);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
+    /* text (and every rem-based size) scales with the window: 15px on small screens up to 18px on large ones */
+    font-size: clamp(14px, 0.78rem + 0.25vw, 17px);
+    scrollbar-width: thin; scrollbar-color: oklch(0.4 0.03 270) transparent;
+    color-scheme: dark;
+    scroll-behavior: smooth;
   }
+  body {
+    @apply bg-background text-foreground leading-relaxed antialiased;
+    background-image: radial-gradient(60rem 30rem at 85% -10%, oklch(0.66 0.19 268 / 0.10), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 { letter-spacing: -0.015em; }
+  h1 { @apply text-balance; }
+  /* keyboard users always see where they are */
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 0.4rem; }
+  ::selection { background: oklch(0.66 0.19 268 / 0.4); }
+  /* content is centred in the main area instead of hugging the left edge */
+  main > div { margin-inline: auto; }
 }
+
+/* ---- Interaction feedback: glow follows the cursor on cards, rows and controls ---- */
+@layer components {
+  .rounded-lg.border, .rounded-xl.border, .rounded-md.border {
+    --mx: -999px; --my: -999px;
+    transition: border-color .15s, box-shadow .15s, background-color .15s, transform .15s;
+  }
+  /* big surfaces (cards, list rows, links-as-cards) get the spotlight */
+  .rounded-lg.border:not(input):not(select):not(textarea):not(button), .rounded-xl.border {
+    background-image: radial-gradient(18rem circle at var(--mx) var(--my), oklch(0.66 0.19 268 / 0.13), transparent 70%);
+  }
+  a.rounded-lg.border:hover, a.rounded-xl.border:hover, details.rounded-lg.border:hover, .rounded-lg.border:has(> a:hover) {
+    border-color: oklch(0.66 0.19 268 / 0.55);
+    box-shadow: 0 0 0 1px oklch(0.66 0.19 268 / 0.25), 0 0 1.25rem -0.25rem oklch(0.66 0.19 268 / 0.45);
+  }
+  a.rounded-lg.border:active { transform: scale(0.995); }
+  /* form fields */
+  input:hover, select:hover, textarea:hover { border-color: oklch(0.66 0.19 268 / 0.5); }
+  input:focus, select:focus, textarea:focus { border-color: var(--ring); box-shadow: 0 0 0 3px oklch(0.66 0.19 268 / 0.25), 0 0 1rem -0.2rem oklch(0.66 0.19 268 / 0.5); outline: none; }
+  /* buttons */
+  button:not(:disabled), [role="button"], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  button[data-slot="button"]:hover:not(:disabled) { box-shadow: 0 0 1.1rem -0.1rem oklch(0.66 0.19 268 / 0.55); }
+  button[data-slot="button"]:active:not(:disabled) { transform: translateY(1px); }
+  a:not([class*="rounded"]):hover { text-underline-offset: 3px; }
+  /* sidebar items */
+  .nav-link { transition: background-color .15s, color .15s, box-shadow .15s; }
+  .nav-link:hover { background: oklch(0.66 0.19 268 / 0.12); box-shadow: inset 2px 0 0 oklch(0.66 0.19 268 / 0.7); }
+  .nav-link[aria-current="page"] { background: oklch(0.66 0.19 268 / 0.2); box-shadow: inset 3px 0 0 var(--primary), 0 0 1.25rem -0.4rem oklch(0.66 0.19 268 / 0.6); font-weight: 600; }
+  /* progress bars use the hero colour with a soft glow */
+  [data-slot="progress-indicator"] { background: linear-gradient(90deg, oklch(0.6 0.19 268), oklch(0.72 0.16 250)); box-shadow: 0 0 .6rem oklch(0.66 0.19 268 / 0.6); }
+  [data-slot="progress-track"] { height: 0.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
