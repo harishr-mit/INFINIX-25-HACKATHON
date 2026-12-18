@@ -11,7 +11,7 @@ Updated: 2026-12-18 11:15
 - Purpose (one line): Centralized platform where students track placement prep (coding, projects, mock interviews, aptitude) and see analytics on what to improve.
 - Users/audience: Hackathon judges (demo); target users are students preparing for campus placements.
 ## Status
-- Now: P5 done (12:00): /goals (streak, planner, measurable goals auto-tracked, to-dos), /projects (milestones + derived skills), src/lib/analytics (streak/goals/skills, tested), demo goals/projects/tasks seeded · Next: P6 dashboard + admin on user approval · Blockers: Vercel/GitHub deploy + Google OAuth (user-owned); 4h deadline
+- Now: P7 done (12:30): final seed, prod build+smoke 20/20, README getting-started + deploy checklist · Next: user deploys to Vercel (RUNNER=mock) + Google OAuth; demo from laptop (npm run build && npm start) · Blockers: none in code; Vercel/Google setup user-owned
 ## Approach
 - Stack: Next.js (App Router) + Supabase (auth incl. Google, Postgres, RLS) + LOCAL code runner (child_process; Judge0 has no free plan) behind a swappable runner interface + Tailwind/shadcn + Recharts; deploy Vercel. FREE TIERS ONLY · Key libs/services: @supabase/ssr 0.12 + supabase-js 2.120, Next 16.5 (`proxy.ts`, not middleware), shadcn, recharts, monaco.
 - How we solve it: code runs via `src/lib/runner/` (`local.ts` child_process, `mock.ts`); demo runs from the laptop (`npm run build && npm start`); Vercel = skeleton/mock only. Local runner is unsandboxed (demo only).

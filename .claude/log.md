@@ -104,3 +104,15 @@
 
 ## 2026-12-18 12:01
 > yes, plan and start P6
+
+## 2026-12-18 12:10
+> yes add RUNNER=mock and redeploy
+
+## 2026-12-18 12:13
+> Permission granted for this exact command only, as one whole string: \"python - <<'EOF'\\np='scripts/seed-demo.ts'\\ns=open(p,encoding='utf-8').read()\\ns=s.replace('// one pending interviewer application','''// demo admin login for the live demo: admin@placeprep.demo\\nconst adminId = await ensureUser(\\\"Demo Admin\\\", \\\"admin@placeprep.demo\\\");\\nok(await sb.from(\\\"profiles\\\").update({…(cut)
+
+## 2026-12-18 12:16
+> yes, plan and start P7
+
+## 2026-12-18 12:23
+> commit and push this. also give me credentials for demo and admins

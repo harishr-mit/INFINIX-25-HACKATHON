@@ -18,7 +18,7 @@ const nav = [
   { href: "/admin", label: "Admin", icon: Shield },
 ];
 
-export function Sidebar({ unread = 0 }: { unread?: number }) {
+export function Sidebar({ unread = 0, isAdmin = false }: { unread?: number; isAdmin?: boolean }) {
   const path = usePathname();
   const router = useRouter();
   // pick up notifications created by other users (layouts do not re-render on their own)
@@ -29,7 +29,7 @@ export function Sidebar({ unread = 0 }: { unread?: number }) {
     <aside className="w-56 shrink-0 border-r border-sidebar-border bg-sidebar p-3 min-h-screen">
       <div className="px-2 py-3 text-lg font-semibold">PlacePrep</div>
       <nav className="flex flex-col gap-1">
-        {nav.map(({ href, label, icon: Icon }) => (
+        {nav.filter((n) => isAdmin || n.href !== "/admin").map(({ href, label, icon: Icon }) => (
           <Link key={href} href={href} className="flex items-center gap-2 rounded-md px-2 py-2 text-sm text-sidebar-foreground hover:bg-sidebar-accent">
             <Icon className="size-4" /> {label}
             {href === "/notifications" && unread > 0 && <span className="ml-auto rounded-full bg-red-600 px-1.5 text-xs text-white">{unread}</span>}

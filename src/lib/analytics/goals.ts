@@ -46,3 +46,17 @@ export function planTasks(goals: Goal[], a: Activity, topicName: (id: number | n
   }
   return out;
 }
+
+/** Goal pace per topic (0-100): progress vs the share of the goal period already elapsed. >=100 means on or ahead of schedule.
+ *  Only target goals with a topic and a due date count; several goals on one topic are averaged. */
+export function goalPace(goals: Goal[], a: Activity, now = new Date()) {
+  const acc = new Map<number, number[]>();
+  for (const g of goals) {
+    if (g.kind !== "target" || !g.topic_id || !g.due_date || !g.metric) continue;
+    const start = new Date(g.created_at).getTime(), end = new Date(g.due_date + "T23:59:59").getTime();
+    const elapsed = Math.min(1, Math.max(0.05, (now.getTime() - start) / Math.max(end - start, 1)));
+    const pace = Math.min(100, (progress(g, a).pct / (elapsed * 100)) * 100);
+    acc.set(g.topic_id, [...(acc.get(g.topic_id) ?? []), pace]);
+  }
+  return new Map([...acc].map(([k, v]) => [k, v.reduce((x, y) => x + y, 0) / v.length]));
+}

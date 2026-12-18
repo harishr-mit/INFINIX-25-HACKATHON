@@ -44,4 +44,20 @@ const loop = await localRunner.run("python", "while True: pass", "1\n");
 const cerr = await localRunner.run("cpp", "int main( {", "1\n");
 console.log("tle:", loop.status, "| compile error:", cerr.status);
 if (loop.status !== "tle" || cerr.status !== "compile") bad++;
-process.exit(bad ? 1 : 0);
+if (bad) process.exit(1);
+
+// ---- every starter template (24 problems x 4 languages) must compile/parse with its sample input: stubs may be wrong, never broken
+if (process.argv.includes("--templates")) {
+  const jobs = content.problems.flatMap((p: { slug: string; sample_input: string; starter_code: Record<string, string> }) => Object.entries(p.starter_code).map(([lang, code]) => ({ slug: p.slug, lang, code, input: p.sample_input })));
+  let broken = 0, i = 0;
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (i < jobs.length) {
+      const j = jobs[i++];
+      const r = await localRunner.run(j.lang as never, j.code, j.input);
+      const syntax = r.status === "compile" || /SyntaxError/.test(r.stderr);
+      if (syntax) { broken++; console.log("BROKEN TEMPLATE", j.slug, j.lang, r.stderr.slice(0, 200)); }
+    }
+  }));
+  console.log(`templates: ${jobs.length} checked, ${broken} broken`);
+  if (broken) process.exit(1);
+}

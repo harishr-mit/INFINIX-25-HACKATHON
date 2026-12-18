@@ -18,3 +18,6 @@ export function streaks(dates: (string | Date)[], today = new Date()) {
 /** The last n local day keys, oldest first (for the activity strip). */
 export const lastDays = (n: number, today = new Date()) =>
   Array.from({ length: n }, (_, i) => dayKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() - (n - 1 - i), 12)));
+
+/** True if any date falls within the last `days` days. */
+export const activeWithin = (dates: (string | Date)[], days: number, now = new Date()) => dates.some((t) => new Date(t).getTime() >= now.getTime() - days * 86400000);

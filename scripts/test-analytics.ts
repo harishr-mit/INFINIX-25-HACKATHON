@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import { streaks, dayKey } from "../src/lib/analytics/streak.ts";
 import { progress, planTasks, type Activity, type Goal } from "../src/lib/analytics/goals.ts";
+import { computeReadiness, focusNext, percentile, dailySubmissions, type Dataset } from "../src/lib/analytics/readiness.ts";
+import { goalPace } from "../src/lib/analytics/goals.ts";
 import { deriveSkills } from "../src/lib/analytics/skills.ts";
 
 const today = new Date(2026, 11, 18, 15, 0);
@@ -48,4 +50,35 @@ const sk = deriveSkills({ accepted: Array(9).fill({ language: "python", topic: "
 assert.equal(sk.find((x) => x.name === "Python")?.level, "Advanced");
 assert.equal(sk.find((x) => x.name === "C++")?.level, "Beginner");
 assert.equal(sk.find((x) => x.name === "React")?.count, 2);
+
+// ---- readiness
+const ds: Dataset = {
+  topics: [{ id: 1, slug: "arrays", name: "Arrays", area: "dsa" }, { id: 2, slug: "dp", name: "Dynamic Programming", area: "dsa" }, { id: 3, slug: "quant-percentages", name: "Percentages", area: "aptitude" }, { id: 4, slug: "verbal-synonyms", name: "Synonyms", area: "aptitude" }],
+  problems: [{ id: 1, topic_id: 1, difficulty: "easy" }, { id: 2, topic_id: 1, difficulty: "hard" }, { id: 3, topic_id: 2, difficulty: "medium" }],
+  submissions: [{ problem_id: 1, status: "accepted", language: "python", created_at: ago(0) }, { problem_id: 2, status: "wrong", language: "python", created_at: ago(0) }],
+  manual: [], attempts: [{ topic_id: 3, score: 4, total: 10, created_at: ago(2), time_taken_s: 100 }, { topic_id: 3, score: 8, total: 10, created_at: ago(1), time_taken_s: 200 }],
+  interviews: [{ status: "completed", type: "dsa", topics: ["DP"], at: ago(3), rubric: { problem_solving: 4, communication: 4 } }, { status: "scheduled", type: "dsa", topics: ["Arrays"], at: ago(0), rubric: null }],
+};
+const r = computeReadiness(ds);
+const byId = Object.fromEntries(r.topics.map((t) => [t.id, t]));
+assert.equal(byId[1].signals.coding, 25); // easy(1) solved of easy+hard(1+3)
+assert.equal(byId[1].readiness, 25);
+assert.equal(byId[2].signals.interview, 80); // "DP" matches slug dp; rubric mean 4 x20
+assert.equal(byId[2].signals.coding, 0);
+assert.equal(byId[2].readiness, Math.round((0.4 * 0 + 0.2 * 80) / 0.6)); // weighted mean over present signals only
+assert.equal(byId[3].signals.quiz, 60); // mean(40, 80)
+assert.equal(byId[4].readiness, 0); assert.equal(byId[4].started, false); assert.equal(byId[4].reason, "Not started");
+assert.equal(focusNext(r.topics, 1)[0].id, 4); // unstarted wins the tie at 0 only if lowest; Synonyms = 0, DP = 27
+assert.equal(r.overall, Math.round((25 + 27 + 60 + 0) / 4));
+assert.equal(dailySubmissions(ds, 3, today).at(-1)!.accepted, 1);
+assert.equal(dailySubmissions(ds, 3, today).at(-1)!.other, 1);
+assert.equal(percentile(5, [1, 2, 5, 9]), 63); // ahead of 2, tie with 1 -> 2.5/4 = 62.5 -> 63
+assert.equal(percentile(5, []), null);
+// goal pace: goal created Dec 8, due Dec 28 (period ~20.9 days); "today" Dec 18 15:00 -> 51% elapsed.
+// 1 accepted problem + 4 logged solves in topic 1 = 5/10 = 50% progress -> 50 / 50.6 ~ 99 (on pace); no activity -> 0.
+const goal: Goal = { id: 9, kind: "target", title: "t", metric: "problems_solved", topic_id: 1, target_value: 10, due_date: "2026-12-28", done: false, created_at: new Date(2026, 11, 8).toISOString() };
+const busy = { ...act, problems: [{ id: 1, topic_id: 1 }], submissions: [{ problem_id: 1, status: "accepted", created_at: ago(1) }], manual: Array.from({ length: 4 }, () => ({ topic_id: 1, solved_at: ago(1) })) };
+assert.equal(Math.round(goalPace([goal], busy, today).get(1)!), 99);
+assert.equal(goalPace([goal], { ...busy, submissions: [], manual: [] }, today).get(1), 0);
+assert.equal(goalPace([{ ...goal, due_date: null }], busy, today).size, 0); // no due date -> no pace signal
 console.log("analytics: all assertions passed");

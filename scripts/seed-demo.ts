@@ -157,4 +157,11 @@ for (const [si, s] of students.entries()) {
   }
 }
 
+// demo admin login for the live demo: admin@placeprep.demo
+const adminId = await ensureUser("Demo Admin", "admin@placeprep.demo");
+ok(await sb.from("profiles").update({ role: "admin", interviewer_status: "approved" }).eq("id", adminId).select("id"), "demo admin");
+
+// one pending interviewer application so the admin approval screen has something to approve
+ok(await sb.from("profiles").update({ interviewer_status: "pending" }).eq("id", ids[2]).select("id"), "pending applicant");
+
 console.log(`seeded ${students.length} students (+${interviewers.length} interviewers); password for all demo accounts: ${DEMO_PASSWORD}`);

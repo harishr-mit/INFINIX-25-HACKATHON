@@ -11,5 +11,5 @@ Next ID: T13
 - [x] T8: P3 aptitude quizzes
 - [x] T9: P4 interviews + notifications
 - [x] T10: P5 goals + planner + streak + projects
-- [ ] T11: P6 dashboard + admin
-- [ ] T12: P7 final seed, deploy, smoke test
+- [x] T11: P6 dashboard + admin done and browser-tested (12:20); demo admin login admin@placeprep.demo
+- [x] T12: P7 final seed, production smoke test (20 checks), README done (12:30); Vercel deploy + Google OAuth are user-owned and still open

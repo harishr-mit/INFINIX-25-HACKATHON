@@ -22,6 +22,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const sb = await createClient();
   const { data: { user } } = await sb.auth.getUser();
+  const isAdmin = user ? (await sb.from("profiles").select("role").eq("id", user.id).single()).data?.role === "admin" : false;
   const unread = user ? (await sb.from("notifications").select("id", { count: "exact", head: true }).eq("user_id", user.id).eq("read", false)).count ?? 0 : 0;
   return (
     <html
@@ -29,7 +30,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex">
-        <Sidebar unread={unread} />
+        <Sidebar unread={unread} isAdmin={isAdmin} />
         <main className="flex-1 p-6 overflow-auto">{children}</main>
       </body>
     </html>
