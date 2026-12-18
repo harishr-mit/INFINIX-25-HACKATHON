@@ -15,7 +15,7 @@ export default async function Dsa() {
   const total = problems?.length ?? 0;
   return (
     <div className="max-w-3xl space-y-4">
-      <h1 className="text-2xl font-semibold">DSA</h1>
+      <div className="flex items-baseline justify-between"><h1 className="text-2xl font-semibold">DSA</h1><Link href="/problems" className="text-sm underline">Browse all problems →</Link></div>
       <p className="text-sm text-muted-foreground">{solved.size}/{total} built-in problems solved · {manual?.length ?? 0} logged from other platforms</p>
       <div className="space-y-2">
         {topics?.map((t) => {
