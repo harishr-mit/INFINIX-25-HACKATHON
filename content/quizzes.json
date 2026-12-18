@@ -1,0 +1,1150 @@
+{
+ "topics": [
+  {
+   "slug": "quant-percentages",
+   "name": "Percentages",
+   "area": "aptitude",
+   "sort": 100
+  },
+  {
+   "slug": "quant-profit-loss",
+   "name": "Profit & Loss",
+   "area": "aptitude",
+   "sort": 101
+  },
+  {
+   "slug": "quant-time-speed-distance",
+   "name": "Time, Speed & Distance",
+   "area": "aptitude",
+   "sort": 102
+  },
+  {
+   "slug": "logical-number-series",
+   "name": "Number Series",
+   "area": "aptitude",
+   "sort": 103
+  },
+  {
+   "slug": "logical-coding-decoding",
+   "name": "Coding-Decoding",
+   "area": "aptitude",
+   "sort": 104
+  },
+  {
+   "slug": "logical-direction-sense",
+   "name": "Direction Sense",
+   "area": "aptitude",
+   "sort": 105
+  },
+  {
+   "slug": "verbal-synonyms",
+   "name": "Synonyms",
+   "area": "aptitude",
+   "sort": 106
+  },
+  {
+   "slug": "verbal-antonyms",
+   "name": "Antonyms",
+   "area": "aptitude",
+   "sort": 107
+  },
+  {
+   "slug": "verbal-grammar",
+   "name": "Fill in the blanks",
+   "area": "aptitude",
+   "sort": 108
+  }
+ ],
+ "quizzes": [
+  {
+   "topic": "quant-percentages",
+   "title": "Percentages practice",
+   "kind": "practice",
+   "time_limit_s": 600,
+   "questions": [
+    {
+     "q": "What is 35% of 600?",
+     "options": [
+      "230",
+      "245",
+      "210",
+      "220"
+     ]
+    },
+    {
+     "q": "A price rises from 120 to 150. What is the percentage increase?",
+     "options": [
+      "30%",
+      "35%",
+      "20%",
+      "25%"
+     ]
+    },
+    {
+     "q": "If 60% of a number is 480, what is the number?",
+     "options": [
+      "760",
+      "820",
+      "840",
+      "800"
+     ]
+    },
+    {
+     "q": "A shirt marked 2000 gets successive discounts of 20% and 10%. What is the final price?",
+     "options": [
+      "1400",
+      "1440",
+      "1340",
+      "1540"
+     ]
+    },
+    {
+     "q": "A is 20% more than B. If B = 100, what is A?",
+     "options": [
+      "120",
+      "100",
+      "140",
+      "110"
+     ]
+    },
+    {
+     "q": "What is 30% of 600?",
+     "options": [
+      "170",
+      "150",
+      "160",
+      "180"
+     ]
+    },
+    {
+     "q": "A price rises from 250 to 300. What is the percentage increase?",
+     "options": [
+      "30%",
+      "20%",
+      "25%",
+      "15%"
+     ]
+    },
+    {
+     "q": "If 10% of a number is 4, what is the number?",
+     "options": [
+      "40",
+      "80",
+      "140",
+      "60"
+     ]
+    },
+    {
+     "q": "A shirt marked 800 gets successive discounts of 10% and 10%. What is the final price?",
+     "options": [
+      "548",
+      "640",
+      "648",
+      "698"
+     ]
+    },
+    {
+     "q": "A is 10% more than B. If B = 60, what is A?",
+     "options": [
+      "76",
+      "46",
+      "86",
+      "66"
+     ]
+    }
+   ],
+   "answer_key": [
+    2,
+    3,
+    3,
+    1,
+    0,
+    3,
+    1,
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "topic": "quant-profit-loss",
+   "title": "Profit & Loss practice",
+   "kind": "practice",
+   "time_limit_s": 600,
+   "questions": [
+    {
+     "q": "An article bought for 800 is sold at a 20% profit. What is the selling price?",
+     "options": [
+      "960",
+      "940",
+      "1010",
+      "980"
+     ]
+    },
+    {
+     "q": "An item bought for 200 is sold for 250. What is the profit percentage?",
+     "options": [
+      "30%",
+      "21%",
+      "25%",
+      "35%"
+     ]
+    },
+    {
+     "q": "A trader sells an article at a 40% loss for 720. What was the cost price?",
+     "options": [
+      "1100",
+      "1150",
+      "1300",
+      "1200"
+     ]
+    },
+    {
+     "q": "The marked price of a watch is 800. A discount of 40% is given. What is the selling price?",
+     "options": [
+      "540",
+      "450",
+      "440",
+      "480"
+     ]
+    },
+    {
+     "q": "An article is bought for 500 and sold for 620. Find the gain percent.",
+     "options": [
+      "34%",
+      "21%",
+      "24%",
+      "29%"
+     ]
+    },
+    {
+     "q": "An article bought for 500 is sold at a 40% profit. What is the selling price?",
+     "options": [
+      "750",
+      "740",
+      "700",
+      "720"
+     ]
+    },
+    {
+     "q": "An item bought for 400 is sold for 448. What is the profit percentage?",
+     "options": [
+      "22%",
+      "12%",
+      "8%",
+      "17%"
+     ]
+    },
+    {
+     "q": "A trader sells an article at a 40% loss for 600. What was the cost price?",
+     "options": [
+      "1040",
+      "1000",
+      "950",
+      "1050"
+     ]
+    },
+    {
+     "q": "The marked price of a watch is 1200. A discount of 10% is given. What is the selling price?",
+     "options": [
+      "1080",
+      "1110",
+      "1070",
+      "1050"
+     ]
+    },
+    {
+     "q": "An article is bought for 800 and sold for 900. Find the gain percent.",
+     "options": [
+      "22.5%",
+      "12.5%",
+      "17.5%",
+      "9.5%"
+     ]
+    }
+   ],
+   "answer_key": [
+    0,
+    2,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "topic": "quant-time-speed-distance",
+   "title": "Time, Speed & Distance practice",
+   "kind": "practice",
+   "time_limit_s": 600,
+   "questions": [
+    {
+     "q": "A car travels at 40 km/h for 3 hours. How far does it go?",
+     "options": [
+      "80 km",
+      "120 km",
+      "200 km",
+      "160 km"
+     ]
+    },
+    {
+     "q": "A bus covers 180 km in 3 hours. What is its average speed?",
+     "options": [
+      "70 km/h",
+      "60 km/h",
+      "55 km/h",
+      "65 km/h"
+     ]
+    },
+    {
+     "q": "Convert 18 km/h into m/s.",
+     "options": [
+      "5 m/s",
+      "10 m/s",
+      "7 m/s",
+      "3 m/s"
+     ]
+    },
+    {
+     "q": "A man travels equal distances at 30 km/h and 60 km/h. What is his average speed for the whole trip?",
+     "options": [
+      "45 km/h",
+      "44 km/h",
+      "36 km/h",
+      "40 km/h"
+     ]
+    },
+    {
+     "q": "Two trains of total length 200 m run in opposite directions at a combined speed of 72 km/h. In how many seconds do they cross each other?",
+     "options": [
+      "8 s",
+      "14 s",
+      "10 s",
+      "12 s"
+     ]
+    },
+    {
+     "q": "A car travels at 48 km/h for 5 hours. How far does it go?",
+     "options": [
+      "288 km",
+      "240 km",
+      "336 km",
+      "192 km"
+     ]
+    },
+    {
+     "q": "A bus covers 60 km in 2 hours. What is its average speed?",
+     "options": [
+      "30 km/h",
+      "25 km/h",
+      "35 km/h",
+      "40 km/h"
+     ]
+    },
+    {
+     "q": "A man travels equal distances at 60 km/h and 90 km/h. What is his average speed for the whole trip?",
+     "options": [
+      "68 km/h",
+      "75 km/h",
+      "76 km/h",
+      "72 km/h"
+     ]
+    },
+    {
+     "q": "Two trains of total length 160 m run in opposite directions at a combined speed of 72 km/h. In how many seconds do they cross each other?",
+     "options": [
+      "6 s",
+      "10 s",
+      "12 s",
+      "8 s"
+     ]
+    },
+    {
+     "q": "A car travels at 80 km/h for 4 hours. How far does it go?",
+     "options": [
+      "400 km",
+      "480 km",
+      "240 km",
+      "320 km"
+     ]
+    }
+   ],
+   "answer_key": [
+    1,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "topic": "logical-number-series",
+   "title": "Number Series practice",
+   "kind": "practice",
+   "time_limit_s": 600,
+   "questions": [
+    {
+     "q": "Find the next number: 14, 21, 28, 35, ?",
+     "options": [
+      "41",
+      "49",
+      "35",
+      "42"
+     ]
+    },
+    {
+     "q": "Find the next number: 4, 12, 36, 108, ?",
+     "options": [
+      "319",
+      "329",
+      "321",
+      "324"
+     ]
+    },
+    {
+     "q": "Find the next number: 6, 11, 18, 27, ?",
+     "options": [
+      "39",
+      "37",
+      "40",
+      "38"
+     ]
+    },
+    {
+     "q": "Find the next number: 3, 5, 9, 15, ?",
+     "options": [
+      "23",
+      "20",
+      "26",
+      "25"
+     ]
+    },
+    {
+     "q": "Each term is the sum of the previous two. Find the next: 3, 2, 5, 7, ?",
+     "options": [
+      "12",
+      "13",
+      "15",
+      "10"
+     ]
+    },
+    {
+     "q": "Find the next number: 9, 14, 19, 24, ?",
+     "options": [
+      "28",
+      "30",
+      "29",
+      "34"
+     ]
+    },
+    {
+     "q": "Find the next number: 2, 6, 18, 54, ?",
+     "options": [
+      "165",
+      "166",
+      "159",
+      "162"
+     ]
+    },
+    {
+     "q": "Find the next number: 5, 8, 14, 23, ?",
+     "options": [
+      "36",
+      "34",
+      "38",
+      "35"
+     ]
+    },
+    {
+     "q": "Each term is the sum of the previous two. Find the next: 3, 6, 9, 15, ?",
+     "options": [
+      "22",
+      "24",
+      "23",
+      "27"
+     ]
+    },
+    {
+     "q": "Find the next number: 2, 8, 14, 20, ?",
+     "options": [
+      "24",
+      "32",
+      "26",
+      "28"
+     ]
+    }
+   ],
+   "answer_key": [
+    3,
+    3,
+    3,
+    0,
+    0,
+    2,
+    3,
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "topic": "logical-coding-decoding",
+   "title": "Coding-Decoding practice",
+   "kind": "practice",
+   "time_limit_s": 600,
+   "questions": [
+    {
+     "q": "In a certain code, FISH is written as GJTI. How is STAR written in that code?",
+     "options": [
+      "RSZQ",
+      "TUBS",
+      "UVCT",
+      "VWDU"
+     ]
+    },
+    {
+     "q": "In a certain code, CAT is written as FDW. How is BOOK written in that code?",
+     "options": [
+      "FSSO",
+      "YLLH",
+      "GTTP",
+      "ERRN"
+     ]
+    },
+    {
+     "q": "If A=1, B=2, C=3 and so on, what is the sum of the letter values of the word TREE?",
+     "options": [
+      "46",
+      "49",
+      "45",
+      "48"
+     ]
+    },
+    {
+     "q": "If the word BAD is written backwards, which letter comes at the 2nd position from the left?",
+     "options": [
+      "D",
+      "A",
+      "B",
+      "Z"
+     ]
+    },
+    {
+     "q": "Which letter is at position 2 from the left in the word CAT?",
+     "options": [
+      "A",
+      "E",
+      "B",
+      "D"
+     ]
+    },
+    {
+     "q": "In a certain code, FISH is written as ILVK. How is DOG written in that code?",
+     "options": [
+      "HSK",
+      "ALD",
+      "ITL",
+      "GRJ"
+     ]
+    },
+    {
+     "q": "In a certain code, DOG is written as FQI. How is TREE written in that code?",
+     "options": [
+      "XVII",
+      "VTGG",
+      "WUHH",
+      "RPCC"
+     ]
+    },
+    {
+     "q": "If A=1, B=2, C=3 and so on, what is the sum of the letter values of the word MOON?",
+     "options": [
+      "57",
+      "59",
+      "55",
+      "56"
+     ]
+    },
+    {
+     "q": "If the word CAT is written backwards, which letter comes at the 2nd position from the left?",
+     "options": [
+      "T",
+      "Z",
+      "A",
+      "C"
+     ]
+    },
+    {
+     "q": "Which letter is at position 1 from the left in the word CAT?",
+     "options": [
+      "B",
+      "C",
+      "E",
+      "D"
+     ]
+    }
+   ],
+   "answer_key": [
+    1,
+    3,
+    3,
+    1,
+    0,
+    3,
+    1,
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "topic": "logical-direction-sense",
+   "title": "Direction Sense practice",
+   "kind": "practice",
+   "time_limit_s": 600,
+   "questions": [
+    {
+     "q": "A person walks 8 m west, then 15 m north. How far is the person from the starting point?",
+     "options": [
+      "23 m",
+      "17 m",
+      "19 m",
+      "14 m"
+     ]
+    },
+    {
+     "q": "A person walks 12 m east, then 16 m south. How far is the person from the starting point?",
+     "options": [
+      "20 m",
+      "14 m",
+      "24 m",
+      "28 m"
+     ]
+    },
+    {
+     "q": "A person facing South turns left, right, left. Which direction is the person facing now?",
+     "options": [
+      "East",
+      "North",
+      "West",
+      "South"
+     ]
+    },
+    {
+     "q": "A person facing East turns left, left, right. Which direction is the person facing now?",
+     "options": [
+      "East",
+      "West",
+      "South",
+      "North"
+     ]
+    },
+    {
+     "q": "A person facing West turns around (180 degrees). Which direction is the person facing now?",
+     "options": [
+      "South",
+      "West",
+      "North",
+      "East"
+     ]
+    },
+    {
+     "q": "A person walks 6 m west, then 8 m north. How far is the person from the starting point?",
+     "options": [
+      "10 m",
+      "12 m",
+      "14 m",
+      "7 m"
+     ]
+    },
+    {
+     "q": "A person walks 12 m west, then 16 m north. How far is the person from the starting point?",
+     "options": [
+      "20 m",
+      "24 m",
+      "14 m",
+      "28 m"
+     ]
+    },
+    {
+     "q": "A person facing West turns left, left, right. Which direction is the person facing now?",
+     "options": [
+      "East",
+      "West",
+      "North",
+      "South"
+     ]
+    },
+    {
+     "q": "A person facing North turns left, left. Which direction is the person facing now?",
+     "options": [
+      "East",
+      "West",
+      "South",
+      "North"
+     ]
+    },
+    {
+     "q": "A person facing South turns around (180 degrees). Which direction is the person facing now?",
+     "options": [
+      "West",
+      "East",
+      "North",
+      "South"
+     ]
+    }
+   ],
+   "answer_key": [
+    1,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "topic": "verbal-synonyms",
+   "title": "Synonyms practice",
+   "kind": "practice",
+   "time_limit_s": 480,
+   "questions": [
+    {
+     "q": "Choose the word closest in meaning to ABUNDANT",
+     "options": [
+      "Tiny",
+      "Rare",
+      "Scarce",
+      "Plentiful"
+     ]
+    },
+    {
+     "q": "Choose the word closest in meaning to CANDID",
+     "options": [
+      "Secretive",
+      "Frank",
+      "Shy",
+      "Rude"
+     ]
+    },
+    {
+     "q": "Choose the word closest in meaning to DILIGENT",
+     "options": [
+      "Careless",
+      "Lazy",
+      "Hardworking",
+      "Clever"
+     ]
+    },
+    {
+     "q": "Choose the word closest in meaning to ELOQUENT",
+     "options": [
+      "Silent",
+      "Fluent",
+      "Confused",
+      "Angry"
+     ]
+    },
+    {
+     "q": "Choose the word closest in meaning to FRUGAL",
+     "options": [
+      "Wealthy",
+      "Thrifty",
+      "Generous",
+      "Wasteful"
+     ]
+    },
+    {
+     "q": "Choose the word closest in meaning to OBSOLETE",
+     "options": [
+      "Fragile",
+      "Outdated",
+      "Useful",
+      "Modern"
+     ]
+    },
+    {
+     "q": "Choose the word closest in meaning to METICULOUS",
+     "options": [
+      "Careful",
+      "Lazy",
+      "Rude",
+      "Hasty"
+     ]
+    },
+    {
+     "q": "Choose the word closest in meaning to PRAGMATIC",
+     "options": [
+      "Practical",
+      "Emotional",
+      "Theoretical",
+      "Idealistic"
+     ]
+    }
+   ],
+   "answer_key": [
+    3,
+    1,
+    2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "topic": "verbal-antonyms",
+   "title": "Antonyms practice",
+   "kind": "practice",
+   "time_limit_s": 480,
+   "questions": [
+    {
+     "q": "Choose the word opposite in meaning to BENEVOLENT",
+     "options": [
+      "Gentle",
+      "Generous",
+      "Malicious",
+      "Kind"
+     ]
+    },
+    {
+     "q": "Choose the word opposite in meaning to EXPAND",
+     "options": [
+      "Grow",
+      "Stretch",
+      "Widen",
+      "Contract"
+     ]
+    },
+    {
+     "q": "Choose the word opposite in meaning to ANCIENT",
+     "options": [
+      "Antique",
+      "Modern",
+      "Historic",
+      "Old"
+     ]
+    },
+    {
+     "q": "Choose the word opposite in meaning to RELUCTANT",
+     "options": [
+      "Slow",
+      "Willing",
+      "Hesitant",
+      "Unwilling"
+     ]
+    },
+    {
+     "q": "Choose the word opposite in meaning to TRANSPARENT",
+     "options": [
+      "Thin",
+      "Opaque",
+      "Clear",
+      "Glassy"
+     ]
+    },
+    {
+     "q": "Choose the word opposite in meaning to OPTIMISTIC",
+     "options": [
+      "Cheerful",
+      "Pessimistic",
+      "Confident",
+      "Hopeful"
+     ]
+    },
+    {
+     "q": "Choose the word opposite in meaning to SCARCE",
+     "options": [
+      "Limited",
+      "Rare",
+      "Tiny",
+      "Plentiful"
+     ]
+    },
+    {
+     "q": "Choose the word opposite in meaning to VICTORY",
+     "options": [
+      "Win",
+      "Triumph",
+      "Defeat",
+      "Success"
+     ]
+    }
+   ],
+   "answer_key": [
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    3,
+    2
+   ]
+  },
+  {
+   "topic": "verbal-grammar",
+   "title": "Fill in the blanks practice",
+   "kind": "practice",
+   "time_limit_s": 480,
+   "questions": [
+    {
+     "q": "She ___ to school every day.",
+     "options": [
+      "going",
+      "gone",
+      "goes",
+      "go"
+     ]
+    },
+    {
+     "q": "Neither of the boys ___ present.",
+     "options": [
+      "were",
+      "are",
+      "have been",
+      "was"
+     ]
+    },
+    {
+     "q": "I have been living here ___ 2015.",
+     "options": [
+      "for",
+      "from",
+      "since",
+      "by"
+     ]
+    },
+    {
+     "q": "He is senior ___ me.",
+     "options": [
+      "over",
+      "from",
+      "to",
+      "than"
+     ]
+    },
+    {
+     "q": "The committee ___ its decision yesterday.",
+     "options": [
+      "announcing",
+      "have announced",
+      "announced",
+      "announce"
+     ]
+    },
+    {
+     "q": "If I ___ you, I would apply for the job.",
+     "options": [
+      "am",
+      "be",
+      "was",
+      "were"
+     ]
+    },
+    {
+     "q": "Each of the students ___ a laptop.",
+     "options": [
+      "has",
+      "were",
+      "are",
+      "have"
+     ]
+    },
+    {
+     "q": "She is good ___ mathematics.",
+     "options": [
+      "on",
+      "in",
+      "with",
+      "at"
+     ]
+    }
+   ],
+   "answer_key": [
+    2,
+    3,
+    2,
+    2,
+    2,
+    3,
+    0,
+    3
+   ]
+  },
+  {
+   "topic": null,
+   "title": "Full aptitude mock test",
+   "kind": "mock",
+   "time_limit_s": 900,
+   "questions": [
+    {
+     "q": "A trader sells an article at a 40% loss for 720. What was the cost price?",
+     "options": [
+      "1100",
+      "1150",
+      "1300",
+      "1200"
+     ]
+    },
+    {
+     "q": "An article is bought for 500 and sold for 620. Find the gain percent.",
+     "options": [
+      "34%",
+      "21%",
+      "24%",
+      "29%"
+     ]
+    },
+    {
+     "q": "The marked price of a watch is 800. A discount of 40% is given. What is the selling price?",
+     "options": [
+      "540",
+      "450",
+      "440",
+      "480"
+     ]
+    },
+    {
+     "q": "An item bought for 400 is sold for 448. What is the profit percentage?",
+     "options": [
+      "22%",
+      "12%",
+      "8%",
+      "17%"
+     ]
+    },
+    {
+     "q": "An item bought for 200 is sold for 250. What is the profit percentage?",
+     "options": [
+      "30%",
+      "21%",
+      "25%",
+      "35%"
+     ]
+    },
+    {
+     "q": "If the word BAD is written backwards, which letter comes at the 2nd position from the left?",
+     "options": [
+      "D",
+      "A",
+      "B",
+      "Z"
+     ]
+    },
+    {
+     "q": "Find the next number: 2, 6, 18, 54, ?",
+     "options": [
+      "165",
+      "166",
+      "159",
+      "162"
+     ]
+    },
+    {
+     "q": "Which letter is at position 1 from the left in the word CAT?",
+     "options": [
+      "B",
+      "C",
+      "E",
+      "D"
+     ]
+    },
+    {
+     "q": "In a certain code, CAT is written as FDW. How is BOOK written in that code?",
+     "options": [
+      "FSSO",
+      "YLLH",
+      "GTTP",
+      "ERRN"
+     ]
+    },
+    {
+     "q": "Find the next number: 14, 21, 28, 35, ?",
+     "options": [
+      "41",
+      "49",
+      "35",
+      "42"
+     ]
+    },
+    {
+     "q": "The committee ___ its decision yesterday.",
+     "options": [
+      "announcing",
+      "have announced",
+      "announced",
+      "announce"
+     ]
+    },
+    {
+     "q": "Each of the students ___ a laptop.",
+     "options": [
+      "has",
+      "were",
+      "are",
+      "have"
+     ]
+    },
+    {
+     "q": "Choose the word closest in meaning to CANDID",
+     "options": [
+      "Secretive",
+      "Frank",
+      "Shy",
+      "Rude"
+     ]
+    },
+    {
+     "q": "Choose the word closest in meaning to METICULOUS",
+     "options": [
+      "Careful",
+      "Lazy",
+      "Rude",
+      "Hasty"
+     ]
+    },
+    {
+     "q": "Choose the word closest in meaning to OBSOLETE",
+     "options": [
+      "Fragile",
+      "Outdated",
+      "Useful",
+      "Modern"
+     ]
+    }
+   ],
+   "answer_key": [
+    3,
+    2,
+    3,
+    1,
+    2,
+    1,
+    3,
+    1,
+    3,
+    3,
+    2,
+    0,
+    1,
+    0,
+    1
+   ]
+  }
+ ]
+}

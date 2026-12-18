@@ -1,0 +1,52 @@
+import { revalidatePath } from "next/cache";
+import { createClient } from "@/lib/supabase/server";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+async function add(fd: FormData) {
+  "use server";
+  const sb = await createClient();
+  const { data: { user } } = await sb.auth.getUser();
+  const title = String(fd.get("title") ?? "").trim();
+  if (!user || !title) return;
+  await sb.from("manual_solves").insert({
+    user_id: user.id, title, url: fd.get("url") || null, platform: fd.get("platform") || null,
+    topic_id: fd.get("topic_id") ? Number(fd.get("topic_id")) : null, difficulty: fd.get("difficulty") || null,
+  });
+  revalidatePath("/log");
+}
+
+const sel = "rounded-md border bg-background px-2 py-2 text-sm";
+
+export default async function Log() {
+  const sb = await createClient();
+  const { data: { user } } = await sb.auth.getUser();
+  const [{ data: topics }, { data: rows }] = await Promise.all([
+    sb.from("topics").select("id, name").eq("area", "dsa").order("sort"),
+    sb.from("manual_solves").select("id, title, url, platform, difficulty, solved_at, topics(name)").eq("user_id", user!.id).order("solved_at", { ascending: false }).limit(50),
+  ]);
+  return (
+    <div className="max-w-3xl space-y-4">
+      <h1 className="text-2xl font-semibold">Problem log</h1>
+      <p className="text-sm text-muted-foreground">Log problems you solved on LeetCode, GFG, Codeforces and other sites.</p>
+      <form action={add} className="grid gap-2 sm:grid-cols-2">
+        <Input name="title" placeholder="Problem title" required className="sm:col-span-2" />
+        <Input name="url" type="url" placeholder="Link (optional)" />
+        <Input name="platform" placeholder="Platform (LeetCode…)" />
+        <select name="topic_id" className={sel}><option value="">Topic</option>{topics?.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
+        <select name="difficulty" className={sel}><option value="">Difficulty</option><option>easy</option><option>medium</option><option>hard</option></select>
+        <Button type="submit" className="sm:col-span-2">Add</Button>
+      </form>
+      <ul className="divide-y rounded-lg border">
+        {rows?.map((r) => (
+          <li key={r.id} className="flex items-center justify-between p-3 text-sm">
+            <span>{r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline">{r.title}</a> : r.title}
+              <span className="ml-2 text-muted-foreground">{[r.platform, (r.topics as unknown as { name: string } | null)?.name, r.difficulty].filter(Boolean).join(" · ")}</span></span>
+            <span className="text-muted-foreground">{new Date(r.solved_at).toLocaleDateString()}</span>
+          </li>
+        ))}
+        {!rows?.length && <li className="p-3 text-sm text-muted-foreground">Nothing logged yet.</li>}
+      </ul>
+    </div>
+  );
+}
