@@ -6,8 +6,9 @@ import { fmtDate } from "@/lib/format";
 import { MODES } from "@/lib/experiences";
 import { createExperience } from "./actions";
 import { ExperienceFields } from "./shared";
+import { InterviewTabs } from "@/components/practice-tabs";
 
-export const metadata = { title: "Mock Interview · PlacePrep" };
+export const metadata = { title: "Interview log · PlacePrep" };
 
 export default async function Experiences() {
   const sb = await createClient();
@@ -23,12 +24,11 @@ export default async function Experiences() {
     return last.status === "active" ? (["Pending", "text-amber-400"] as const) : (["Link disabled", "text-muted-foreground"] as const);
   };
   return (
-    <div className="max-w-4xl space-y-6">
-      <div><Link href="/interviews" className="text-sm text-muted-foreground hover:underline">← Mock interviews</Link>
-        <h1 className="text-2xl font-semibold">Mock Interview</h1>
-        <p className="text-sm text-muted-foreground">Keep a record of interviews you attended, send a private link to your interviewer for structured feedback (no account needed), and keep your own notes.</p></div>
+    <div className="max-w-5xl space-y-6">
+      <div className="space-y-4"><h1 className="text-2xl font-semibold">Mock interviews</h1><InterviewTabs active="log" />
+        <p className="text-sm text-muted-foreground">Log any interview you had, here or at a company. Send the interviewer a private link to rate you (no account needed), and keep your own notes.</p></div>
       <details className="rounded-lg border p-4" open={!list?.length}>
-        <summary className="cursor-pointer font-medium text-primary">+ Add Interview Experience</summary>
+        <summary className="cursor-pointer font-medium text-primary">+ Log an interview</summary>
         <form action={createExperience} className="mt-4 grid gap-3 sm:grid-cols-2"><ExperienceFields /><Button type="submit" className="sm:col-span-2">Save interview</Button></form>
       </details>
       <section className="space-y-2">
@@ -39,7 +39,7 @@ export default async function Experiences() {
               <div className="text-sm text-muted-foreground">{fmtDate(e.interview_date)} · {e.type} · {e.round} · {MODES[e.mode]}</div></div>
             <Badge variant="outline" className={cls}>Feedback: {label}</Badge>
           </Link>); })}
-        {!list?.length && <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">No interviews yet. Add the first one above.</p>}
+        {!list?.length && <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">No interviews logged yet. Log the first one above.</p>}
       </section>
     </div>
   );

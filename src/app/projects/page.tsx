@@ -28,7 +28,7 @@ export default async function Projects({ searchParams }: { searchParams: Promise
   );
 
   return (
-    <div className="max-w-4xl space-y-6">
+    <div className="max-w-5xl space-y-6">
       <header className="space-y-1">
         <h1 className="text-2xl font-semibold">Projects</h1>
         <p className="text-muted-foreground">Track what you&apos;re building. Click a project to see milestones and browse its code.</p>

@@ -13,7 +13,7 @@ function Inline({ text }: { text: string }) {
   return <>{text.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/).map((s, j) =>
     s.startsWith("**") ? <strong key={j}>{s.slice(2, -2)}</strong>
     : s.startsWith("`") ? <code key={j} className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em]">{s.slice(1, -1)}</code>
-    : s.startsWith("*") ? <em key={j}>{s.slice(1, -1)}</em> : s)}</>;
+    : s.startsWith("*") ? <em key={j}><Inline text={s.slice(1, -1)} /></em> : s)}</>;
 }
 
 export default async function Problem({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ tab?: string }> }) {
@@ -46,7 +46,7 @@ export default async function Problem({ params, searchParams }: { params: Promis
   return (
     <div className="flex max-w-none flex-col gap-3 lg:h-[calc(100vh-5.5rem)]">
       <div className="flex shrink-0 items-center gap-3 text-sm">
-        {topic ? <Link href={`/dsa/${topic.slug}`} className="text-muted-foreground hover:text-foreground">← {topic.name}</Link> : <Link href="/dsa" className="text-muted-foreground hover:text-foreground">← DSA</Link>}
+        {topic ? <Link href={`/dsa/${topic.slug}`} className="text-muted-foreground hover:text-foreground">← {topic.name}</Link> : <Link href="/dsa" className="text-muted-foreground hover:text-foreground">← Code</Link>}
         <div className="ml-auto flex items-center gap-2"><span className="text-xs text-muted-foreground">{i >= 0 ? `${i + 1} / ${siblings!.length}` : ""}</span>{nav(prev, "prev")}{nav(next, "next")}</div>
       </div>
 

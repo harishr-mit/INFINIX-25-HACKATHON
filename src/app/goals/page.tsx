@@ -61,7 +61,7 @@ export default async function Goals() {
         <div className="flex items-start justify-between gap-1"><span className="font-medium">{g.title}</span><Del action={deleteGoal} id={g.id} /></div>
         <div className="flex flex-wrap gap-1"><PrioBadge p={g.priority} /><DueBadge due={g.due_date} today={today} finished={status === "done"} /></div>
         <Progress value={p.pct} />
-        <div className="text-xs text-muted-foreground">{p.current}/{p.target} {p.unit} · {METRIC[g.metric]}{g.topic_id ? ` · ${a.topicName(g.topic_id)}` : ""}</div>
+        <div className="text-xs text-muted-foreground">{p.unit === "%" ? `${p.current}% of ${p.target}% target` : `${p.current}/${p.target} ${p.unit}`}{g.topic_id ? ` · ${a.topicName(g.topic_id)}` : ""}</div>
         <EditBox>
           <form action={updateGoal} className="grid gap-2"><input type="hidden" name="id" value={g.id} />
             <Input name="title" defaultValue={g.title} required />
@@ -114,21 +114,23 @@ export default async function Goals() {
       </section>
 
       <section className="grid gap-3 md:grid-cols-2">
-        <form action={addGoal} className="grid gap-2 rounded-lg border border-dashed p-3 sm:grid-cols-2">
+        <form action={addGoal} className="grid content-start gap-3 rounded-lg border p-4 sm:grid-cols-2">
+          <div className="sm:col-span-2"><h3 className="font-medium">New measurable goal</h3><p className="text-xs text-muted-foreground">Tracked automatically from your solves, quizzes and interviews.</p></div>
           <input type="hidden" name="kind" value="target" />
-          <Input name="title" placeholder="Goal, e.g. Solve 20 array problems" required className="sm:col-span-2" />
-          <select name="metric" className={sel} defaultValue="problems_solved">{Object.entries(METRIC).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-          <Input name="target_value" type="number" min="1" placeholder="Target value" required />
-          <select name="topic_id" className={sel}><option value="">Any topic</option>{topics?.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
-          <Input name="due_date" type="date" />
-          <PrioSelect />
-          <Button type="submit">Add measurable goal</Button>
+          <label className="grid gap-1 text-xs text-muted-foreground sm:col-span-2">Goal<Input name="title" placeholder="e.g. Solve 20 array problems" required /></label>
+          <label className="grid gap-1 text-xs text-muted-foreground">Measure<select name="metric" className={sel} defaultValue="problems_solved">{Object.entries(METRIC).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+          <label className="grid gap-1 text-xs text-muted-foreground">Target<Input name="target_value" type="number" min="1" placeholder="e.g. 20" required /></label>
+          <label className="grid gap-1 text-xs text-muted-foreground">Topic<select name="topic_id" className={sel}><option value="">Any topic</option>{topics?.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
+          <label className="grid gap-1 text-xs text-muted-foreground">Due date<Input name="due_date" type="date" /></label>
+          <label className="grid gap-1 text-xs text-muted-foreground">Priority<PrioSelect /></label>
+          <Button type="submit" className="self-end">Add goal</Button>
         </form>
-        <form action={addGoal} className="grid content-start gap-2 rounded-lg border border-dashed p-3">
+        <form action={addGoal} className="grid content-start gap-3 rounded-lg border p-4">
+          <div><h3 className="font-medium">New to-do</h3><p className="text-xs text-muted-foreground">A one-off task you tick off yourself; drag it across the board.</p></div>
           <input type="hidden" name="kind" value="todo" />
-          <Input name="title" placeholder="Free-text to-do, e.g. Update resume" required />
-          <Input name="due_date" type="date" />
-          <PrioSelect />
+          <label className="grid gap-1 text-xs text-muted-foreground">To-do<Input name="title" placeholder="e.g. Update resume" required /></label>
+          <label className="grid gap-1 text-xs text-muted-foreground">Due date<Input name="due_date" type="date" /></label>
+          <label className="grid gap-1 text-xs text-muted-foreground">Priority<PrioSelect /></label>
           <Button type="submit">Add to-do</Button>
         </form>
       </section>
