@@ -53,7 +53,7 @@ create table project_milestones (id bigserial primary key, project_id bigint ref
 create table goals (
   id bigserial primary key, user_id uuid references profiles on delete cascade, kind text default 'target' check (kind in ('target','todo')),
   title text not null, metric text check (metric in ('problems_solved','quiz_accuracy','interviews_done')),
-  topic_id int references topics, target_value numeric, due_date date, done boolean default false, created_at timestamptz default now()
+  topic_id int references topics, target_value numeric, due_date date, done boolean default false, status text check (status in ('todo','doing','done')), priority text default 'medium' check (priority in ('low','medium','high')), created_at timestamptz default now()
 );
 create table planner_tasks (id bigserial primary key, user_id uuid references profiles on delete cascade, date date not null, title text not null, goal_id bigint references goals on delete set null, done boolean default false);
 create table notifications (id bigserial primary key, user_id uuid references profiles on delete cascade, title text, body text, link text, read boolean default false, created_at timestamptz default now());

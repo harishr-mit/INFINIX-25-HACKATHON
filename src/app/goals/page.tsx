@@ -7,10 +7,14 @@ import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { EditBox } from "@/components/edit-box";
 import { ConfirmForm } from "@/components/confirm-form";
-import { fmtDate } from "@/lib/format";
-import { addGoal, addTask, deleteGoal, deleteTask, generatePlan, toggleGoal, toggleTask, updateGoal, updateTask } from "./actions";
+import { Board, type Card, type Status } from "./board";
+import { DueBadge, PRIORITIES, PrioBadge, prioRank } from "./badges";
+import { addGoal, addTask, deleteGoal, deleteTask, generatePlan, toggleTask, updateGoal, updateTask } from "./actions";
 
 const sel = "rounded-md border bg-background px-2 py-2 text-sm";
+const PrioSelect = ({ value = "medium" }: { value?: string | null }) => (
+  <select name="priority" className={sel} defaultValue={value ?? "medium"} aria-label="Priority">{PRIORITIES.map((p) => <option key={p} value={p}>{p[0].toUpperCase() + p.slice(1)} priority</option>)}</select>
+);
 const METRIC: Record<string, string> = { problems_solved: "Problems solved", quiz_accuracy: "Quiz accuracy (%)", interviews_done: "Mock interviews done" };
 
 function Check({ action, id, done, label }: { action: (fd: FormData) => Promise<void>; id: number; done: boolean; label: string }) {
@@ -39,11 +43,40 @@ export default async function Goals() {
   ]);
   const st = streaks(a.activityDates);
   const strip = lastDays(14);
-  const targets = (goals ?? []).filter((g) => g.kind === "target");
-  const todos = (goals ?? []).filter((g) => g.kind === "todo");
+  const cards: Card[] = [...(goals ?? [])].sort((x, y) => prioRank(x.priority) - prioRank(y.priority)).map((g) => {
+    if (g.kind === "todo") {
+      const status: Status = g.status ?? (g.done ? "done" : "todo"); // status is null/absent before the goal_status migration
+      return { id: g.id, status, movable: true, node: (
+        <div className="space-y-1">
+          <div className="flex items-start justify-between gap-1"><span className={status === "done" ? "text-muted-foreground line-through" : ""}>{g.title}</span><Del action={deleteGoal} id={g.id} /></div>
+          <div className="flex flex-wrap gap-1"><PrioBadge p={g.priority} /><DueBadge due={g.due_date} today={today} finished={status === "done"} /></div>
+          <EditBox><form action={updateGoal} className="grid gap-2"><input type="hidden" name="id" value={g.id} /><Input name="title" defaultValue={g.title} required /><Input name="due_date" type="date" defaultValue={g.due_date ?? ""} /><PrioSelect value={g.priority} /><Button type="submit" size="sm">Save</Button></form></EditBox>
+        </div>) };
+    }
+    const p = progress(g as Goal, a.activity);
+    const status: Status = p.pct >= 100 ? "done" : p.current > 0 ? "doing" : "todo";
+    return { id: g.id, status, movable: false, node: (
+      <div className="space-y-2">
+        <div className="flex items-start justify-between gap-1"><span className="font-medium">{g.title}</span><Del action={deleteGoal} id={g.id} /></div>
+        <div className="flex flex-wrap gap-1"><PrioBadge p={g.priority} /><DueBadge due={g.due_date} today={today} finished={status === "done"} /></div>
+        <Progress value={p.pct} />
+        <div className="text-xs text-muted-foreground">{p.current}/{p.target} {p.unit} · {METRIC[g.metric]}{g.topic_id ? ` · ${a.topicName(g.topic_id)}` : ""}</div>
+        <EditBox>
+          <form action={updateGoal} className="grid gap-2"><input type="hidden" name="id" value={g.id} />
+            <Input name="title" defaultValue={g.title} required />
+            <select name="metric" className={sel} defaultValue={g.metric}>{Object.entries(METRIC).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+            <Input name="target_value" type="number" min="1" defaultValue={g.target_value} required />
+            <select name="topic_id" className={sel} defaultValue={g.topic_id ?? ""}><option value="">Any topic</option>{topics?.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
+            <Input name="due_date" type="date" defaultValue={g.due_date ?? ""} />
+            <PrioSelect value={g.priority} />
+            <Button type="submit" size="sm">Save</Button>
+          </form>
+        </EditBox>
+      </div>) };
+  });
 
   return (
-    <div className="max-w-3xl space-y-8">
+    <div className="max-w-5xl space-y-8">
       <div><h1 className="text-2xl font-semibold">Goals &amp; planner</h1><p className="text-sm text-muted-foreground">Plan today, set measurable goals (they track your progress automatically) and keep a checklist.</p></div>
 
       <section className="rounded-lg border p-4">
@@ -75,30 +108,11 @@ export default async function Goals() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-medium">Goals</h2>
-        {targets.map((g) => {
-          const p = progress(g as Goal, a.activity);
-          return (
-            <div key={g.id} className="space-y-2 rounded-lg border p-3">
-              <div className="flex items-center justify-between text-sm">
-                <span className="font-medium">{g.title}</span>
-                <span className="flex items-center gap-3 text-muted-foreground">{p.current}/{p.target} {p.unit}{g.due_date ? ` · due ${fmtDate(g.due_date)}` : ""}{p.pct >= 100 ? " ✓" : ""}<Del action={deleteGoal} id={g.id} /></span>
-              </div>
-              <Progress value={p.pct} />
-              <EditBox>
-                <form action={updateGoal} className="grid gap-2 sm:grid-cols-2"><input type="hidden" name="id" value={g.id} />
-                  <Input name="title" defaultValue={g.title} required className="sm:col-span-2" />
-                  <select name="metric" className={sel} defaultValue={g.metric}>{Object.entries(METRIC).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-                  <Input name="target_value" type="number" min="1" defaultValue={g.target_value} required />
-                  <select name="topic_id" className={sel} defaultValue={g.topic_id ?? ""}><option value="">Any topic</option>{topics?.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
-                  <Input name="due_date" type="date" defaultValue={g.due_date ?? ""} />
-                  <Button type="submit" size="sm" className="sm:col-span-2">Save</Button>
-                </form>
-              </EditBox>
-              <div className="text-xs text-muted-foreground">{METRIC[g.metric]}{g.topic_id ? ` · ${a.topicName(g.topic_id)}` : ""} · tracked automatically since {fmtDate(g.created_at)}</div>
-            </div>
-          );
-        })}
+        <h2 className="text-lg font-medium">Board <span className="text-sm font-normal text-muted-foreground">drag to-dos between columns; measurable goals move by themselves as you make progress</span></h2>
+        <Board cards={cards} />
+      </section>
+
+      <section className="grid gap-3 md:grid-cols-2">
         <form action={addGoal} className="grid gap-2 rounded-lg border border-dashed p-3 sm:grid-cols-2">
           <input type="hidden" name="kind" value="target" />
           <Input name="title" placeholder="Goal, e.g. Solve 20 array problems" required className="sm:col-span-2" />
@@ -106,21 +120,16 @@ export default async function Goals() {
           <Input name="target_value" type="number" min="1" placeholder="Target value" required />
           <select name="topic_id" className={sel}><option value="">Any topic</option>{topics?.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
           <Input name="due_date" type="date" />
-          <Button type="submit" className="sm:col-span-2">Add measurable goal</Button>
+          <PrioSelect />
+          <Button type="submit">Add measurable goal</Button>
         </form>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-lg font-medium">To-dos</h2>
-        <ul className="space-y-2">
-          {todos.map((g) => (
-            <li key={g.id} className="rounded-md border p-2">
-              <div className="flex items-center justify-between"><Check action={toggleGoal} id={g.id} done={g.done} label={g.title + (g.due_date ? ` (due ${fmtDate(g.due_date)})` : "")} /><Del action={deleteGoal} id={g.id} /></div>
-              <EditBox><form action={updateGoal} className="flex gap-2"><input type="hidden" name="id" value={g.id} /><Input name="title" defaultValue={g.title} required /><Input name="due_date" type="date" defaultValue={g.due_date ?? ""} className="w-40" /><Button type="submit" size="sm">Save</Button></form></EditBox>
-            </li>
-          ))}
-        </ul>
-        <form action={addGoal} className="flex gap-2"><input type="hidden" name="kind" value="todo" /><Input name="title" placeholder="Free-text to-do, e.g. Update resume" required /><Input name="due_date" type="date" className="w-40" /><Button type="submit">Add</Button></form>
+        <form action={addGoal} className="grid content-start gap-2 rounded-lg border border-dashed p-3">
+          <input type="hidden" name="kind" value="todo" />
+          <Input name="title" placeholder="Free-text to-do, e.g. Update resume" required />
+          <Input name="due_date" type="date" />
+          <PrioSelect />
+          <Button type="submit">Add to-do</Button>
+        </form>
       </section>
     </div>
   );
