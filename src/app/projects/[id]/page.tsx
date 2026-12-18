@@ -3,19 +3,20 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { parseRepo } from "@/lib/github";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { EditBox } from "@/components/edit-box";
 import { addMilestone, deleteMilestone, deleteProject, toggleMilestone, updateMilestone, updateProject } from "../actions";
 import { Field, fmtDate, hidden, ProjectFields, StatusBadge } from "../shared";
 import { StatusSelect } from "./status-select";
+import { CodeBrowser } from "./code-browser";
 
 const TABS = [["overview", "Overview"], ["milestones", "Milestones"], ["code", "Code"]] as const;
 const xBtn = "grid size-9 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-red-400";
 
-export default async function ProjectPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string }> }) {
+export default async function ProjectPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string; path?: string }> }) {
   const { id } = await params;
-  const { tab: t } = await searchParams;
+  const { tab: t, path = "" } = await searchParams;
   const tab = TABS.some(([v]) => v === t) ? t! : "overview";
   if (!/^\d+$/.test(id)) notFound();
   const sb = await createClient();
@@ -30,7 +31,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   const pct = ms.length ? (dn / ms.length) * 100 : 0;
 
   return (
-    <div className="max-w-4xl space-y-6">
+    <div className={`${tab === "code" ? "max-w-5xl" : "max-w-4xl"} space-y-6`}>
       <div className="space-y-3">
         <Link href="/projects" className="inline-flex h-9 items-center text-sm text-muted-foreground hover:text-foreground hover:underline">← Projects</Link>
         <div className="flex flex-wrap items-center gap-3">
@@ -116,24 +117,14 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
         </div>
       )}
 
-      {tab === "code" && (
+      {tab === "code" && (repo ? <CodeBrowser id={id} path={path} /> : (
         <section className="space-y-4 rounded-lg border bg-card p-4">
-          {repo ? (
-            <>
-              <p className="text-muted-foreground">Browse the files of <b className="text-foreground">{repo.owner}/{repo.repo}</b> right here, folders, source and repo details, without leaving the app.</p>
-              <div className="flex flex-wrap gap-3">
-                <Link href={`/projects/${p.id}/code`} className={`${buttonVariants()} h-10 px-5`}>Browse code</Link>
-                <a href={`https://github.com/${repo.owner}/${repo.repo}`} target="_blank" rel="noreferrer" className={`${buttonVariants({ variant: "outline" })} h-10 px-5`}>Open on GitHub ↗</a>
-              </div>
-            </>
-          ) : (
-            <p className="text-muted-foreground">
-              {p.github_url ? "The GitHub link on this project doesn't look like a repository URL (expected https://github.com/owner/repo)." : "This project has no GitHub link yet."}{" "}
-              To browse its code here, add one: open the <Link href={`/projects/${p.id}?tab=overview`} className="text-primary underline">Overview tab</Link> and use <b className="text-foreground">Edit details</b>.
-            </p>
-          )}
+          <p className="text-muted-foreground">
+            {p.github_url ? "The GitHub link on this project doesn't look like a repository URL (expected https://github.com/owner/repo)." : "This project has no GitHub link yet."}{" "}
+            To browse its code here, add one: open the <Link href={`/projects/${p.id}?tab=overview`} className="text-primary underline">Overview tab</Link> and use <b className="text-foreground">Edit details</b>.
+          </p>
         </section>
-      )}
+      ))}
     </div>
   );
 }
