@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SkillsPanel } from "@/app/projects/skills-panel";
+import { ActivityHeatmap } from "@/components/activity-heatmap";
 
 async function save(fd: FormData) {
   "use server";
@@ -56,6 +57,7 @@ export default async function Profile() {
           <div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full bg-primary" style={{ width: `${pct}%` }} /></div>
         </div>
       </div>
+      <ActivityHeatmap />
       <div className="grid items-start gap-5 lg:grid-cols-[3fr_2fr]">
         <form action={save} className="space-y-5">
           {section("Personal", "Interviewers and admins use this to understand your background.", <>{f("full_name", "Full name", "text", p?.full_name, true)}</>)}

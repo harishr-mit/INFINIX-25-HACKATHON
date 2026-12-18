@@ -1,0 +1,60 @@
+import { createClient } from "@/lib/supabase/server";
+import { loadActivity } from "@/lib/analytics/load";
+import { dayKey } from "@/lib/analytics/streak";
+
+const SHADES = ["bg-muted/50", "bg-green-900", "bg-green-700", "bg-green-600", "bg-green-400"];
+const level = (n: number) => (n === 0 ? 0 : n < 2 ? 1 : n < 4 ? 2 : n < 7 ? 3 : 4);
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** GitHub-style year grid: one cell per day, shade = number of practice actions (submissions, logged solves, quizzes, completed interviews). */
+export async function ActivityHeatmap() {
+  const sb = await createClient();
+  const { data: { user } } = await sb.auth.getUser();
+  const { activityDates } = await loadActivity(sb, user!.id);
+  const counts = new Map<string, number>();
+  for (const d of activityDates) counts.set(dayKey(d), (counts.get(dayKey(d)) ?? 0) + 1);
+
+  const today = new Date(); today.setHours(12, 0, 0, 0);
+  const start = new Date(today); start.setDate(start.getDate() - 364); start.setDate(start.getDate() - start.getDay()); // back to Sunday
+  const days: (Date | null)[] = [];
+  for (const d = new Date(start); d <= today; d.setDate(d.getDate() + 1)) days.push(new Date(d));
+  while (days.length % 7) days.push(null);
+  const weeks = days.length / 7;
+  const yearAgo = dayKey(new Date(today.getFullYear() - 1, today.getMonth(), today.getDate() + 1));
+  const total = [...counts].filter(([k]) => k >= yearAgo).reduce((s, [, n]) => s + n, 0);
+
+  let lastMonth = -1;
+  const labels = Array.from({ length: weeks }, (_, w) => {
+    const m = days[w * 7]!.getMonth();
+    if (m === lastMonth || (w > weeks - 3)) return "";
+    lastMonth = m; return MONTHS[m];
+  });
+
+  return (
+    <section className="rounded-xl border bg-card p-5">
+      <h2 className="font-medium">{total} practice actions in the last year</h2>
+      <div className="mt-4 overflow-x-auto pb-1">
+        <div className="flex w-max gap-2">
+          <div className="grid grid-rows-7 gap-[3px] pt-[18px] text-[10px] leading-[11px] text-muted-foreground">
+            {["", "Mon", "", "Wed", "", "Fri", ""].map((l, i) => <span key={i}>{l}</span>)}
+          </div>
+          <div>
+            <div className="mb-[5px] grid h-[13px] grid-flow-col auto-cols-[11px] gap-[3px] text-[10px] text-muted-foreground">
+              {labels.map((l, i) => <span key={i} className="overflow-visible whitespace-nowrap">{l}</span>)}
+            </div>
+            <div className="grid grid-flow-col grid-rows-7 auto-cols-[11px] gap-[3px]">
+              {days.map((d, i) => {
+                if (!d) return <span key={i} />;
+                const k = dayKey(d), n = counts.get(k) ?? 0;
+                return <span key={i} title={`${n} on ${d.toDateString()}`} className={`size-[11px] rounded-[2px] ${SHADES[level(n)]}`} />;
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="mt-3 flex items-center justify-end gap-1 text-[11px] text-muted-foreground">
+        Less {SHADES.map((c) => <span key={c} className={`size-[11px] rounded-[2px] ${c}`} />)} More
+      </div>
+    </section>
+  );
+}
