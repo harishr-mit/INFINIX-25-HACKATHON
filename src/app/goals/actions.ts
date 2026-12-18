@@ -13,6 +13,7 @@ async function me() {
 }
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const done = () => revalidatePath("/goals");
+const prio = (fd: FormData) => (["low", "medium", "high"].includes(str(fd, "priority")) ? str(fd, "priority") : "medium");
 
 export async function addGoal(fd: FormData) {
   const { sb, user } = await me();
@@ -22,10 +23,12 @@ export async function addGoal(fd: FormData) {
   if (kind === "target" && !["problems_solved", "quiz_accuracy", "interviews_done"].includes(metric)) return;
   const target = Number(fd.get("target_value"));
   if (kind === "target" && !(target > 0)) return;
-  await sb.from("goals").insert({
+  const row = {
     user_id: user.id, kind, title: title.slice(0, 200), metric: metric || null, target_value: kind === "target" ? target : null,
     topic_id: kind === "target" && fd.get("topic_id") ? Number(fd.get("topic_id")) : null, due_date: str(fd, "due_date") || null,
-  });
+  };
+  const { error } = await sb.from("goals").insert({ ...row, priority: prio(fd) });
+  if (error) await sb.from("goals").insert(row); // shortcut: priority column missing (migration not run), so the goal is saved without it
   done();
 }
 export async function updateGoal(fd: FormData) {
@@ -39,7 +42,8 @@ export async function updateGoal(fd: FormData) {
     if (!["problems_solved", "quiz_accuracy", "interviews_done"].includes(metric) || !(target > 0)) return;
     Object.assign(patch, { metric, target_value: target, topic_id: fd.get("topic_id") ? Number(fd.get("topic_id")) : null });
   }
-  await sb.from("goals").update(patch).eq("id", id);
+  const { error } = await sb.from("goals").update({ ...patch, priority: prio(fd) }).eq("id", id);
+  if (error) await sb.from("goals").update(patch).eq("id", id); // same fallback as addGoal
   done();
 }
 export async function updateTask(fd: FormData) {
