@@ -18,7 +18,7 @@ Run with `RUNNER=local`. `mock` cases are marked.
 | PRB-11 | Bookmarks are per browser | Second browser profile shows none (documented shortcut) | M | |
 | PRB-12 | "Pick random" | Navigates to a problem within current filter; disabled when 0 shown | M | |
 | PRB-13 | "Problem of the day" | Card shown, same problem all day, links correctly | M | |
-| PRB-14 | Practice tabs (Problems / Roadmap / Log) | Switch pages, active tab highlighted | M | |
+| PRB-14 | Practice tabs (Problem roadmap / All problems / My solves from other sites) | Switch pages, active tab highlighted | M | |
 | PRB-15 | Problem page description tab | Statement, sample input/output, difficulty, topic | M | |
 | PRB-16 | `?tab=submissions` | Table of own submissions only (status, language, time), newest first, max 30 | M | |
 | PRB-17 | Submissions tab with none | Empty state | M | |
