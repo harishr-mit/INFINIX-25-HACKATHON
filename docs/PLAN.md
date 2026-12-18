@@ -1,7 +1,5 @@
 # Implementation plan
 
-> ⏰ **HARD DEADLINE ≈ 2026-12-18 14:20.** Check the clock before each phase. If a phase overruns its box, apply the cut list and move on. A working, deployed demo beats a complete feature list.
-
 Requirements and tiers: [REQUIREMENTS.md](REQUIREMENTS.md).
 
 ## Stack (decided)

@@ -1,6 +1,6 @@
 # Requirements: Placement Preparation & Progress Tracking Platform
 
-Infinix Hackathon, Problem D. **Build window: 4 hours (ends ≈ 2026-12-18 14:20).**
+Infinix Hackathon, Problem D.
 
 ## Problem statement
 Students preparing for campus placements often struggle to monitor their progress across coding practice, technical projects and mock interviews. Develop a centralized platform that tracks preparation activities, monitors performance through analytics and helps students identify areas requiring improvement.

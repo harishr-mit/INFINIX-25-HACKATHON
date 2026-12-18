@@ -93,12 +93,12 @@ export default async function Interviews() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
           <div className="space-y-8">{requestForm}{myRequests}</div>
-          <section className="space-y-3 self-start rounded-xl border border-primary/40 bg-primary/5 p-5">
-            <h2 className="text-xl font-semibold">Interviews I take</h2>
-            <p className="text-sm text-muted-foreground">Final-year students and alumni can interview other students. Interviewers see the board of open requests, accept one, and score the candidate.</p>
+          <section className="space-y-2 self-start rounded-lg border border-primary/40 bg-primary/5 p-3">
+            <h2 className="text-sm font-semibold">Interviews I take</h2>
+            <p className="text-xs text-muted-foreground">Final-year students and alumni can interview other students.</p>
             {p?.interviewer_status === "pending" ? <p className="rounded-lg border p-3 text-sm">Your application is with an admin. You will get access to the board once it is approved.</p>
               : p?.interviewer_status === "revoked" ? <p className="rounded-lg border p-3 text-sm text-muted-foreground">Your interviewer access was revoked. Contact an admin.</p>
-              : <form action={applyInterviewer}><Button type="submit" className="w-full">Become an interviewer</Button></form>}
+              : <form action={applyInterviewer}><Button type="submit" size="sm">Become an interviewer</Button></form>}
           </section>
         </div>
       )}

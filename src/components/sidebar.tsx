@@ -8,8 +8,8 @@ import { Bell, LayoutDashboard, Code2, Brain, Mic, FolderGit2, Target, Settings,
 type Item = { href: string; label: string; hint: string; icon: typeof Bell };
 const study: Item[] = [
   { href: "/dashboard", label: "Dashboard", hint: "Your progress and what to work on next", icon: LayoutDashboard },
-  { href: "/dsa", label: "DSA practice", hint: "Solve problems and log ones you solved elsewhere", icon: Code2 },
-  { href: "/aptitude", label: "Aptitude quizzes", hint: "Timed quizzes: quant, logical, verbal", icon: Brain },
+  { href: "/dsa", label: "Code", hint: "Solve problems and log ones you solved elsewhere", icon: Code2 },
+  { href: "/aptitude", label: "Aptitude", hint: "Timed quizzes: quant, logical, verbal", icon: Brain },
   { href: "/interviews", label: "Mock interviews", hint: "Book a practice interview and get scored", icon: Mic },
   { href: "/projects", label: "Projects", hint: "Your projects, milestones and code", icon: FolderGit2 },
   { href: "/goals", label: "Goals & planner", hint: "Set goals and plan today", icon: Target },

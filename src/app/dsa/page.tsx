@@ -16,7 +16,7 @@ export default async function Dsa() {
   const total = problems?.length ?? 0;
   return (
     <div className="max-w-3xl space-y-4">
-      <h1 className="text-2xl font-semibold">DSA practice</h1>
+      <h1 className="text-2xl font-semibold">Code</h1>
       <PracticeTabs active="roadmap" />
       <p className="text-sm text-muted-foreground">Pick a topic to see its problem roadmap, then solve in the built-in editor. {solved.size}/{total} built-in problems solved · {manual?.length ?? 0} logged from other platforms</p>
       <div className="space-y-2">

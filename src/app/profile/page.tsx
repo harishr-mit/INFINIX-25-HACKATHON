@@ -23,25 +23,49 @@ export default async function Profile() {
   const sb = await createClient();
   const { data: { user } } = await sb.auth.getUser();
   const { data: p } = await sb.from("profiles").select("*").eq("id", user!.id).single();
-  const f = (name: string, label: string, type = "text", value: unknown = p?.[name]) => (
-    <label className="block space-y-1 text-sm">
-      <span className="text-muted-foreground">{label}</span>
+  const f = (name: string, label: string, type = "text", value: unknown = p?.[name], span = false) => (
+    <label className={`block space-y-1.5 text-sm ${span ? "sm:col-span-2" : ""}`}>
+      <span className="text-xs font-medium text-muted-foreground">{label}</span>
       <Input name={name} type={type} step={name === "cgpa" ? "0.01" : undefined} defaultValue={(value as string) ?? ""} />
     </label>
   );
+  const section = (title: string, desc: string, body: React.ReactNode) => (
+    <section className="rounded-xl border bg-card p-5">
+      <h2 className="font-medium">{title}</h2>
+      <p className="mb-4 text-xs text-muted-foreground">{desc}</p>
+      <div className="grid gap-4 sm:grid-cols-2">{body}</div>
+    </section>
+  );
+  const keys = ["full_name", "college", "branch", "year", "cgpa", "target_roles", "target_companies", "resume_url", "github_url", "linkedin_url"];
+  const filled = keys.filter((k) => (Array.isArray(p?.[k]) ? p![k].length : p?.[k])).length;
+  const pct = Math.round((filled / keys.length) * 100);
+  const initials = (p?.full_name || user!.email || "?").split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((w: string) => w[0].toUpperCase()).join("");
+  const links = [["Resume", p?.resume_url], ["GitHub", p?.github_url], ["LinkedIn", p?.linkedin_url]].filter(([, u]) => u);
   return (
-    <div className="max-w-xl space-y-4">
-      <h1 className="text-2xl font-semibold">Profile</h1>
-      <p className="text-sm text-muted-foreground">Signed in as {user!.email} · <span className="rounded-full bg-muted px-2 py-0.5 text-xs capitalize">{p?.role}</span>. Complete this once: interviewers and admins use it to understand your background.</p>
-      <form action={save} className="space-y-3">
-        {f("full_name", "Full name")}{f("college", "College")}{f("branch", "Branch")}
-        {f("year", "Year", "number")}{f("cgpa", "CGPA", "number")}
-        {f("target_roles", "Target roles (comma separated)", "text", p?.target_roles?.join(", "))}
-        {f("target_companies", "Target companies (comma separated)", "text", p?.target_companies?.join(", "))}
-        {f("resume_url", "Resume link", "url")}{f("github_url", "GitHub", "url")}{f("linkedin_url", "LinkedIn", "url")}
-        <Button type="submit">Save</Button>
-      </form>
-      <SkillsPanel />
+    <div className="mx-auto max-w-5xl space-y-5">
+      <div className="flex flex-wrap items-center gap-5 rounded-xl border bg-card p-5">
+        <div className="flex size-16 items-center justify-center rounded-full bg-primary/15 text-xl font-semibold text-primary">{initials}</div>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2"><h1 className="truncate text-2xl font-semibold">{p?.full_name || "Your name"}</h1><span className="rounded-full bg-muted px-2 py-0.5 text-xs capitalize">{p?.role}</span></div>
+          <p className="text-sm text-muted-foreground">{[p?.branch, p?.year && `Year ${p.year}`, p?.college].filter(Boolean).join(" · ") || "Add your education below"}</p>
+          <p className="text-xs text-muted-foreground">{user!.email}</p>
+          {links.length > 0 && <div className="mt-2 flex gap-3 text-xs">{links.map(([l, u]) => <a key={l} href={u} target="_blank" rel="noreferrer" className="text-primary hover:underline">{l} ↗</a>)}</div>}
+        </div>
+        <div className="w-44 space-y-1.5">
+          <div className="flex justify-between text-xs"><span className="text-muted-foreground">Profile complete</span><span className="font-medium">{pct}%</span></div>
+          <div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full bg-primary" style={{ width: `${pct}%` }} /></div>
+        </div>
+      </div>
+      <div className="grid items-start gap-5 lg:grid-cols-[3fr_2fr]">
+        <form action={save} className="space-y-5">
+          {section("Personal", "Interviewers and admins use this to understand your background.", <>{f("full_name", "Full name", "text", p?.full_name, true)}</>)}
+          {section("Education", "Where you study.", <>{f("college", "College", "text", p?.college, true)}{f("branch", "Branch")}{f("year", "Year", "number")}{f("cgpa", "CGPA", "number")}</>)}
+          {section("Career targets", "Comma separated.", <>{f("target_roles", "Target roles", "text", p?.target_roles?.join(", "), true)}{f("target_companies", "Target companies", "text", p?.target_companies?.join(", "), true)}</>)}
+          {section("Links", "Public profiles recruiters can open.", <>{f("resume_url", "Resume link", "url", p?.resume_url, true)}{f("github_url", "GitHub", "url")}{f("linkedin_url", "LinkedIn", "url")}</>)}
+          <Button type="submit">Save changes</Button>
+        </form>
+        <SkillsPanel />
+      </div>
     </div>
   );
 }
