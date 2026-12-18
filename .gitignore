@@ -1,0 +1,28 @@
+# Agent files: strictly local
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# Secrets & user data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Logs & temp
+*.log
+tmp/
+
+# Stack-specific: Next.js / Node / Vercel
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
