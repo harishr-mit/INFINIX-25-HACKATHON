@@ -35,7 +35,7 @@ export default async function Aptitude() {
   const mock = quizzes?.find((q) => q.kind === "mock");
   return (
     <div className="max-w-3xl space-y-6">
-      <div><h1 className="text-2xl font-semibold">Aptitude quizzes</h1><p className="text-sm text-muted-foreground">Pick a quiz, press Start, and answer before the timer ends. Your accuracy per topic feeds your dashboard.</p></div>
+      <div><h1 className="text-2xl font-semibold">Aptitude</h1><p className="text-sm text-muted-foreground">Pick a quiz, press Start, and answer before the timer ends. Your accuracy per topic feeds your dashboard.</p></div>
       {mock && <section className="space-y-2"><h2 className="text-sm uppercase tracking-wide text-muted-foreground">Mock test</h2>{card(mock, mock.title)}</section>}
       {AREAS.map(([prefix, label]) => (
         <section key={prefix} className="space-y-2">

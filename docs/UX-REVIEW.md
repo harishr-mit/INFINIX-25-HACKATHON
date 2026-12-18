@@ -300,7 +300,7 @@ New or confirmed findings:
 
 ## 4. To-do list
 
-Deadline 14:20. Estimates are for one person. Priority: **P1** do now · **P2** if time · **P3** after demo / pitch slide "next steps".
+Estimates are for one person. Priority: **P1** do now · **P2** if time · **P3** after demo / pitch slide "next steps".
 
 | Pri | ID | Task | Fixes | Est. | Status |
 |-|-|-|-|-|-|
@@ -340,7 +340,7 @@ Deadline 14:20. Estimates are for one person. Priority: **P1** do now · **P2** 
 | P3 | T34 | Proper-case language names; misc polish | V7 | 5 min | todo |
 | P3 | T35 | Test on a real phone width (Chrome DevTools device mode); not testable in this pass | G3 | 15 min | todo |
 
-**What fits before 14:20:** T1 is done. T2 + T3 + T4(cheap) + T6 + T8 ≈ 105 min, so it does **not all fit**. Smallest demo-worthy slice: **T3 + T2 simplified, T4 cheap, T6, T8** (about 80 min), everything else goes on the pitch slide as next steps.
+**What fits:** T1 is done. T2 + T3 + T4(cheap) + T6 + T8 ≈ 105 min, so it does **not all fit**. Smallest demo-worthy slice: **T3 + T2 simplified, T4 cheap, T6, T8** (about 80 min), everything else goes on the pitch slide as next steps.
 
 ## 5. Decisions needed
 1. Top bar (T4, 40 min) or cheap bottom-of-sidebar group (10 min) for the relocation?

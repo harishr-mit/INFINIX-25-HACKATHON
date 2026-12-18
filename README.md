@@ -1,7 +1,3 @@
-# ⏰⏰⏰ HARD DEADLINE: ~4 HOURS TOTAL — ENDS ≈ 2026-12-18 14:20 ⏰⏰⏰
-# 🚨 EVERY DECISION MUST FIT THIS LIMIT. CHECK THE CLOCK (hook `Now:`) EVERY PROMPT. 🚨
-# 🚨 CUT SCOPE BEFORE MISSING THE DEADLINE. A WORKING DEMO BEATS A HALF-BUILT FEATURE LIST. 🚨
-
 # Placement Preparation & Progress Tracking Platform
 
 > For humans. Agent notes live in `.claude/` (local only).
