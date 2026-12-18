@@ -1,0 +1,574 @@
+{
+ "AUTH-01": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-02": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-03": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-04": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-05": {
+  "r": "P",
+  "note": "streamed redirect (HTTP 200 + client redirect to /dashboard)"
+ },
+ "AUTH-06": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-07": {
+  "r": "P",
+  "note": "error: User already registered"
+ },
+ "AUTH-08": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-09": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-10": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-11": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-12": {
+  "r": "-",
+  "note": "client-side toggle: browser check"
+ },
+ "AUTH-13": {
+  "r": "P",
+  "note": "Supabase answers HTTP 302 (provider ENABLED)"
+ },
+ "AUTH-14": {
+  "r": "-",
+  "note": "needs a real Google account sign-in (user-owned)"
+ },
+ "AUTH-15": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-16": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-17": {
+  "r": "-",
+  "note": "browser check (sign-out click, back button)"
+ },
+ "AUTH-18": {
+  "r": "-",
+  "note": "needs waiting out the token lifetime (1 h): not run"
+ },
+ "AUTH-19": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-20": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-21": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-22": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-23": {
+  "r": "-",
+  "note": "mobile viewport: browser check"
+ },
+ "AUTH-24": {
+  "r": "P",
+  "note": ""
+ },
+ "AUTH-25": {
+  "r": "-",
+  "note": "needs a forced server error: not run"
+ },
+ "PROF-01": {
+  "r": "P",
+  "note": ""
+ },
+ "PROF-02": {
+  "r": "P",
+  "note": ""
+ },
+ "PROF-03": {
+  "r": "P",
+  "note": ""
+ },
+ "PROF-04": {
+  "r": "P",
+  "note": ""
+ },
+ "PROF-05": {
+  "r": "P",
+  "note": ""
+ },
+ "PROF-06": {
+  "r": "P",
+  "note": ""
+ },
+ "PROF-07": {
+  "r": "P",
+  "note": ""
+ },
+ "PROF-08": {
+  "r": "P",
+  "note": ""
+ },
+ "PROF-09": {
+  "r": "P",
+  "note": ""
+ },
+ "PROF-10": {
+  "r": "P",
+  "note": ""
+ },
+ "PROF-11": {
+  "r": "P",
+  "note": ""
+ },
+ "HEAT-02": {
+  "r": "P",
+  "note": ""
+ },
+ "SKILL-02": {
+  "r": "P",
+  "note": ""
+ },
+ "HEAT-01": {
+  "r": "P",
+  "note": ""
+ },
+ "HEAT-03": {
+  "r": "P",
+  "note": ""
+ },
+ "HEAT-04": {
+  "r": "P",
+  "note": ""
+ },
+ "SKILL-01": {
+  "r": "P",
+  "note": ""
+ },
+ "SKILL-03": {
+  "r": "P",
+  "note": ""
+ },
+ "SET-01": {
+  "r": "P",
+  "note": ""
+ },
+ "SET-03": {
+  "r": "-",
+  "note": "client-side form (wrong current password message): browser check"
+ },
+ "SET-04": {
+  "r": "-",
+  "note": "client-side form (mismatch message): browser check"
+ },
+ "SET-02": {
+  "r": "P",
+  "note": "API-level only (the form's client-side wrapper is covered by SET-03/04 in browser)"
+ },
+ "SET-05": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-01": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-02": {
+  "r": "-",
+  "note": "client-side filter: browser check"
+ },
+ "PRB-03": {
+  "r": "-",
+  "note": "client-side filter: browser check"
+ },
+ "PRB-04": {
+  "r": "-",
+  "note": "client-side filter: browser check"
+ },
+ "PRB-05": {
+  "r": "-",
+  "note": "client-side filter: browser check"
+ },
+ "PRB-06": {
+  "r": "-",
+  "note": "client-side filter: browser check"
+ },
+ "PRB-07": {
+  "r": "-",
+  "note": "client-side: browser check"
+ },
+ "PRB-08": {
+  "r": "-",
+  "note": "client-side: browser check"
+ },
+ "PRB-09": {
+  "r": "-",
+  "note": "localStorage: browser check"
+ },
+ "PRB-10": {
+  "r": "-",
+  "note": "localStorage: browser check"
+ },
+ "PRB-11": {
+  "r": "-",
+  "note": "localStorage: browser check"
+ },
+ "PRB-12": {
+  "r": "-",
+  "note": "client-side: browser check"
+ },
+ "PRB-13": {
+  "r": "P",
+  "note": "Find First and Last Position"
+ },
+ "PRB-14": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-15": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-18": {
+  "r": "P",
+  "note": "HTTP 200 (streamed soft-404) but renders the not-found page with noindex"
+ },
+ "PRB-17": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-22": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-23": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-24": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-26": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-27": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-28": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-29": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-30": {
+  "r": "P",
+  "note": "6742 ms"
+ },
+ "PRB-31": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-32": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-33": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-34": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-35": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-36": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-37": {
+  "r": "-",
+  "note": "UI spinner state: browser check"
+ },
+ "PRB-38": {
+  "r": "-",
+  "note": "UI offline state: browser check"
+ },
+ "PRB-16": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-40": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-39": {
+  "r": "P",
+  "note": ""
+ },
+ "PRB-41": {
+  "r": "P",
+  "note": "structure only (107 problems, 4 starters, tests present); reference solutions run via scripts/test-runner.ts"
+ },
+ "DSA-01": {
+  "r": "P",
+  "note": ""
+ },
+ "DSA-02": {
+  "r": "P",
+  "note": ""
+ },
+ "DSA-03": {
+  "r": "P",
+  "note": ""
+ },
+ "DSA-04": {
+  "r": "P",
+  "note": ""
+ },
+ "DSA-05": {
+  "r": "P",
+  "note": ""
+ },
+ "DSA-06": {
+  "r": "P",
+  "note": ""
+ },
+ "DSA-07": {
+  "r": "P",
+  "note": ""
+ },
+ "DSA-08": {
+  "r": "P",
+  "note": ""
+ },
+ "DSA-09": {
+  "r": "P",
+  "note": ""
+ },
+ "LOG-11": {
+  "r": "P",
+  "note": ""
+ },
+ "LOG-01": {
+  "r": "P",
+  "note": ""
+ },
+ "LOG-02": {
+  "r": "P",
+  "note": ""
+ },
+ "LOG-03": {
+  "r": "P",
+  "note": ""
+ },
+ "LOG-04": {
+  "r": "F",
+  "note": "add stored url=\"javascript:alert(1)\": the add form action does not validate the scheme (update and import do)"
+ },
+ "LOG-05": {
+  "r": "P",
+  "note": ""
+ },
+ "LOG-06": {
+  "r": "P",
+  "note": ""
+ },
+ "LOG-07": {
+  "r": "P",
+  "note": ""
+ },
+ "LOG-08": {
+  "r": "P",
+  "note": "server action only; confirm dialog Cancel path is a browser check"
+ },
+ "LOG-09": {
+  "r": "P",
+  "note": ""
+ },
+ "LOG-10": {
+  "r": "P",
+  "note": ""
+ },
+ "LOG-12": {
+  "r": "P",
+  "note": ""
+ },
+ "CSV-01": {
+  "r": "P",
+  "note": ""
+ },
+ "CSV-02": {
+  "r": "-",
+  "note": "UI mapping selects: browser check"
+ },
+ "CSV-03": {
+  "r": "P",
+  "note": ""
+ },
+ "CSV-04": {
+  "r": "P",
+  "note": ""
+ },
+ "CSV-05": {
+  "r": "P",
+  "note": ""
+ },
+ "CSV-06": {
+  "r": "P",
+  "note": ""
+ },
+ "CSV-07": {
+  "r": "P",
+  "note": ""
+ },
+ "CSV-08": {
+  "r": "P",
+  "note": "filter is client-side (importer.tsx) using isSolved"
+ },
+ "CSV-09": {
+  "r": "P",
+  "note": ""
+ },
+ "CSV-10": {
+  "r": "P",
+  "note": "\"12/03/2025\" parses as 2025-12-02 (US month/day; ambiguous)"
+ },
+ "CSV-11": {
+  "r": "P",
+  "note": ""
+ },
+ "CSV-12": {
+  "r": "P",
+  "note": ""
+ },
+ "CSV-13": {
+  "r": "P",
+  "note": ""
+ },
+ "CSV-14": {
+  "r": "P",
+  "note": ""
+ },
+ "CSV-15": {
+  "r": "P",
+  "note": "signed-out POST is redirected to /login by the proxy before reaching the action"
+ },
+ "CSV-16": {
+  "r": "-",
+  "note": "file chooser: browser check"
+ },
+ "CSV-17": {
+  "r": "P",
+  "note": ""
+ },
+ "APT-01": {
+  "r": "P",
+  "note": ""
+ },
+ "APT-02": {
+  "r": "P",
+  "note": ""
+ },
+ "APT-03": {
+  "r": "-",
+  "note": "client-side quiz UI/timer: browser check"
+ },
+ "APT-04": {
+  "r": "-",
+  "note": "client-side quiz UI/timer: browser check"
+ },
+ "APT-05": {
+  "r": "-",
+  "note": "client-side quiz UI/timer: browser check"
+ },
+ "APT-06": {
+  "r": "-",
+  "note": "client-side quiz UI/timer: browser check"
+ },
+ "APT-07": {
+  "r": "-",
+  "note": "client-side quiz UI/timer: browser check"
+ },
+ "APT-08": {
+  "r": "-",
+  "note": "client-side quiz UI/timer: browser check"
+ },
+ "APT-12": {
+  "r": "-",
+  "note": "client-side quiz UI/timer: browser check"
+ },
+ "APT-14": {
+  "r": "-",
+  "note": "client-side quiz UI/timer: browser check"
+ },
+ "APT-15": {
+  "r": "P",
+  "note": ""
+ },
+ "APT-10": {
+  "r": "P",
+  "note": ""
+ },
+ "APT-11": {
+  "r": "P",
+  "note": ""
+ },
+ "APT-09": {
+  "r": "-",
+  "note": "confirm-submit UI: browser check"
+ },
+ "APT-13": {
+  "r": "F",
+  "note": "low severity: SERVER INSERTS 2 rows for 2 concurrent submits; de-duplication exists only in the client (sent ref), so a replayed request is stored twice (UI guard itself not verified here)"
+ },
+ "APT-16": {
+  "r": "P",
+  "note": ""
+ },
+ "APT-17": {
+  "r": "P",
+  "note": ""
+ },
+ "APT-18": {
+  "r": "P",
+  "note": ""
+ },
+ "APT-19": {
+  "r": "P",
+  "note": ""
+ },
+ "APT-20": {
+  "r": "P",
+  "note": "list + heatmap checked; dashboard quiz widgets are covered in DASH tests"
+ }
+}
