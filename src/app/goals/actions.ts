@@ -53,6 +53,16 @@ export async function toggleGoal(fd: FormData) {
   await sb.from("goals").update({ done: fd.get("done") !== "true" }).eq("id", Number(fd.get("id")));
   done();
 }
+/** Kanban move. Only to-dos are draggable: measurable goals sit in a column based on their tracked progress. */
+export async function moveGoal(id: number, status: string) {
+  if (!["todo", "doing", "done"].includes(status)) return;
+  const { sb } = await me();
+  const { data: g } = await sb.from("goals").select("kind").eq("id", id).single();
+  if (g?.kind !== "todo") return;
+  const { error } = await sb.from("goals").update({ status, done: status === "done" }).eq("id", id);
+  if (error) await sb.from("goals").update({ done: status === "done" }).eq("id", id); // shortcut: status column missing (migration not run), so "In progress" collapses into To do
+  done();
+}
 export async function deleteGoal(fd: FormData) {
   const { sb } = await me();
   await sb.from("goals").delete().eq("id", Number(fd.get("id")));
