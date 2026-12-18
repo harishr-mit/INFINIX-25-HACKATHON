@@ -16,7 +16,7 @@ Code: `supabase/schema.sql`, `supabase/migrations/mock_interview.sql`, `src/prox
 | SEC-10 | Hidden test cases never in `/api/run` response, even on Wrong Answer | Only case number | A | |
 | SEC-11 | XSS: title/notes/details/feedback text with `<script>`, `"><img onerror>` | Rendered as text everywhere | M | |
 | SEC-12 | `javascript:` and `data:` URLs in project/log/resume/GitHub/LinkedIn fields | Not rendered as clickable (project/log nulled; profile links must be checked) | M | |
-| SEC-13 | Open redirect via `/auth/callback?next=https://evil.com` | Stays on same origin | A | |
+| SEC-13 | `/auth/callback?code=bad&next=https://evil.com` | Always redirects to own origin (`/login?error=auth`); `next` ignored | A | |
 | SEC-14 | CSRF on server actions from another origin | Next rejects cross-origin action | A | |
 | SEC-15 | Feedback token entropy | 32 random bytes; not derivable from ids | A | |
 | SEC-16 | Feedback rate limit map cannot grow unbounded | Cleared past 5000 keys | A | |

@@ -31,11 +31,11 @@ Branch `testing` (this worktree) = everything pushed so far. Not included: branc
 | [06-experiences-feedback.md](06-experiences-feedback.md) | Interview experiences, notes, public feedback link | 36 |
 | [07-goals-planner.md](07-goals-planner.md) | Goals, to-dos, planner, streak | 27 |
 | [08-projects.md](08-projects.md) | Projects, milestones, GitHub code browser | 30 |
-| [09-dashboard-analytics.md](09-dashboard-analytics.md) | Dashboard, widgets, readiness, peers, unit tests | 30 |
+| [09-dashboard-analytics.md](09-dashboard-analytics.md) | Dashboard, widgets, readiness, peers, unit tests | 28 |
 | [10-admin-notifications.md](10-admin-notifications.md) | Admin cohort/approvals, notifications | 24 |
-| [11-security-nonfunctional.md](11-security-nonfunctional.md) | RLS, data leaks, rate limit, responsive, a11y, perf | 28 |
+| [11-security-nonfunctional.md](11-security-nonfunctional.md) | RLS, data leaks, rate limit, responsive, a11y, perf | 26 |
 
-**Total: 356 tests.**
+**Total: 354 tests** (A = scriptable, M = manual browser check).
 
 ## Already automated (re-run first)
 | Command | Covers |

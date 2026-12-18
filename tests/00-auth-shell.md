@@ -17,8 +17,8 @@ Code: `src/app/login`, `src/app/auth/callback`, `src/proxy.ts`, `src/components/
 | AUTH-11 | Sign in with unknown email | Error shown | M | |
 | AUTH-12 | Toggle sign-in / sign-up mode on `/login` | Name field only in sign-up mode | M | |
 | AUTH-13 | "Continue with Google" with provider disabled | Clear failure, no blank page | M | |
-| AUTH-14 | "Continue with Google" with provider enabled | Round-trip through `/auth/callback`, signed in | M | |
-| AUTH-15 | `/auth/callback` with no/invalid `code` | Falls back to `/login`, no 500 | A | |
+| AUTH-14 | "Continue with Google" with provider enabled | Round-trip through `/auth/callback`, signed in, lands on `/profile` | M | |
+| AUTH-15 | `/auth/callback` with no/invalid `code` | Redirects to `/login?error=auth`, no 500 | A | |
 | AUTH-16 | Signed-in user opens `/login` | Page renders without sidebar (no crash) | M | |
 | AUTH-17 | Sidebar "Sign out" | Session cleared, `/login`; back button does not show data | M | |
 | AUTH-18 | Session refresh: leave app idle past token expiry, click a link | Still signed in (proxy refreshes) | M | |
