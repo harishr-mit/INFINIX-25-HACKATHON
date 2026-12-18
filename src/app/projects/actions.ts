@@ -23,6 +23,22 @@ export async function addProject(fd: FormData) {
   });
   done();
 }
+export async function updateProject(fd: FormData) {
+  const { sb } = await me();
+  const title = str(fd, "title");
+  if (!title) return;
+  await sb.from("projects").update({
+    title: title.slice(0, 120), description: str(fd, "description").slice(0, 1000),
+    tech_stack: str(fd, "tech_stack").split(",").map((s) => s.trim()).filter(Boolean).slice(0, 15), github_url: httpOrNull(str(fd, "github_url")),
+  }).eq("id", Number(fd.get("id")));
+  done();
+}
+export async function updateMilestone(fd: FormData) {
+  const { sb } = await me();
+  const title = str(fd, "title");
+  if (title) await sb.from("project_milestones").update({ title: title.slice(0, 200), due: str(fd, "due") || null }).eq("id", Number(fd.get("id")));
+  done();
+}
 export async function setStatus(fd: FormData) {
   const { sb } = await me();
   const status = str(fd, "status");

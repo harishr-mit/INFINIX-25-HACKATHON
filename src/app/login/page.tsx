@@ -4,6 +4,14 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { BarChart3, Brain, Code2, Mic } from "lucide-react";
+
+const PITCH = [
+  { icon: Code2, title: "Practice DSA", text: "Solve topic-wise problems in the built-in editor, judged on test cases. Import your LeetCode history from a CSV." },
+  { icon: Brain, title: "Train aptitude", text: "Topic quizzes and timed mocks, with accuracy tracked per topic." },
+  { icon: Mic, title: "Mock interviews", text: "Book a peer interviewer, get rubric-based scores and written feedback." },
+  { icon: BarChart3, title: "See what to fix", text: "Readiness by topic, streaks and goals show where to spend your next hour." },
+];
 
 export default function Login() {
   const router = useRouter();
@@ -28,8 +36,22 @@ export default function Login() {
   const google = () => sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${location.origin}/auth/callback` } });
 
   return (
-    <div className="mx-auto mt-24 w-full max-w-sm space-y-4">
-      <h1 className="text-2xl font-semibold">{mode === "in" ? "Sign in" : "Create account"}</h1>
+    <div className="mx-auto mt-10 grid w-full max-w-4xl items-center gap-10 md:mt-20 md:grid-cols-2">
+      <section className="space-y-6">
+        <div className="text-sm font-medium text-muted-foreground">PlacePrep</div>
+        <h1 className="text-4xl font-semibold leading-tight">Your placement prep, in one place.</h1>
+        <p className="text-muted-foreground">Track coding practice, projects, aptitude and mock interviews, and see exactly what to improve next.</p>
+        <ul className="space-y-4">
+          {PITCH.map(({ icon: Icon, title, text }) => (
+            <li key={title} className="flex gap-3">
+              <Icon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+              <div><div className="font-medium">{title}</div><p className="text-sm text-muted-foreground">{text}</p></div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    <div className="w-full max-w-sm space-y-4 justify-self-center rounded-xl border p-6">
+      <h2 className="text-2xl font-semibold">{mode === "in" ? "Sign in" : "Create account"}</h2>
       <form onSubmit={submit} className="space-y-3">
         {mode === "up" && <Input placeholder="Full name" value={name} onChange={(e) => setName(e.target.value)} required />}
         <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
@@ -41,6 +63,7 @@ export default function Login() {
       <button className="text-sm text-muted-foreground underline" onClick={() => setMode(mode === "in" ? "up" : "in")}>
         {mode === "in" ? "No account? Sign up" : "Have an account? Sign in"}
       </button>
+    </div>
     </div>
   );
 }

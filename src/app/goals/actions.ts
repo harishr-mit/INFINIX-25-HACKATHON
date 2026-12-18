@@ -28,6 +28,26 @@ export async function addGoal(fd: FormData) {
   });
   done();
 }
+export async function updateGoal(fd: FormData) {
+  const { sb } = await me();
+  const id = Number(fd.get("id")), title = str(fd, "title");
+  const { data: g } = await sb.from("goals").select("kind").eq("id", id).single();
+  if (!g || !title) return;
+  const patch: Record<string, unknown> = { title: title.slice(0, 200), due_date: str(fd, "due_date") || null };
+  if (g.kind === "target") {
+    const metric = str(fd, "metric"), target = Number(fd.get("target_value"));
+    if (!["problems_solved", "quiz_accuracy", "interviews_done"].includes(metric) || !(target > 0)) return;
+    Object.assign(patch, { metric, target_value: target, topic_id: fd.get("topic_id") ? Number(fd.get("topic_id")) : null });
+  }
+  await sb.from("goals").update(patch).eq("id", id);
+  done();
+}
+export async function updateTask(fd: FormData) {
+  const { sb } = await me();
+  const title = str(fd, "title");
+  if (title) await sb.from("planner_tasks").update({ title: title.slice(0, 200) }).eq("id", Number(fd.get("id")));
+  done();
+}
 export async function toggleGoal(fd: FormData) {
   const { sb } = await me();
   await sb.from("goals").update({ done: fd.get("done") !== "true" }).eq("id", Number(fd.get("id")));

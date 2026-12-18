@@ -5,7 +5,8 @@ import { RUBRIC, STATUS_LABEL, TYPES } from "@/lib/interviews";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { acceptRequest, cancelRequest, rateInterviewer, submitScore } from "../actions";
+import { EditBox } from "@/components/edit-box";
+import { acceptRequest, cancelRequest, rateInterviewer, submitScore, updateRequest } from "../actions";
 
 export default async function InterviewPage({ params }: { params: Promise<{ id: string }> }) {
   const id = Number((await params).id);
@@ -93,6 +94,17 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
           <select name="rating" defaultValue="5" className={sel}>{[1, 2, 3, 4, 5].map((n) => <option key={n}>{n}</option>)}</select>
           <Button type="submit" size="sm">Send</Button>
         </form>
+      )}
+
+      {isStudent && r.status === "open" && (
+        <EditBox>
+          <form action={updateRequest} className="grid gap-2 sm:grid-cols-2"><input type="hidden" name="id" value={id} />
+            <select name="type" defaultValue={r.type} className={sel}>{Object.entries(TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+            <Input name="topics" defaultValue={r.topics?.join(", ") ?? ""} placeholder="Topics (comma separated)" />
+            <Input name="slots" defaultValue={r.preferred_slots ?? ""} placeholder="Preferred slots" className="sm:col-span-2" />
+            <Button type="submit" size="sm" className="sm:col-span-2">Save</Button>
+          </form>
+        </EditBox>
       )}
 
       {isStudent && ["open", "scheduled"].includes(r.status) && (

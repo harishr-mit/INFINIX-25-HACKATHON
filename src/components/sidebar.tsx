@@ -3,7 +3,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
 import { useEffect } from "react";
-import { Bell, LayoutDashboard, Code2, ListChecks, Brain, Mic, FolderGit2, Target, Shield, User } from "lucide-react";
+import { Bell, LayoutDashboard, Code2, ListChecks, Brain, Mic, FolderGit2, Target, Settings, Shield, User } from "lucide-react";
 
 const nav = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -15,6 +15,7 @@ const nav = [
   { href: "/goals", label: "Goals & planner", icon: Target },
   { href: "/notifications", label: "Notifications", icon: Bell },
   { href: "/profile", label: "Profile", icon: User },
+  { href: "/settings", label: "Settings", icon: Settings },
   { href: "/admin", label: "Admin", icon: Shield },
 ];
 
@@ -24,7 +25,7 @@ export function Sidebar({ unread = 0, isAdmin = false }: { unread?: number; isAd
   // pick up notifications created by other users (layouts do not re-render on their own)
   useEffect(() => { const t = setInterval(() => router.refresh(), 30000); return () => clearInterval(t); }, [router]);
   if (path.startsWith("/login")) return null;
-  const out = async () => { await createClient().auth.signOut(); router.push("/login"); router.refresh(); };
+  const out = async () => { await createClient().auth.signOut({ scope: "local" }); router.push("/login"); router.refresh(); };
   return (
     <aside className="w-56 shrink-0 border-r border-sidebar-border bg-sidebar p-3 min-h-screen">
       <div className="px-2 py-3 text-lg font-semibold">PlacePrep</div>

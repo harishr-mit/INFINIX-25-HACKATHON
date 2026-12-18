@@ -5,7 +5,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
-import { addMilestone, addProject, deleteMilestone, deleteProject, setStatus, toggleMilestone } from "./actions";
+import Link from "next/link";
+import { parseRepo } from "@/lib/github";
+import { EditBox } from "@/components/edit-box";
+import { addMilestone, addProject, deleteMilestone, deleteProject, setStatus, toggleMilestone, updateMilestone, updateProject } from "./actions";
 
 const sel = "rounded-md border bg-background px-2 py-2 text-sm";
 const LEVEL_STYLE = { Advanced: "text-green-400", Intermediate: "text-yellow-400", Beginner: "text-muted-foreground" } as const;
@@ -50,7 +53,8 @@ export default async function Projects() {
             <div key={p.id} className="space-y-3 rounded-lg border p-4">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="font-medium">{p.title} {p.github_url && <a href={p.github_url} target="_blank" rel="noreferrer" className="ml-2 text-sm font-normal underline">GitHub</a>}</div>
+                  <div className="font-medium">{p.title} {p.github_url && <a href={p.github_url} target="_blank" rel="noreferrer" className="ml-2 text-sm font-normal underline">GitHub</a>}
+                    {parseRepo(p.github_url) && <Link href={`/projects/${p.id}/code`} className="ml-2 text-sm font-normal underline">Browse code</Link>}</div>
                   {p.description && <p className="text-sm text-muted-foreground">{p.description}</p>}
                   <div className="mt-2 flex flex-wrap gap-1">{p.tech_stack?.map((t: string) => <Badge key={t} variant="secondary">{t}</Badge>)}</div>
                 </div>
@@ -61,14 +65,28 @@ export default async function Projects() {
                   <form action={deleteProject}>{hidden("id", p.id)}<button className="text-xs text-muted-foreground hover:text-red-400" aria-label="delete project">✕</button></form>
                 </div>
               </div>
+              <EditBox>
+                <form action={updateProject} className="grid gap-2 sm:grid-cols-2">{hidden("id", p.id)}
+                  <Input name="title" defaultValue={p.title} required className="sm:col-span-2" />
+                  <Input name="description" defaultValue={p.description ?? ""} placeholder="Short description" className="sm:col-span-2" />
+                  <Input name="tech_stack" defaultValue={p.tech_stack?.join(", ") ?? ""} placeholder="Tech stack (comma separated)" />
+                  <Input name="github_url" type="url" defaultValue={p.github_url ?? ""} placeholder="GitHub URL" />
+                  <Button type="submit" size="sm" className="sm:col-span-2">Save</Button>
+                </form>
+              </EditBox>
               {ms.length > 0 && <Progress value={(dn / ms.length) * 100} />}
               <ul className="space-y-1">
                 {ms.map((m) => (
-                  <li key={m.id} className="flex items-center justify-between text-sm">
+                  <li key={m.id} className="text-sm"><div className="flex items-center justify-between">
                     <form action={toggleMilestone}>{hidden("id", m.id)}{hidden("done", String(m.done))}
                       <button className={`flex items-center gap-2 ${m.done ? "text-muted-foreground line-through" : ""}`}>
                         <span className={`grid size-4 place-items-center rounded border ${m.done ? "border-green-500 bg-green-500 text-black" : ""}`}>{m.done ? "✓" : ""}</span>{m.title}{m.due ? ` (due ${m.due})` : ""}</button></form>
                     <form action={deleteMilestone}>{hidden("id", m.id)}<button className="text-xs text-muted-foreground hover:text-red-400" aria-label="delete milestone">✕</button></form>
+                  </div>
+                    <EditBox>
+                      <form action={updateMilestone} className="flex gap-2">{hidden("id", m.id)}
+                        <Input name="title" defaultValue={m.title} required /><Input name="due" type="date" defaultValue={m.due ?? ""} className="w-40" /><Button type="submit" size="sm">Save</Button></form>
+                    </EditBox>
                   </li>
                 ))}
               </ul>

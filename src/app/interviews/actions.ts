@@ -26,6 +26,16 @@ export async function requestInterview(fd: FormData) {
   done();
 }
 
+export async function updateRequest(fd: FormData) {
+  const { sb, user } = await me();
+  const id = Number(fd.get("id")), type = str(fd, "type");
+  if (!(type in TYPES)) return;
+  const topics = str(fd, "topics").split(",").map((s) => s.trim()).filter(Boolean).slice(0, 8);
+  // only while still open: once an interviewer accepted, the type/topics they agreed to must not change under them
+  await sb.from("interview_requests").update({ type, topics, preferred_slots: str(fd, "slots").slice(0, 300) }).eq("id", id).eq("student_id", user.id).eq("status", "open");
+  done(id);
+}
+
 export async function applyInterviewer() {
   const { user } = await me();
   // only none -> pending; a revoked interviewer must not be able to re-apply
