@@ -28,7 +28,7 @@ export function Sidebar({ unread = 0, isAdmin = false }: { unread?: number; isAd
   // pick up notifications created by other users (layouts do not re-render on their own)
   useEffect(() => { const t = setInterval(() => router.refresh(), 30000); return () => clearInterval(t); }, [router]);
   useEffect(() => { const id = setTimeout(() => setOpen(false), 0); return () => clearTimeout(id); }, [path]); // close the mobile menu after navigating
-  if (path.startsWith("/login")) return null;
+  if (path.startsWith("/login") || path.startsWith("/feedback/")) return null;
   const out = async () => { await createClient().auth.signOut({ scope: "local" }); router.push("/login"); router.refresh(); };
 
   const link = ({ href, label, hint, icon: Icon }: Item) => {
