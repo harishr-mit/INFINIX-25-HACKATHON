@@ -16,7 +16,7 @@ Infinix Hackathon, Problem D. Students preparing for campus placements struggle 
 <High-level components and how they connect. A diagram is welcome.>
 
 ## Tech stack
-Next.js (App Router, TypeScript) · Supabase (auth incl. Google, Postgres + RLS) · Judge0 CE via RapidAPI (behind a swappable runner) · Tailwind + shadcn/ui · Recharts · Vercel. Free tiers only; chosen to ship auth, DB and code execution without writing a backend in a 4-hour build.
+Next.js (App Router, TypeScript) · Supabase (auth incl. Google, Postgres + RLS) · local code runner for the demo (swappable for Judge0/Docker) · Tailwind + shadcn/ui · Recharts · Vercel. Free tiers only; chosen to ship auth, DB and code execution without writing a backend in a 4-hour build.
 
 Requirements: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) · Plan: [docs/PLAN.md](docs/PLAN.md)
 

@@ -21,11 +21,11 @@ Tier: **B** = build for real · **S** = seeded/stubbed for the demo · **F** = f
 | R7 | Goals: measurable targets (auto-tracked) + free-text to-dos; full daily planner built from goals; daily streak | B |
 | R8 | Dashboard with toggleable widget groups: Overview (readiness, focus next, streak, today's plan), Coding analytics, Interview + aptitude trends, Peer comparison | B (peer comparison cut first if late) |
 | R9 | Admin: cohort dashboard (filter by branch/year), approve/revoke interviewers | B · content-management UI = S (content seeded from JSON) |
-| R10 | Built-in judge: Python, JavaScript, Java, C++; ~100 problems | B with 20–30 problems · 100 = F |
+| R10 | Built-in judge: Python, JavaScript, Java, C++; ~100 problems. Runs locally on the demo laptop (no free hosted judge) | B with 20–30 problems · hosted Judge0/Docker + 100 problems = F |
 | R11 | GitHub: profile link | S · OAuth stats + auto-push of accepted solutions = F |
 | R12 | Interviewer role: admin approves applicants | B · auto-eligibility by readiness threshold = F |
 | R13 | Notifications on interview accept/schedule/score | In-app = B · email = F |
 
 ## Constraints
-- Free tiers only (Supabase, Vercel, Judge0 on RapidAPI, Google OAuth).
+- Free tiers only (Supabase, Vercel, Google OAuth). Code runs on the local machine for the demo.
 - Audience: hackathon judges. The demo must look full: seed demo students, interviewers and history.

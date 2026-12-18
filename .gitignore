@@ -1,5 +1,5 @@
-# Agent files: strictly local
-.claude/
+# Agent files: CLAUDE.md local; .claude/ shared with teammate (private repo, user decision 2026-12-18)
+.claude/settings.local.json
 CLAUDE.md
 CLAUDE.local.md
 
