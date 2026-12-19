@@ -1,0 +1,182 @@
+import { cache } from "react";
+import { createAdmin, createClient } from "@/lib/supabase/server";
+import { getAllPlatforms, getHandles, type CodeforcesStats, type GitHubStats, type Handles, type LeetCodeStats, type PlatformResult } from "@/lib/integrations";
+import { forUser, loadRaw } from "./load";
+import { aptitudeAreas, interviewSummary } from "./readiness";
+import { dayKey, lastDays, streaks } from "./streak";
+import { CANON_TOPICS, canonTopic, topicScore } from "./topics";
+
+export { CANON_TOPICS };
+export type TopicCoverage = { slug: string; name: string; leetcode: number; codeforces: number; builtin: number; total: number; score: number };
+export type DayAll = { date: string; leetcode: number; codeforces: number; github: number; builtin: number; total: number };
+export type Insight = { kind: "strength" | "weakness" | "tip"; text: string; href?: string };
+export type Builtin = ReturnType<typeof forUser> & { projects: { tech_stack: string[] | null; status: string | null }[] };
+export type Unified = {
+  readiness: number;
+  breakdown: { key: "dsa" | "cp" | "projects" | "aptitude" | "interviews" | "consistency"; label: string; score: number; weight: number; detail: string }[];
+  topics: TopicCoverage[]; calendar: DayAll[];
+  totals: { solved: number; easy: number; medium: number; hard: number; contributions: number; contests: number; interviews: number; quizzes: number; activeDays: number; currentStreak: number; longestStreak: number };
+  platforms: { leetcode: PlatformResult<LeetCodeStats> | null; codeforces: PlatformResult<CodeforcesStats> | null; github: PlatformResult<GitHubStats> | null };
+  handles: Handles; builtin: Builtin; insights: Insight[];
+};
+
+const clamp = (x: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, x));
+const sat = (x: number, k: number) => 100 * (1 - Math.exp(-Math.max(0, x) / k)); // saturating curve, 0 -> 0
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const CORE = ["arrays", "strings", "hashing", "binary-search", "trees", "graphs", "dp", "greedy"];
+
+async function load(userId?: string) {
+  const sb = userId ? createAdmin() : await createClient();
+  const uid = userId ?? (await sb.auth.getUser()).data.user?.id;
+  const [handles, raw, projects] = await Promise.all([
+    getHandles(userId).catch((): Handles => ({})),
+    uid ? loadRaw(sb, uid).catch(() => null) : null,
+    uid ? Promise.resolve(sb.from("projects").select("tech_stack, status").eq("user_id", uid)).then((r) => (r.data ?? []) as Builtin["projects"]).catch(() => []) : [],
+  ]);
+  const empty = { topics: [], problems: [], quizTopic: new Map(), subs: [], manual: [], attempts: [], ivs: [], goals: [], profiles: [] } as unknown as Awaited<ReturnType<typeof loadRaw>>;
+  const builtin: Builtin = { ...forUser(raw ?? empty, uid ?? ""), projects };
+  const platforms = await getAllPlatforms(handles).catch(() => ({ leetcode: null, codeforces: null, github: null }));
+  return { handles, builtin, platforms };
+}
+
+function buildTopics(p: Unified["platforms"], b: Builtin) {
+  const rows = new Map(CANON_TOPICS.map((t) => [t.slug, { ...t, leetcode: 0, codeforces: 0, builtin: 0, total: 0, score: 0 }]));
+  const add = (tag: string, k: "leetcode" | "codeforces" | "builtin", n: number) => { const c = canonTopic(tag); if (c) rows.get(c)![k] += n; };
+  p.leetcode?.data.tags.forEach((t) => add(t.slug, "leetcode", t.solved));
+  p.codeforces?.data.solvedByTag.forEach((t) => add(t.tag, "codeforces", t.solved));
+  const { ds } = b;
+  const solved = new Set(ds.submissions.filter((s) => s.status === "accepted").map((s) => s.problem_id));
+  const topicOf = new Map(ds.topics.map((t) => [t.id, t]));
+  const addTopic = (id: number | null, n: number) => { const t = id == null ? null : topicOf.get(id); if (t && t.area === "dsa") add(canonTopic(t.slug) ? t.slug : t.name, "builtin", n); };
+  ds.problems.filter((x) => solved.has(x.id)).forEach((x) => addTopic(x.topic_id, 1));
+  ds.manual.forEach((m) => addTopic(m.topic_id, 1));
+  return [...rows.values()].map((r) => { const total = r.leetcode + r.codeforces + r.builtin; return { ...r, total, score: topicScore(total) }; });
+}
+
+function buildCalendar(p: Unified["platforms"], b: Builtin, today = new Date()): DayAll[] {
+  const m = new Map(lastDays(365, today).map((date) => [date, { date, leetcode: 0, codeforces: 0, github: 0, builtin: 0, total: 0 } as DayAll]));
+  const put = (k: "leetcode" | "codeforces" | "github" | "builtin", date: string, n: number) => { const d = m.get(date); if (d) { d[k] += n; d.total += n; } };
+  p.leetcode?.data.calendar.forEach((d) => put("leetcode", d.date, d.count));
+  p.codeforces?.data.calendar.forEach((d) => put("codeforces", d.date, d.count));
+  p.github?.data.calendar.forEach((d) => put("github", d.date, d.count));
+  const { ds } = b;
+  [...ds.submissions.map((s) => s.created_at), ...ds.manual.map((x) => x.solved_at), ...ds.attempts.map((a) => a.created_at)].forEach((t) => put("builtin", dayKey(t), 1));
+  return [...m.values()];
+}
+
+export function buildUnified(handles: Handles, platforms: Unified["platforms"], builtin: Builtin, today = new Date()): Unified {
+  const { leetcode: lc, codeforces: cf, github: gh } = { leetcode: platforms.leetcode?.data, codeforces: platforms.codeforces?.data, github: platforms.github?.data };
+  const topics = buildTopics(platforms, builtin);
+  const calendar = buildCalendar(platforms, builtin, today);
+  const { ds } = builtin;
+
+  // totals
+  const accepted = new Set(ds.submissions.filter((s) => s.status === "accepted").map((s) => s.problem_id));
+  const diffOf = new Map(ds.problems.map((x) => [x.id, x.difficulty]));
+  const bi = { easy: 0, medium: 0, hard: 0 };
+  const bump = (d: string | null | undefined) => { bi[(d === "easy" || d === "hard" ? d : "medium") as keyof typeof bi]++; };
+  accepted.forEach((id) => bump(diffOf.get(id)));
+  ds.manual.forEach((m) => bump(m.difficulty));
+  const cfBand = { easy: 0, medium: 0, hard: 0 };
+  cf?.solvedByRating.forEach((r) => { cfBand[r.rating && r.rating < 1200 ? "easy" : r.rating && r.rating >= 1700 ? "hard" : "medium"] += r.solved; });
+  const easy = (lc?.solved.easy ?? 0) + bi.easy + cfBand.easy, medium = (lc?.solved.medium ?? 0) + bi.medium + cfBand.medium, hard = (lc?.solved.hard ?? 0) + bi.hard + cfBand.hard;
+  const doneIv = ds.interviews.filter((i) => i.status === "completed");
+  const st = streaks(calendar.filter((d) => d.total > 0).map((d) => d.date), today);
+  const totals: Unified["totals"] = {
+    solved: (lc?.solved.all ?? 0) + (cf?.solved ?? 0) + accepted.size + ds.manual.length, easy, medium, hard,
+    contributions: gh?.contributions?.total ?? gh?.calendar.reduce((s, d) => s + d.count, 0) ?? 0,
+    contests: (lc?.contest?.attended ?? 0) + (cf?.contests ?? 0), interviews: doneIv.length, quizzes: ds.attempts.length,
+    activeDays: calendar.filter((d) => d.total > 0).length, currentStreak: st.current, longestStreak: st.longest,
+  };
+
+  // breakdown
+  const wsum = lc ? lc.solved.easy + 2 * lc.solved.medium + 3 * lc.solved.hard : 0;
+  const bw = bi.easy + 2 * bi.medium + 3 * bi.hard;
+  const breadth = topics.filter((t) => t.total >= 3).length;
+  const dsaHas = !!lc || accepted.size + ds.manual.length > 0;
+  const dsa = dsaHas ? 0.8 * sat(wsum + bw, 250) + 0.2 * (100 * breadth) / CANON_TOPICS.length : 0;
+  const dsaDetail = dsaHas ? `${(lc?.solved.all ?? 0) + accepted.size + ds.manual.length} solved (${easy}E/${medium}M/${hard}H), ${breadth}/${CANON_TOPICS.length} topics with 3+ solves${lc ? "" : ". Connect LeetCode"}` : "Nothing solved yet. Connect LeetCode or solve a built-in problem";
+  const rating = cf?.rating ?? null;
+  const cpScore = cf
+    ? rating ? 0.7 * clamp(((rating - 800) / 1200) * 100) + 0.3 * clamp((cf.contests / 15) * 100) : sat(cf.solved, 60)
+    : lc?.contest?.rating ? clamp(((lc.contest.rating - 1200) / 1000) * 100) * 0.8 : 0;
+  const cpDetail = cf ? `Rating ${rating ?? "unrated"}${cf.rank ? ` (${cf.rank})` : ""}, ${cf.contests} contests, ${cf.solved} solved` : lc?.contest?.rating ? `LeetCode contest rating ${Math.round(lc.contest.rating)}. Connect Codeforces for more` : "Connect Codeforces to score contest skill";
+  const nb = builtin.projects.length;
+  const ghScore = gh ? 0.35 * sat(totals.contributions, 400) + 0.25 * sat(gh.repos.length, 8) + 0.15 * sat(gh.stars, 20) + 0.25 * clamp((gh.languages.length / 5) * 100) : 0;
+  const bpScore = sat(nb, 3);
+  const projects = gh && nb ? 0.7 * ghScore + 0.3 * bpScore : gh ? ghScore : bpScore;
+  const projDetail = [gh ? `${totals.contributions} contributions, ${gh.repos.length} repos, ${gh.stars} stars, ${gh.languages.length} languages` : "Connect GitHub", nb ? `${nb} built-in ${nb === 1 ? "project" : "projects"}` : ""].filter(Boolean).join("; ");
+  const qTotal = ds.attempts.reduce((s, a) => s + a.total, 0);
+  const qAcc = qTotal ? (100 * ds.attempts.reduce((s, a) => s + a.score, 0)) / qTotal : 0;
+  const aptitude = ds.attempts.length ? qAcc * (0.5 + 0.5 * Math.min(1, ds.attempts.length / 8)) : 0;
+  const iv = interviewSummary(ds);
+  const interviews = iv.count ? clamp(iv.average * 20) * (0.6 + 0.4 * Math.min(1, iv.count / 3)) : 0;
+  const act90 = calendar.slice(-90).filter((d) => d.total > 0).length;
+  const consistency = 0.6 * clamp((act90 / 45) * 100) + 0.4 * clamp((st.current / 14) * 100);
+  const breakdown: Unified["breakdown"] = [
+    { key: "dsa", label: "DSA", score: dsa, weight: 0.28, detail: dsaDetail },
+    { key: "cp", label: "Competitive programming", score: cpScore, weight: 0.14, detail: cpDetail },
+    { key: "projects", label: "Projects & GitHub", score: projects, weight: 0.14, detail: projDetail },
+    { key: "aptitude", label: "Aptitude", score: aptitude, weight: 0.14, detail: ds.attempts.length ? `${Math.round(qAcc)}% accuracy over ${ds.attempts.length} quizzes` : "No quizzes yet. Take an aptitude quiz" },
+    { key: "interviews", label: "Mock interviews", score: interviews, weight: 0.12, detail: iv.count ? `${iv.count} completed, average ${iv.average}/5` : "No scored mock interviews yet. Book one" },
+    { key: "consistency", label: "Consistency", score: consistency, weight: 0.18, detail: `${act90} active days in the last 90, current streak ${st.current}` },
+  ].map((x) => ({ ...x, score: Math.round(clamp(x.score)) })) as Unified["breakdown"];
+  const readiness = Math.round(breakdown.reduce((s, x) => s + x.score * x.weight, 0));
+
+  return { readiness, breakdown, topics, calendar, totals, platforms, handles, builtin, insights: buildInsights({ topics, calendar, totals, platforms, builtin, handles, today }) };
+}
+
+function buildInsights(c: Pick<Unified, "topics" | "calendar" | "totals" | "platforms" | "builtin" | "handles"> & { today: Date }): Insight[] {
+  const out: Insight[] = [];
+  const { topics, calendar, totals, platforms } = c;
+  const lc = platforms.leetcode?.data, cf = platforms.codeforces?.data, gh = platforms.github?.data;
+  const dsaSlug = new Map(c.builtin.ds.topics.flatMap((t) => { const k = canonTopic(t.slug) ?? canonTopic(t.name); return k && t.area === "dsa" ? [[k, t.slug] as const] : []; }));
+  const hrefOf = (slug: string) => (dsaSlug.has(slug) ? `/dsa/${dsaSlug.get(slug)}` : "/analytics?tab=coding");
+
+  const top = [...topics].sort((a, b) => b.total - a.total)[0];
+  const core = topics.filter((t) => CORE.includes(t.slug)).sort((a, b) => a.total - b.total)[0];
+  if (top && top.total > 0 && core && core.slug !== top.slug && core.total < top.total * 0.5) {
+    out.push({ kind: "weakness", text: `${core.name}: ${core.total} solved vs ${top.total} in ${top.name}, your biggest gap`, href: hrefOf(core.slug) });
+  }
+  if (top && top.total > 0) out.push({ kind: "strength", text: `${top.name} is your strongest topic: ${top.total} solved across all platforms`, href: "/analytics?tab=coding" });
+  const untouched = topics.filter((t) => CORE.includes(t.slug) && t.total === 0);
+  if (untouched.length) out.push({ kind: "weakness", text: `${untouched.map((t) => t.name).join(", ")} ${untouched.length === 1 ? "has" : "have"} zero solves, and interviews ask about them`, href: hrefOf(untouched[0].slug) });
+
+  if (cf && cf.ratingHistory.length >= 2) {
+    const h = cf.ratingHistory.slice(-5), delta = h[h.length - 1].newRating - h[0].oldRating;
+    out.push({ kind: delta >= 0 ? "strength" : "weakness", text: `Codeforces rating ${delta >= 0 ? "up" : "down"} ${Math.abs(delta)} in last ${h.length} contests (now ${h[h.length - 1].newRating})`, href: "/analytics?tab=codeforces" });
+  }
+  const lastDay = (k: "leetcode" | "codeforces" | "github") => { const d = [...calendar].reverse().find((x) => x[k] > 0); return d ? Math.round((c.today.getTime() - new Date(d.date + "T12:00:00").getTime()) / 86400000) : null; };
+  if (lc) {
+    const idle = lastDay("leetcode");
+    if (lc.solved.all > 0 && lc.solved.hard / lc.solved.all < 0.1) out.push({ kind: "tip", text: `Only ${lc.solved.hard} of your ${lc.solved.all} LeetCode solves are Hard (${Math.round((100 * lc.solved.hard) / lc.solved.all)}%). Aim for one a week`, href: "/analytics?tab=leetcode" });
+    if (idle === null || idle >= 14) out.push({ kind: "weakness", text: idle === null ? "No LeetCode activity in the last year" : `No LeetCode submissions in ${idle} days`, href: "/problems" });
+  }
+  if (gh) {
+    const last30 = calendar.slice(-30).reduce((s, d) => s + d.github, 0);
+    out.push(last30 ? { kind: "strength", text: `${last30} GitHub contributions in the last 30 days${gh.languages[0] ? `, mostly ${gh.languages[0].language}` : ""}`, href: "/analytics?tab=github" }
+      : { kind: "weakness", text: "No GitHub contributions in the last 30 days. Recruiters check recent activity", href: "/analytics?tab=github" });
+  }
+  const byDay = Array(7).fill(0) as number[];
+  calendar.forEach((d) => { byDay[new Date(d.date + "T12:00:00").getDay()] += d.total; });
+  const best = byDay.indexOf(Math.max(...byDay));
+  if (byDay[best] > 0) out.push({ kind: "tip", text: `Most productive day: ${WEEKDAYS[best]} (${byDay[best]} activities in the last year)`, href: "/analytics?tab=consistency" });
+  if (totals.currentStreak >= 3) out.push({ kind: "strength", text: `${totals.currentStreak}-day streak, longest ${totals.longestStreak}. Keep it alive today`, href: "/analytics?tab=consistency" });
+  else out.push({ kind: "weakness", text: `Streak is ${totals.currentStreak} ${totals.currentStreak === 1 ? "day" : "days"} (longest ${totals.longestStreak}). One small solve restarts it`, href: "/problems" });
+
+  const areas = aptitudeAreas(c.builtin.ds).filter((a) => a.attempts > 0).sort((a, b) => a.accuracy - b.accuracy);
+  if (areas.length) out.push({ kind: areas[0].accuracy < 60 ? "weakness" : "strength", text: `${areas[0].label} aptitude is your ${areas.length > 1 ? "weakest" : "only attempted"} area at ${areas[0].accuracy}% accuracy`, href: "/analytics?tab=aptitude" });
+  else out.push({ kind: "tip", text: "No aptitude quizzes taken yet. Three quizzes give a reliable accuracy baseline", href: "/aptitude" });
+  const iv = interviewSummary(c.builtin.ds);
+  if (iv.count) { const w = [...iv.radar].sort((a, b) => a.value - b.value)[0]; out.push({ kind: "tip", text: `Weakest mock-interview criterion: ${w.label} (${w.value}/5 over ${iv.count} interviews)`, href: "/analytics?tab=interviews" }); }
+  else out.push({ kind: "tip", text: "No mock interviews completed. Book one to unlock interview scoring", href: "/interviews" });
+  const missing = (["leetcode", "codeforces", "github"] as const).filter((k) => !c.handles[k]);
+  if (missing.length) out.push({ kind: "tip", text: `Connect ${missing.join(", ")} to sharpen your readiness score`, href: "/onboarding" });
+  return out.slice(0, 10);
+}
+
+/** Everything the dashboard/analytics/coach/public profile need. userId given = that user (admin client, server only). */
+export const getUnified = cache(async (userId?: string): Promise<Unified> => {
+  const { handles, builtin, platforms } = await load(userId);
+  return buildUnified(handles, platforms, builtin);
+});
