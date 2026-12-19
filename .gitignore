@@ -1,6 +1,6 @@
-# Agent files: CLAUDE.md + .claude/ shared with teammate (private repo, user decision 2026-12-18)
-.claude/settings.local.json
-# CLAUDE.md shared with teammate (user decision 2026-12-18)
+# Agent files: local-only (user decision 2026-12-19; previously shared with teammate)
+.claude/
+CLAUDE.md
 CLAUDE.local.md
 
 # Secrets & user data
