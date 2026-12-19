@@ -570,5 +570,149 @@
  "APT-20": {
   "r": "P",
   "note": "list + heatmap checked; dashboard quiz widgets are covered in DASH tests"
+ },
+ "INT-01": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-02": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-03": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-04": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-05": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-06": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-08": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-09": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-10": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-11": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-12": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-13": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-19": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-07": {
+  "r": "P",
+  "note": "edit form is hidden after scheduling; crafted POST ignored"
+ },
+ "INT-14": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-15": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-16": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-17": {
+  "r": "F",
+  "note": "no form matched on /interviews/168 (page 307, 0 action forms)"
+ },
+ "INT-18": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-20": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-25": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-21": {
+  "r": "F",
+  "note": " got {\"confidence\":4,\"code_quality\":3,\"communication\":4,\"problem_solving\":5,\"technical_depth\":4} want {\"problem_solving\":5,\"communication\":4,\"code_quality\":3,\"technical_depth\":4,\"confidence\":4}"
+ },
+ "INT-27": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-22": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-23": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-24": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-26": {
+  "r": "F",
+  "note": "no form matched on /interviews/172 (page 200, 0 action forms)"
+ },
+ "INT-28": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-30": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-29": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-31": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-32": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-33": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-34": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-35": {
+  "r": "P",
+  "note": ""
+ },
+ "INT-36": {
+  "r": "P",
+  "note": ""
  }
 }
