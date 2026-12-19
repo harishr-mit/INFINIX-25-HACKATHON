@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createAdmin, createClient } from "@/lib/supabase/server";
 import { RUBRIC, TYPES, slotsFromForm } from "@/lib/interviews";
-import { fmtDateTime } from "@/lib/format";
+import { fmtDateTime, parseIST } from "@/lib/format";
 
 async function me() {
   const sb = await createClient();
@@ -51,7 +51,7 @@ export async function applyInterviewer() {
 export async function acceptRequest(fd: FormData) {
   const { sb, user } = await me();
   // the interviewer picks one of the student's slots, or proposes another time
-  const id = Number(fd.get("id")), link = str(fd, "meet_link"), when = new Date(str(fd, "other_time") || str(fd, "scheduled_at"));
+  const id = Number(fd.get("id")), link = str(fd, "meet_link"), when = parseIST(str(fd, "other_time") || str(fd, "scheduled_at"));
   if (!/^https?:\/\//i.test(link) || isNaN(when.getTime())) return;
   const { data } = await sb.from("interview_requests")
     .update({ interviewer_id: user.id, status: "scheduled", scheduled_at: when.toISOString(), meet_link: link })
