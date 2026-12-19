@@ -3,8 +3,10 @@ import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SkillsPanel } from "@/app/projects/skills-panel";
-import { ActivityHeatmap } from "@/components/activity-heatmap";
-import { PageShell, Ring } from "@/components/kit";
+import Link from "next/link";
+import { UnifiedHeatmap } from "@/components/dashboard/heatmap";
+import { PageShell, PlatformBadge, Ring } from "@/components/kit";
+import { getUnified } from "@/lib/analytics/unified";
 import { fmtDate } from "@/lib/format";
 
 async function save(fd: FormData) {
@@ -25,7 +27,8 @@ async function save(fd: FormData) {
 export default async function Profile() {
   const sb = await createClient();
   const { data: { user } } = await sb.auth.getUser();
-  const { data: p } = await sb.from("profiles").select("*").eq("id", user!.id).single();
+  const [{ data: p }, u] = await Promise.all([sb.from("profiles").select("*").eq("id", user!.id).single(), getUnified()]);
+  const accounts = ([["leetcode", u.handles.leetcode, "https://leetcode.com/u/"], ["codeforces", u.handles.codeforces, "https://codeforces.com/profile/"], ["github", u.handles.github, "https://github.com/"]] as const).filter(([, h]) => h);
   const f = (name: string, label: string, type = "text", value: unknown = p?.[name], span = false) => (
     <label className={`block space-y-1.5 text-sm ${span ? "sm:col-span-2" : ""}`}>
       <span className="text-xs font-medium text-muted-foreground">{label}</span>
@@ -52,11 +55,18 @@ export default async function Profile() {
           <div className="flex items-center gap-2"><h1 className="truncate text-2xl font-semibold">{p?.full_name || "Your name"}</h1><span className="rounded-full bg-white/10 px-2 py-0.5 text-xs capitalize">{p?.role}</span></div>
           <p className="text-sm text-muted-foreground">{[p?.branch, p?.year && `Year ${p.year}`, p?.college].filter(Boolean).join(" · ") || "Add your education below"}</p>
           <p className="text-xs text-muted-foreground">{user!.email}{p?.created_at && ` · Member since ${fmtDate(p.created_at)}`}</p>
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+            {accounts.map(([pl, h, base]) => <a key={pl} href={base + h} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 hover:bg-white/5"><PlatformBadge platform={pl} size={14} label={false} />{h} ↗</a>)}
+            <Link href="/onboarding" className="text-primary hover:underline">{accounts.length ? "Edit accounts" : "Connect LeetCode, Codeforces, GitHub →"}</Link>
+          </div>
           {links.length > 0 && <div className="mt-2 flex gap-3 text-xs">{links.map(([l, u]) => <a key={l} href={u} target="_blank" rel="noreferrer" className="text-primary hover:underline">{l} ↗</a>)}</div>}
         </div>
         <div className="grid justify-items-center gap-1 text-xs text-muted-foreground"><Ring value={pct} size={72} stroke={7}><span className="text-sm font-semibold tabular-nums text-foreground">{pct}%</span></Ring>Profile complete</div>
       </div>
-      <ActivityHeatmap />
+      <section className="glass space-y-3 p-5">
+        <h2 className="font-medium">{u.totals.activeDays} active days in the last year <span className="text-sm font-normal text-muted-foreground">· LeetCode, Codeforces, GitHub and PlacePrep</span></h2>
+        <UnifiedHeatmap days={u.calendar} />
+      </section>
       <div className="grid items-start gap-5 lg:grid-cols-[3fr_2fr]">
         <form action={save} className="space-y-5">
           {section("Personal", "Interviewers and admins use this to understand your background.", <>{f("full_name", "Full name", "text", p?.full_name, true)}</>)}
