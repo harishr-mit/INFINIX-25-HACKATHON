@@ -4,10 +4,11 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { PracticeTabs } from "@/components/practice-tabs";
+import { PageShell } from "@/components/kit";
 
 type Row = { slug: string; title: string; difficulty: "easy" | "medium" | "hard"; topic: number; status: "solved" | "attempted" | "todo" };
-const color = { easy: "text-green-400", medium: "text-yellow-400", hard: "text-red-400" } as const;
-const sel = "rounded-md border bg-background px-2 py-1.5 text-sm";
+const color = { easy: "text-success", medium: "text-warning", hard: "text-destructive" } as const;
+const sel = "rounded-md border border-white/10 bg-white/[0.04] px-2 py-1.5 text-sm";
 
 export function ProblemList({ rows, topics, daily, solvedCount }: { rows: Row[]; topics: { id: number; slug: string; name: string }[]; daily: Row | null; solvedCount: number }) {
   const router = useRouter();
@@ -26,16 +27,12 @@ export function ProblemList({ rows, topics, daily, solvedCount }: { rows: Row[];
   const reset = q || diff || topic || status;
 
   return (
-    <div className="max-w-5xl space-y-4">
+    <PageShell title="All problems" subtitle={<>{solvedCount}/{rows.length} solved · <Link href="/dsa" className="underline">topic roadmaps</Link></>}>
       <PracticeTabs active="all" />
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-semibold">Problems</h1>
-        <span className="text-sm text-muted-foreground">{solvedCount}/{rows.length} solved · <Link href="/dsa" className="underline">topic roadmaps</Link></span>
-      </div>
       {daily && (
-        <Link href={`/problems/${daily.slug}`} className="flex items-center justify-between rounded-lg border bg-muted/30 p-3 hover:bg-muted/50">
+        <Link href={`/problems/${daily.slug}`} className="glass lift flex items-center justify-between p-3">
           <span className="text-sm"><span className="mr-2 text-muted-foreground">Problem of the day</span><span className="font-medium">{daily.title}</span></span>
-          <span className={`text-sm ${color[daily.difficulty]}`}>{daily.difficulty}</span>
+          <span className={`text-sm capitalize ${color[daily.difficulty]}`}>{daily.difficulty}</span>
         </Link>
       )}
       <div className="flex flex-wrap items-center gap-2">
@@ -44,21 +41,21 @@ export function ProblemList({ rows, topics, daily, solvedCount }: { rows: Row[];
         <select value={topic} onChange={(e) => setTopic(e.target.value)} className={sel}><option value="">Topic</option>{topics.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
         <select value={status} onChange={(e) => setStatus(e.target.value)} className={sel}><option value="">Status</option><option value="todo">Todo</option><option value="attempted">Attempted</option><option value="solved">Solved</option><option value="starred">★ Starred</option></select>
         {reset && <Button size="sm" variant="ghost" onClick={() => { setQ(""); setDiff(""); setTopic(""); setStatus(""); }}>Reset</Button>}
-        <Button size="sm" variant="outline" disabled={!shown.length} onClick={() => router.push(`/problems/${shown[Math.floor(Math.random() * shown.length)].slug}`)}>🎲 Pick random</Button>
+        <Button size="sm" variant="outline" disabled={!shown.length} onClick={() => router.push(`/problems/${shown[Math.floor(Math.random() * shown.length)].slug}`)}>Pick random</Button>
       </div>
-      <div className="overflow-hidden rounded-lg border text-sm">
+      <div className="glass overflow-hidden text-sm">
         {shown.map((r, i) => (
-          <div key={r.slug} className={`flex items-center gap-3 px-3 py-2 hover:bg-muted/40 ${i % 2 ? "bg-muted/20" : ""}`}>
-            <span className="w-5 text-center" title={r.status}>{r.status === "solved" ? <span className="text-green-400">✓</span> : r.status === "attempted" ? <span className="text-yellow-400">●</span> : ""}</span>
+          <div key={r.slug} className={`flex items-center gap-3 px-3 py-2 hover:bg-white/[0.06] ${i % 2 ? "bg-white/[0.02]" : ""}`}>
+            <span className="w-5 text-center" title={r.status}>{r.status === "solved" ? <span className="text-success">✓</span> : r.status === "attempted" ? <span className="text-warning">●</span> : ""}</span>
             <Link href={`/problems/${r.slug}`} className="flex-1 truncate font-medium hover:underline">{r.title}</Link>
             <span className="hidden w-44 truncate text-muted-foreground sm:block">{tname(r.topic)}</span>
             <span className={`w-16 capitalize ${color[r.difficulty]}`}>{r.difficulty}</span>
-            <button onClick={() => toggle(r.slug)} aria-label={stars.includes(r.slug) ? "Remove bookmark" : "Bookmark"} className={stars.includes(r.slug) ? "text-yellow-400" : "text-muted-foreground hover:text-foreground"}>{stars.includes(r.slug) ? "★" : "☆"}</button>
+            <button onClick={() => toggle(r.slug)} aria-label={stars.includes(r.slug) ? "Remove bookmark" : "Bookmark"} className={stars.includes(r.slug) ? "text-warning" : "text-muted-foreground hover:text-foreground"}>{stars.includes(r.slug) ? "★" : "☆"}</button>
           </div>
         ))}
         {!shown.length && <p className="p-6 text-center text-muted-foreground">No problems match.</p>}
       </div>
       <p className="text-xs text-muted-foreground">{shown.length} shown</p>
-    </div>
+    </PageShell>
   );
 }
