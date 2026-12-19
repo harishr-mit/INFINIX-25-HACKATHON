@@ -35,7 +35,7 @@ If something is slow, say "live public APIs, cached with fixture fallback" and m
 ## Likely judge questions
 - **Data accuracy?** Pulled live from each platform's public API; handle is validated on entry. Readiness is a transparent weighted formula; the trend is labelled "estimated".
 - **APIs and rate limits?** All fetches server-side, cached 1 h, 8 s timeout, fixture fallback so users never see an error. LeetCode's API is unofficial; that's the known risk.
-- **Privacy?** Only public handles are read; keys are server-only; Supabase RLS per user. Public profile is opt-in by sharing the link.
+- **Privacy?** Only public handles are read; keys are server-only; Supabase RLS per user. The public profile lives at an unguessable /u/<uuid> link and shows no email or CGPA; an explicit opt-in toggle is next on the roadmap.
 - **Scaling?** Stateless Next.js on Vercel + Supabase; external calls cached, so load scales with cache, not users. Next: shared cache (Redis) and background sync.
 - **Is the code runner safe?** Not yet: it's local and unsandboxed (demo). Production would use Judge0/Docker.
 - **Company profiles?** Approximate, from public interview experiences, and labelled that way.
