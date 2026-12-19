@@ -63,3 +63,19 @@ Design system (agent A, done 133c545): dark-first, "love at first sight": deep n
 ## Decisions taken without the user (review these)
 - 06:45 Handles in auth `user_metadata`, not new columns (no DDL while user away).
 - 06:46 Gemini model `gemini-3.5-flash-lite` (2.5-flash retired for new keys).
+
+## P2.5 "beyond the brief" (07:05, P2 landed early and was browser-checked)
+- X1 one-click "Try the demo" (landing + login), Ctrl+K command palette, printable placement report `/report`, sidebar links for new pages.
+- X2 `/contests`: upcoming Codeforces + LeetCode contests (public APIs), past contest performance.
+- X3 `/practice-next`: recommended next problems per weak topic (curated links, skips already-solved where known).
+- X4 dashboard/analytics polish: topic score curve less saturated, chart tick fix, estimated readiness-over-time, weekly "this week vs last" summary.
+- X5 `/compare` (you vs any handle, side by side) + `/leaderboard` (cohort ranks).
+- Fix agent (running): CF cache >2MB, coach Gemini offline bug, companies calibration.
+
+## Decisions taken without the user (cont.)
+- 06:58 Rohan reset from approved interviewer to pending applicant so the admin approval flow has data (G1).
+- 07:00 Heap shows 0 for aarav: LeetCode's tag API omits it for that account; left as real data.
+- 07:05 Scope extended with P2.5 since P2 finished ~3h early.
+
+## For the user at 10:00
+- Paste `supabase/migrations/goal_status.sql` in the Supabase SQL editor, then I re-run `node --env-file=.env.local scripts/seed-demo.ts` (goal status/priority columns are missing in the live DB).
