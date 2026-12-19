@@ -1,13 +1,11 @@
 import { CalendarClock } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { fmtDateTime } from "@/lib/format";
+import { fmtDateTime, nowLocalIST } from "@/lib/format";
 import { MAX_SLOTS, parseSlots } from "@/lib/interviews";
-
-const localNow = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
 
 /** Up to MAX_SLOTS date-time pickers named "slot"; the first is required. */
 export function SlotInputs({ defaults = [] }: { defaults?: string[] }) {
-  const min = localNow();
+  const min = nowLocalIST();
   return (
     <fieldset className="grid gap-2 sm:col-span-2">
       <legend className="mb-1 text-sm">Pick up to {MAX_SLOTS} time slots you can do (1 hour each)</legend>
