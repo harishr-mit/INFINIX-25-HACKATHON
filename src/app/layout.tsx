@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Sidebar } from "@/components/sidebar";
+import { Sidebar, AppMain } from "@/components/sidebar";
 import { Suspense } from "react";
 import { NavProgress } from "@/components/nav-progress";
 import { CursorGlow } from "@/components/cursor-glow";
@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "PlacePrep",
-  description: "Placement preparation & progress tracking",
+  description: "Connect LeetCode, Codeforces and GitHub. One readiness score, analytics for everything, and an AI coach.",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -36,7 +36,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense><NavProgress /></Suspense>
         <Sidebar unread={unread} isAdmin={isAdmin} />
         <CursorGlow />
-        <main className="min-w-0 flex-1 px-4 pb-10 pt-20 sm:px-6 md:p-8">{children}</main>
+        <AppMain>{children}</AppMain>
       </body>
     </html>
   );
