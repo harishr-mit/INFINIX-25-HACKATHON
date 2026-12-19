@@ -1,0 +1,775 @@
+{
+ "data": {
+  "handle": "colinsachin06",
+  "avatar": "https://userpic.codeforces.org/5306014/title/da8983108e2ae9b1.jpg",
+  "country": "India",
+  "city": "New Delhi",
+  "organization": "",
+  "rating": 1049,
+  "maxRating": 1049,
+  "rank": "newbie",
+  "maxRank": "newbie",
+  "friendOf": 1,
+  "contribution": 0,
+  "registeredAt": 1761956216,
+  "contests": 12,
+  "ratingHistory": [
+   {
+    "contestId": 2163,
+    "name": "Codeforces Round 1063 (Div. 2)",
+    "ts": 1762794300,
+    "rank": 11085,
+    "oldRating": 0,
+    "newRating": 361,
+    "delta": 361
+   },
+   {
+    "contestId": 2169,
+    "name": "Educational Codeforces Round 184 (Rated for Div. 2)",
+    "ts": 1763138100,
+    "rank": 10093,
+    "oldRating": 361,
+    "newRating": 599,
+    "delta": 238
+   },
+   {
+    "contestId": 2179,
+    "name": "Codeforces Round 1071 (Div. 3)",
+    "ts": 1766510100,
+    "rank": 18869,
+    "oldRating": 599,
+    "newRating": 767,
+    "delta": 168
+   },
+   {
+    "contestId": 2184,
+    "name": "Codeforces Round 1072 (Div. 3)",
+    "ts": 1768236600,
+    "rank": 17333,
+    "oldRating": 767,
+    "newRating": 876,
+    "delta": 109
+   },
+   {
+    "contestId": 2185,
+    "name": "Codeforces Round 1074 (Div. 4)",
+    "ts": 1768755000,
+    "rank": 15659,
+    "oldRating": 876,
+    "newRating": 935,
+    "delta": 59
+   },
+   {
+    "contestId": 2193,
+    "name": "Codeforces Round 1076 (Div. 3)",
+    "ts": 1769359800,
+    "rank": 18864,
+    "oldRating": 935,
+    "newRating": 946,
+    "delta": 11
+   },
+   {
+    "contestId": 2218,
+    "name": "Codeforces Round 1090 (Div. 4)",
+    "ts": 1775321400,
+    "rank": 18290,
+    "oldRating": 946,
+    "newRating": 872,
+    "delta": -74
+   },
+   {
+    "contestId": 2263,
+    "name": "Codeforces Round 1120 (Div. 2)",
+    "ts": 1789234500,
+    "rank": 8691,
+    "oldRating": 872,
+    "newRating": 872,
+    "delta": 0
+   },
+   {
+    "contestId": 2284,
+    "name": "Codeforces Round 1132 (Div. 2)",
+    "ts": 1793983800,
+    "rank": 6319,
+    "oldRating": 872,
+    "newRating": 894,
+    "delta": 22
+   },
+   {
+    "contestId": 2280,
+    "name": "Codeforces Round 1133 (Div. 2)",
+    "ts": 1794071100,
+    "rank": 3937,
+    "oldRating": 894,
+    "newRating": 964,
+    "delta": 70
+   },
+   {
+    "contestId": 2290,
+    "name": "Codeforces Round 1134 (Div. 4)",
+    "ts": 1794502200,
+    "rank": 7913,
+    "oldRating": 964,
+    "newRating": 983,
+    "delta": 19
+   },
+   {
+    "contestId": 2295,
+    "name": "Codeforces Round 1140 (Div. 3)",
+    "ts": 1797008400,
+    "rank": 4391,
+    "oldRating": 983,
+    "newRating": 1049,
+    "delta": 66
+   }
+  ],
+  "bestRank": 3937,
+  "maxUp": 361,
+  "maxDown": -74,
+  "totalSubmissions": 118,
+  "solved": 73,
+  "solvedByTag": [
+   {
+    "tag": "math",
+    "solved": 34
+   },
+   {
+    "tag": "implementation",
+    "solved": 28
+   },
+   {
+    "tag": "greedy",
+    "solved": 23
+   },
+   {
+    "tag": "brute force",
+    "solved": 15
+   },
+   {
+    "tag": "sortings",
+    "solved": 11
+   },
+   {
+    "tag": "constructive algorithms",
+    "solved": 8
+   },
+   {
+    "tag": "strings",
+    "solved": 8
+   },
+   {
+    "tag": "number theory",
+    "solved": 6
+   },
+   {
+    "tag": "dp",
+    "solved": 4
+   },
+   {
+    "tag": "games",
+    "solved": 4
+   },
+   {
+    "tag": "bitmasks",
+    "solved": 3
+   },
+   {
+    "tag": "two pointers",
+    "solved": 3
+   },
+   {
+    "tag": "binary search",
+    "solved": 2
+   },
+   {
+    "tag": "data structures",
+    "solved": 2
+   },
+   {
+    "tag": "interactive",
+    "solved": 1
+   },
+   {
+    "tag": "dfs and similar",
+    "solved": 1
+   },
+   {
+    "tag": "geometry",
+    "solved": 1
+   },
+   {
+    "tag": "*special",
+    "solved": 1
+   }
+  ],
+  "solvedByRating": [
+   {
+    "rating": 0,
+    "solved": 7
+   },
+   {
+    "rating": 800,
+    "solved": 49
+   },
+   {
+    "rating": 900,
+    "solved": 7
+   },
+   {
+    "rating": 1000,
+    "solved": 4
+   },
+   {
+    "rating": 1100,
+    "solved": 1
+   },
+   {
+    "rating": 1200,
+    "solved": 2
+   },
+   {
+    "rating": 1300,
+    "solved": 2
+   },
+   {
+    "rating": 1400,
+    "solved": 1
+   }
+  ],
+  "verdicts": [
+   {
+    "verdict": "OK",
+    "count": 74
+   },
+   {
+    "verdict": "WRONG_ANSWER",
+    "count": 30
+   },
+   {
+    "verdict": "TIME_LIMIT_EXCEEDED",
+    "count": 6
+   },
+   {
+    "verdict": "COMPILATION_ERROR",
+    "count": 4
+   },
+   {
+    "verdict": "RUNTIME_ERROR",
+    "count": 3
+   },
+   {
+    "verdict": "IDLENESS_LIMIT_EXCEEDED",
+    "count": 1
+   }
+  ],
+  "languages": [
+   {
+    "language": "C++17 (GCC 7-32)",
+    "submissions": 45,
+    "solved": 20
+   },
+   {
+    "language": "C++23 (GCC 14-64, msys2)",
+    "submissions": 37,
+    "solved": 26
+   },
+   {
+    "language": "C++20 (GCC 13-64)",
+    "submissions": 36,
+    "solved": 27
+   }
+  ],
+  "calendar": [
+   {
+    "date": "2025-11-01",
+    "count": 4
+   },
+   {
+    "date": "2025-11-02",
+    "count": 4
+   },
+   {
+    "date": "2025-11-04",
+    "count": 3
+   },
+   {
+    "date": "2025-11-05",
+    "count": 3
+   },
+   {
+    "date": "2025-11-07",
+    "count": 1
+   },
+   {
+    "date": "2025-11-10",
+    "count": 7
+   },
+   {
+    "date": "2025-11-14",
+    "count": 2
+   },
+   {
+    "date": "2025-11-25",
+    "count": 1
+   },
+   {
+    "date": "2025-12-23",
+    "count": 4
+   },
+   {
+    "date": "2025-12-25",
+    "count": 1
+   },
+   {
+    "date": "2026-01-12",
+    "count": 1
+   },
+   {
+    "date": "2026-01-13",
+    "count": 2
+   },
+   {
+    "date": "2026-01-15",
+    "count": 1
+   },
+   {
+    "date": "2026-01-18",
+    "count": 6
+   },
+   {
+    "date": "2026-01-25",
+    "count": 3
+   },
+   {
+    "date": "2026-02-08",
+    "count": 2
+   },
+   {
+    "date": "2026-02-09",
+    "count": 1
+   },
+   {
+    "date": "2026-02-11",
+    "count": 1
+   },
+   {
+    "date": "2026-02-14",
+    "count": 2
+   },
+   {
+    "date": "2026-02-19",
+    "count": 1
+   },
+   {
+    "date": "2026-02-25",
+    "count": 2
+   },
+   {
+    "date": "2026-02-27",
+    "count": 2
+   },
+   {
+    "date": "2026-02-28",
+    "count": 1
+   },
+   {
+    "date": "2026-03-07",
+    "count": 1
+   },
+   {
+    "date": "2026-03-16",
+    "count": 5
+   },
+   {
+    "date": "2026-03-18",
+    "count": 5
+   },
+   {
+    "date": "2026-03-19",
+    "count": 4
+   },
+   {
+    "date": "2026-03-22",
+    "count": 1
+   },
+   {
+    "date": "2026-04-04",
+    "count": 4
+   },
+   {
+    "date": "2026-04-17",
+    "count": 3
+   },
+   {
+    "date": "2026-08-20",
+    "count": 2
+   },
+   {
+    "date": "2026-08-30",
+    "count": 6
+   },
+   {
+    "date": "2026-09-03",
+    "count": 1
+   },
+   {
+    "date": "2026-09-06",
+    "count": 1
+   },
+   {
+    "date": "2026-09-07",
+    "count": 4
+   },
+   {
+    "date": "2026-09-08",
+    "count": 2
+   },
+   {
+    "date": "2026-09-09",
+    "count": 2
+   },
+   {
+    "date": "2026-09-10",
+    "count": 1
+   },
+   {
+    "date": "2026-09-12",
+    "count": 5
+   },
+   {
+    "date": "2026-09-24",
+    "count": 1
+   },
+   {
+    "date": "2026-11-04",
+    "count": 1
+   },
+   {
+    "date": "2026-11-05",
+    "count": 1
+   },
+   {
+    "date": "2026-11-06",
+    "count": 3
+   },
+   {
+    "date": "2026-11-07",
+    "count": 3
+   },
+   {
+    "date": "2026-11-12",
+    "count": 3
+   },
+   {
+    "date": "2026-12-11",
+    "count": 4
+   }
+  ],
+  "acCalendar": [
+   {
+    "date": "2025-11-01",
+    "count": 2
+   },
+   {
+    "date": "2025-11-02",
+    "count": 3
+   },
+   {
+    "date": "2025-11-04",
+    "count": 2
+   },
+   {
+    "date": "2025-11-05",
+    "count": 2
+   },
+   {
+    "date": "2025-11-07",
+    "count": 1
+   },
+   {
+    "date": "2025-11-25",
+    "count": 1
+   },
+   {
+    "date": "2025-12-23",
+    "count": 2
+   },
+   {
+    "date": "2025-12-25",
+    "count": 1
+   },
+   {
+    "date": "2026-01-12",
+    "count": 1
+   },
+   {
+    "date": "2026-01-15",
+    "count": 1
+   },
+   {
+    "date": "2026-01-18",
+    "count": 3
+   },
+   {
+    "date": "2026-01-25",
+    "count": 2
+   },
+   {
+    "date": "2026-02-08",
+    "count": 1
+   },
+   {
+    "date": "2026-02-11",
+    "count": 1
+   },
+   {
+    "date": "2026-02-14",
+    "count": 1
+   },
+   {
+    "date": "2026-02-19",
+    "count": 1
+   },
+   {
+    "date": "2026-02-27",
+    "count": 1
+   },
+   {
+    "date": "2026-02-28",
+    "count": 1
+   },
+   {
+    "date": "2026-03-07",
+    "count": 1
+   },
+   {
+    "date": "2026-03-16",
+    "count": 4
+   },
+   {
+    "date": "2026-03-18",
+    "count": 5
+   },
+   {
+    "date": "2026-03-19",
+    "count": 3
+   },
+   {
+    "date": "2026-03-22",
+    "count": 1
+   },
+   {
+    "date": "2026-04-04",
+    "count": 2
+   },
+   {
+    "date": "2026-04-17",
+    "count": 1
+   },
+   {
+    "date": "2026-08-20",
+    "count": 1
+   },
+   {
+    "date": "2026-08-30",
+    "count": 4
+   },
+   {
+    "date": "2026-09-03",
+    "count": 1
+   },
+   {
+    "date": "2026-09-06",
+    "count": 1
+   },
+   {
+    "date": "2026-09-07",
+    "count": 3
+   },
+   {
+    "date": "2026-09-08",
+    "count": 1
+   },
+   {
+    "date": "2026-09-09",
+    "count": 1
+   },
+   {
+    "date": "2026-09-10",
+    "count": 1
+   },
+   {
+    "date": "2026-09-12",
+    "count": 3
+   },
+   {
+    "date": "2026-09-24",
+    "count": 1
+   },
+   {
+    "date": "2026-11-04",
+    "count": 1
+   },
+   {
+    "date": "2026-11-05",
+    "count": 1
+   },
+   {
+    "date": "2026-11-06",
+    "count": 2
+   },
+   {
+    "date": "2026-11-07",
+    "count": 2
+   },
+   {
+    "date": "2026-11-12",
+    "count": 3
+   },
+   {
+    "date": "2026-12-11",
+    "count": 4
+   }
+  ],
+  "streak": 0,
+  "maxStreak": 5,
+  "totalActiveDays": 46,
+  "recentSolved": [
+   {
+    "name": "Big Jumps",
+    "contestId": 2295,
+    "index": "D",
+    "ts": 1797004913
+   },
+   {
+    "name": "Tedious Problem",
+    "contestId": 2295,
+    "index": "C",
+    "ts": 1797003348
+   },
+   {
+    "name": "Banana Boxes",
+    "contestId": 2295,
+    "index": "B",
+    "ts": 1797002121
+   },
+   {
+    "name": "Keys and Lockers",
+    "contestId": 2295,
+    "index": "A",
+    "ts": 1797001223
+   },
+   {
+    "name": "Books on a Shelf",
+    "contestId": 2290,
+    "index": "C",
+    "ts": 1794497824
+   },
+   {
+    "name": "Stubborn Pen",
+    "contestId": 2290,
+    "index": "B",
+    "ts": 1794495749
+   },
+   {
+    "name": "Three Piles",
+    "contestId": 2290,
+    "index": "A",
+    "ts": 1794494728
+   },
+   {
+    "name": "Secret String Patterns",
+    "contestId": 2280,
+    "index": "B",
+    "rating": 1000,
+    "ts": 1794064317
+   },
+   {
+    "name": "Are They the Same?",
+    "contestId": 2280,
+    "index": "A",
+    "rating": 1000,
+    "ts": 1794063542
+   },
+   {
+    "name": "15K4JR3B (Hard Version)",
+    "contestId": 2284,
+    "index": "A2",
+    "rating": 800,
+    "ts": 1793977876
+   },
+   {
+    "name": "15K4JR3B (Easy Version)",
+    "contestId": 2284,
+    "index": "A1",
+    "rating": 800,
+    "ts": 1793976804
+   },
+   {
+    "name": "New Year's Eve",
+    "contestId": 912,
+    "index": "B",
+    "rating": 1300,
+    "ts": 1793859258
+   },
+   {
+    "name": "Numbers on the Board",
+    "contestId": 2283,
+    "index": "A",
+    "rating": 800,
+    "ts": 1793826080
+   },
+   {
+    "name": "Question Marks",
+    "contestId": 1993,
+    "index": "A",
+    "rating": 800,
+    "ts": 1790245101
+   },
+   {
+    "name": "Min Matrices",
+    "contestId": 2263,
+    "index": "B",
+    "rating": 900,
+    "ts": 1789231608
+   },
+   {
+    "name": "Min Max Game",
+    "contestId": 2263,
+    "index": "A",
+    "rating": 800,
+    "ts": 1789225411
+   },
+   {
+    "name": "Virus",
+    "contestId": 1704,
+    "index": "C",
+    "rating": 1200,
+    "ts": 1789212965
+   },
+   {
+    "name": "Linear Keyboard",
+    "contestId": 1607,
+    "index": "A",
+    "rating": 800,
+    "ts": 1789029549
+   },
+   {
+    "name": "Vasilije in Cacak",
+    "contestId": 1878,
+    "index": "C",
+    "rating": 900,
+    "ts": 1788992183
+   },
+   {
+    "name": "Make AP",
+    "contestId": 1624,
+    "index": "B",
+    "rating": 900,
+    "ts": 1788851537
+   }
+  ]
+ },
+ "source": "live",
+ "fetchedAt": "2026-12-19T01:21:49.779Z"
+}

@@ -4,7 +4,7 @@ import { FeedbackForm } from "./form";
 export const metadata = { title: "Interview feedback · PlacePrep", robots: { index: false, follow: false } };
 
 const Notice = ({ title, text }: { title: string; text: string }) => (
-  <div className="mx-auto max-w-md space-y-3 py-20 text-center"><h1 className="text-xl font-semibold">{title}</h1><p className="text-sm text-muted-foreground">{text}</p></div>
+  <div className="mx-auto max-w-md space-y-3 px-4 py-20 text-center"><h1 className="text-xl font-semibold">{title}</h1><p className="text-sm text-muted-foreground">{text}</p></div>
 );
 
 export default async function FeedbackPage({ params }: { params: Promise<{ token: string }> }) {

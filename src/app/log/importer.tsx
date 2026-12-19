@@ -8,7 +8,7 @@ import { importSolves, type ImportResult, type ImportRow } from "./import-action
 const LABEL: Record<Field, string> = {
   title: "Problem title *", url: "Link", difficulty: "Difficulty", topic: "Topic / tags", date: "Solved date", platform: "Platform", status: "Status (only “Accepted/Solved” rows)",
 };
-const sel = "rounded-md border bg-background px-2 py-2 text-sm w-full";
+const sel = "rounded-md border border-white/10 bg-white/[0.04] px-2 py-2 text-sm w-full";
 
 export function Importer() {
   const [rows, setRows] = useState<string[][]>([]);
@@ -40,7 +40,7 @@ export function Importer() {
   }
 
   return (
-    <details className="rounded-lg border p-3">
+    <details className="glass p-4">
       <summary className="cursor-pointer text-sm font-medium">Import from CSV (LeetCode export or any spreadsheet)</summary>
       <div className="mt-3 space-y-3">
         <input type="file" accept=".csv,text/csv" onChange={(e) => onFile(e.target.files?.[0])} className="text-sm" />

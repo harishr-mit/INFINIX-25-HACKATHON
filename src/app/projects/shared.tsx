@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 
 export const hidden = (name: string, value: string | number) => <input type="hidden" name={name} value={value} />;
 export const STATUSES = ["idea", "active", "completed"] as const;
-const STATUS_STYLE: Record<string, string> = { idea: "text-amber-400", active: "text-primary", completed: "text-green-400" };
+const STATUS_STYLE: Record<string, string> = { idea: "text-warning", active: "text-primary", completed: "text-success" };
 export const StatusBadge = ({ status }: { status: string }) => (
   <Badge variant="outline" className={`h-6 px-2.5 text-[0.8rem] capitalize ${STATUS_STYLE[status] ?? ""}`}>{status}</Badge>
 );

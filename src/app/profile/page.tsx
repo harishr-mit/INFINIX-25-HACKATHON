@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SkillsPanel } from "@/app/projects/skills-panel";
 import { ActivityHeatmap } from "@/components/activity-heatmap";
+import { PageShell, Ring } from "@/components/kit";
+import { fmtDate } from "@/lib/format";
 
 async function save(fd: FormData) {
   "use server";
@@ -31,7 +33,7 @@ export default async function Profile() {
     </label>
   );
   const section = (title: string, desc: string, body: React.ReactNode) => (
-    <section className="rounded-xl border bg-card p-5">
+    <section className="glass p-5">
       <h2 className="font-medium">{title}</h2>
       <p className="mb-4 text-xs text-muted-foreground">{desc}</p>
       <div className="grid gap-4 sm:grid-cols-2">{body}</div>
@@ -43,19 +45,16 @@ export default async function Profile() {
   const initials = (p?.full_name || user!.email || "?").split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((w: string) => w[0].toUpperCase()).join("");
   const links = [["Resume", p?.resume_url], ["GitHub", p?.github_url], ["LinkedIn", p?.linkedin_url]].filter(([, u]) => u);
   return (
-    <div className="mx-auto max-w-5xl space-y-5">
-      <div className="flex flex-wrap items-center gap-5 rounded-xl border bg-card p-5">
-        <div className="flex size-16 items-center justify-center rounded-full bg-primary/15 text-xl font-semibold text-primary">{initials}</div>
+    <PageShell>
+      <div className="glass flex flex-wrap items-center gap-5 p-5">
+        <div className="bg-brand-gradient flex size-16 items-center justify-center rounded-full text-xl font-semibold">{initials}</div>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2"><h1 className="truncate text-2xl font-semibold">{p?.full_name || "Your name"}</h1><span className="rounded-full bg-muted px-2 py-0.5 text-xs capitalize">{p?.role}</span></div>
+          <div className="flex items-center gap-2"><h1 className="truncate text-2xl font-semibold">{p?.full_name || "Your name"}</h1><span className="rounded-full bg-white/10 px-2 py-0.5 text-xs capitalize">{p?.role}</span></div>
           <p className="text-sm text-muted-foreground">{[p?.branch, p?.year && `Year ${p.year}`, p?.college].filter(Boolean).join(" · ") || "Add your education below"}</p>
-          <p className="text-xs text-muted-foreground">{user!.email}</p>
+          <p className="text-xs text-muted-foreground">{user!.email}{p?.created_at && ` · Member since ${fmtDate(p.created_at)}`}</p>
           {links.length > 0 && <div className="mt-2 flex gap-3 text-xs">{links.map(([l, u]) => <a key={l} href={u} target="_blank" rel="noreferrer" className="text-primary hover:underline">{l} ↗</a>)}</div>}
         </div>
-        <div className="w-44 space-y-1.5">
-          <div className="flex justify-between text-xs"><span className="text-muted-foreground">Profile complete</span><span className="font-medium">{pct}%</span></div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full bg-primary" style={{ width: `${pct}%` }} /></div>
-        </div>
+        <div className="grid justify-items-center gap-1 text-xs text-muted-foreground"><Ring value={pct} size={72} stroke={7}><span className="text-sm font-semibold tabular-nums text-foreground">{pct}%</span></Ring>Profile complete</div>
       </div>
       <ActivityHeatmap />
       <div className="grid items-start gap-5 lg:grid-cols-[3fr_2fr]">
@@ -68,6 +67,6 @@ export default async function Profile() {
         </form>
         <SkillsPanel />
       </div>
-    </div>
+    </PageShell>
   );
 }

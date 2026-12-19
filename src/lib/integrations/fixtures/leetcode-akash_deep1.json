@@ -1,0 +1,378 @@
+{
+ "data": {
+  "handle": "Akash_Deep1",
+  "realName": "Akash Deep",
+  "avatar": "https://assets.leetcode.com/users/Akash_Deep1/avatar_1751399133.png",
+  "ranking": 625533,
+  "country": "India",
+  "company": null,
+  "school": "Chandigarh University",
+  "solved": {
+   "all": 266,
+   "easy": 90,
+   "medium": 152,
+   "hard": 24
+  },
+  "totals": {
+   "all": 4143,
+   "easy": 980,
+   "medium": 2162,
+   "hard": 1001
+  },
+  "acceptanceRate": 74.6,
+  "beatsPercentage": {
+   "easy": 88.13,
+   "medium": 90.8,
+   "hard": 80.64
+  },
+  "submissionsBy": [
+   {
+    "difficulty": "All",
+    "count": 266,
+    "submissions": 479
+   },
+   {
+    "difficulty": "Easy",
+    "count": 90,
+    "submissions": 163
+   },
+   {
+    "difficulty": "Medium",
+    "count": 152,
+    "submissions": 281
+   },
+   {
+    "difficulty": "Hard",
+    "count": 24,
+    "submissions": 35
+   }
+  ],
+  "tags": [
+   {
+    "tag": "Array",
+    "slug": "array",
+    "solved": 138,
+    "level": "fundamental"
+   },
+   {
+    "tag": "String",
+    "slug": "string",
+    "solved": 52,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Hash Table",
+    "slug": "hash-table",
+    "solved": 50,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Two Pointers",
+    "slug": "two-pointers",
+    "solved": 40,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Tree",
+    "slug": "tree",
+    "solved": 36,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Binary Tree",
+    "slug": "binary-tree",
+    "solved": 36,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Depth-First Search",
+    "slug": "depth-first-search",
+    "solved": 34,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Math",
+    "slug": "math",
+    "solved": 34,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Binary Search",
+    "slug": "binary-search",
+    "solved": 30,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Dynamic Programming",
+    "slug": "dynamic-programming",
+    "solved": 30,
+    "level": "advanced"
+   },
+   {
+    "tag": "Sorting",
+    "slug": "sorting",
+    "solved": 29,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Stack",
+    "slug": "stack",
+    "solved": 26,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Matrix",
+    "slug": "matrix",
+    "solved": 22,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Breadth-First Search",
+    "slug": "breadth-first-search",
+    "solved": 22,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Linked List",
+    "slug": "linked-list",
+    "solved": 20,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Sliding Window",
+    "slug": "sliding-window",
+    "solved": 17,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Greedy",
+    "slug": "greedy",
+    "solved": 16,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Backtracking",
+    "slug": "backtracking",
+    "solved": 14,
+    "level": "advanced"
+   },
+   {
+    "tag": "Divide and Conquer",
+    "slug": "divide-and-conquer",
+    "solved": 13,
+    "level": "advanced"
+   },
+   {
+    "tag": "Bit Manipulation",
+    "slug": "bit-manipulation",
+    "solved": 12,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Design",
+    "slug": "design",
+    "solved": 12,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Monotonic Stack",
+    "slug": "monotonic-stack",
+    "solved": 12,
+    "level": "advanced"
+   },
+   {
+    "tag": "Recursion",
+    "slug": "recursion",
+    "solved": 10,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Simulation",
+    "slug": "simulation",
+    "solved": 9,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Database",
+    "slug": "database",
+    "solved": 9,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Union-Find",
+    "slug": "union-find",
+    "solved": 6,
+    "level": "advanced"
+   },
+   {
+    "tag": "Ordered Set",
+    "slug": "ordered-set",
+    "solved": 4,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Graph Theory",
+    "slug": "graph",
+    "solved": 4,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Segment Tree",
+    "slug": "segment-tree",
+    "solved": 4,
+    "level": "advanced"
+   },
+   {
+    "tag": "Enumeration",
+    "slug": "enumeration",
+    "solved": 3,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Queue",
+    "slug": "queue",
+    "solved": 3,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Data Stream",
+    "slug": "data-stream",
+    "solved": 3,
+    "level": "advanced"
+   },
+   {
+    "tag": "Quickselect",
+    "slug": "quickselect",
+    "solved": 3,
+    "level": "advanced"
+   },
+   {
+    "tag": "Brainteaser",
+    "slug": "brainteaser",
+    "solved": 2,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Game Theory",
+    "slug": "game-theory",
+    "solved": 2,
+    "level": "advanced"
+   },
+   {
+    "tag": "Trie",
+    "slug": "trie",
+    "solved": 2,
+    "level": "advanced"
+   },
+   {
+    "tag": "Topological Sort",
+    "slug": "topological-sort",
+    "solved": 2,
+    "level": "advanced"
+   },
+   {
+    "tag": "Iterator",
+    "slug": "iterator",
+    "solved": 1,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Binary Indexed Tree",
+    "slug": "binary-indexed-tree",
+    "solved": 1,
+    "level": "advanced"
+   },
+   {
+    "tag": "Monotonic Queue",
+    "slug": "monotonic-queue",
+    "solved": 1,
+    "level": "advanced"
+   }
+  ],
+  "contest": {
+   "attended": 4,
+   "rating": 1438,
+   "globalRanking": 599991,
+   "totalParticipants": 896435,
+   "topPercentage": 67.32,
+   "badge": null
+  },
+  "contestHistory": [
+   {
+    "title": "Biweekly Contest 161",
+    "ts": 1752935400,
+    "rating": 1540,
+    "ranking": 7945,
+    "solved": 2,
+    "totalProblems": 4,
+    "trend": "UP"
+   },
+   {
+    "title": "Weekly Contest 459",
+    "ts": 1752978600,
+    "rating": 1472,
+    "ranking": 23277,
+    "solved": 0,
+    "totalProblems": 4,
+    "trend": "DOWN"
+   },
+   {
+    "title": "Weekly Contest 460",
+    "ts": 1753583400,
+    "rating": 1461,
+    "ranking": 15150,
+    "solved": 1,
+    "totalProblems": 4,
+    "trend": "DOWN"
+   },
+   {
+    "title": "Weekly Contest 462",
+    "ts": 1754793000,
+    "rating": 1438,
+    "ranking": 17828,
+    "solved": 1,
+    "totalProblems": 4,
+    "trend": "DOWN"
+   }
+  ],
+  "calendar": [],
+  "streak": 0,
+  "maxStreak": 0,
+  "totalActiveDays": 0,
+  "activeYears": [
+   2023,
+   2024,
+   2025
+  ],
+  "recentAc": [],
+  "languages": [
+   {
+    "language": "C++",
+    "solved": 258
+   },
+   {
+    "language": "MySQL",
+    "solved": 9
+   }
+  ],
+  "badges": [
+   {
+    "name": "50 Days Badge 2025",
+    "icon": "https://assets.leetcode.com/static_assets/others/lg2550.png",
+    "ts": "2025-08-05"
+   },
+   {
+    "name": "100 Days Badge 2024",
+    "icon": "https://assets.leetcode.com/static_assets/marketing/2024-100-lg.png",
+    "ts": "2024-08-28"
+   },
+   {
+    "name": "50 Days Badge 2024",
+    "icon": "https://assets.leetcode.com/static_assets/marketing/2024-50-lg.png",
+    "ts": "2024-06-02"
+   }
+  ]
+ },
+ "source": "live",
+ "fetchedAt": "2026-12-19T01:42:20.191Z"
+}

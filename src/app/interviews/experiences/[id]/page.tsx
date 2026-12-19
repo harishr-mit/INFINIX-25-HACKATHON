@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { EditBox } from "@/components/edit-box";
 import { ConfirmForm } from "@/components/confirm-form";
 import { fmtDate, fmtDateTime } from "@/lib/format";
+import { PageShell } from "@/components/kit";
 import { CATEGORIES, MODES, SCALE, TEXT_FIELDS } from "@/lib/experiences";
 import { deleteExperience, generateLink, revokeLink, updateExperience } from "../actions";
 import { ExperienceFields } from "../shared";
@@ -27,11 +28,11 @@ export default async function Experience({ params }: { params: Promise<{ id: str
   ]);
   const active = links?.find((l) => l.status === "active");
   const hidden = <input type="hidden" name="id" value={id} />;
-  const statusBadge = feedback?.length ? <Badge variant="outline" className="text-green-400">Feedback received</Badge>
-    : active ? <Badge variant="outline" className="text-amber-400">Waiting for feedback</Badge> : <Badge variant="outline">No active link</Badge>;
+  const statusBadge = feedback?.length ? <Badge variant="outline" className="text-success">Feedback received</Badge>
+    : active ? <Badge variant="outline" className="text-warning">Waiting for feedback</Badge> : <Badge variant="outline">No active link</Badge>;
 
   return (
-    <div className="max-w-5xl space-y-8">
+    <PageShell>
       <div className="space-y-1">
         <Link href="/interviews/experiences" className="text-sm text-muted-foreground hover:underline">← Interview log</Link>
         <div className="flex flex-wrap items-center gap-3"><h1 className="text-2xl font-semibold">{e.company}: {e.role}</h1>{statusBadge}</div>
@@ -39,12 +40,9 @@ export default async function Experience({ params }: { params: Promise<{ id: str
         {e.details && <p className="pt-1 text-sm">{e.details}</p>}
       </div>
 
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <EditBox><form action={updateExperience} className="grid gap-3 sm:grid-cols-2">{hidden}<ExperienceFields e={e} /><Button type="submit" className="sm:col-span-2">Save changes</Button></form></EditBox>
-        <ConfirmForm action={deleteExperience} message="Delete this interview, its feedback and your notes? This cannot be undone.">{hidden}<SubmitBtn className="rounded-md border border-red-500/40 px-3 py-1.5 text-xs font-medium text-red-400 hover:bg-red-500/10">Delete interview</SubmitBtn></ConfirmForm>
-      </div>
+      <EditBox label="Edit interview"><form action={updateExperience} className="glass grid gap-3 p-5 sm:grid-cols-2">{hidden}<ExperienceFields e={e} /><Button type="submit" className="sm:col-span-2">Save changes</Button></form></EditBox>
 
-      <section className="space-y-3 rounded-xl border p-5">
+      <section className="glass space-y-3 p-5">
         <h2 className="text-lg font-semibold">Interviewer feedback link</h2>
         <p className="text-sm text-muted-foreground">Share this link <b className="text-foreground">only with your interviewer</b>. Anyone with this link can submit feedback, once, without an account.</p>
         {active ? (
@@ -67,25 +65,31 @@ export default async function Experience({ params }: { params: Promise<{ id: str
           const r = f.ratings as Record<string, number>;
           const avg = (Object.values(r).reduce((a, b) => a + b, 0) / Math.max(Object.keys(r).length, 1)).toFixed(1);
           return (
-            <div key={f.id} className="space-y-3 rounded-xl border p-5">
+            <div key={f.id} className="glass space-y-3 p-5">
               <div className="flex items-baseline justify-between"><span className="text-3xl font-semibold">{avg}<span className="text-base font-normal text-muted-foreground">/5</span></span><span className="text-xs text-muted-foreground">{fmtDateTime(f.submitted_at)}</span></div>
               <div className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
                 {CATEGORIES.map(([k, label]) => (
                   <div key={k} className="text-sm"><div className="flex justify-between"><span>{label}</span><span className="text-muted-foreground" title={SCALE[(r[k] ?? 1) - 1]}>{r[k]}/5</span></div>
-                    <div className="mt-1 h-1.5 rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${((r[k] ?? 0) / 5) * 100}%` }} /></div></div>
+                    <div className="mt-1 h-1.5 rounded-full bg-white/10"><div className="h-full rounded-full bg-brand-gradient" style={{ width: `${((r[k] ?? 0) / 5) * 100}%` }} /></div></div>
                 ))}
               </div>
               {TEXT_FIELDS.map(([k, label]) => f[k] ? <div key={k} className="text-sm"><div className="text-muted-foreground">{label}</div><p>{f[k]}</p></div> : null)}
             </div>
           );
         })}
-        {!feedback?.length && <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">{active ? "Waiting for your interviewer to submit feedback." : "Generate a link and send it to your interviewer to collect feedback."}</p>}
+        {!feedback?.length && <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">{active ? "Waiting for your interviewer to submit feedback." : "Generate a link and send it to your interviewer to collect feedback."}</p>}
       </section>
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">My private notes</h2>
         <Notes id={id} initial={note?.body ?? ""} />
       </section>
-    </div>
+
+      <section className="space-y-2 rounded-xl border border-destructive/30 p-5">
+        <h2 className="text-sm font-semibold text-destructive">Danger zone</h2>
+        <p className="text-sm text-muted-foreground">Deleting removes this interview, its feedback and your notes.</p>
+        <ConfirmForm action={deleteExperience} message="Delete this interview, its feedback and your notes? This cannot be undone.">{hidden}<SubmitBtn className="rounded-md border border-destructive/50 px-3 py-1.5 text-sm font-medium text-destructive hover:bg-destructive/10">Delete interview</SubmitBtn></ConfirmForm>
+      </section>
+    </PageShell>
   );
 }

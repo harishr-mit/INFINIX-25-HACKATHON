@@ -2,9 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { solvedIds } from "@/lib/dsa";
-import { Badge } from "@/components/ui/badge";
-
-const color = { easy: "text-green-400", medium: "text-yellow-400", hard: "text-red-400" } as const;
+import { PageShell, Ring } from "@/components/kit";
+import { DIFF_CLS } from "../parts";
 
 export default async function Roadmap({ params }: { params: Promise<{ topic: string }> }) {
   const { topic } = await params;
@@ -16,21 +15,21 @@ export default async function Roadmap({ params }: { params: Promise<{ topic: str
     sb.from("problems").select("id, slug, title, difficulty, roadmap_step").eq("topic_id", t.id).order("roadmap_step"),
     solvedIds(sb, user!.id),
   ]);
+  const done = problems?.filter((p) => solved.has(p.id)).length ?? 0, total = problems?.length ?? 0;
   return (
-    <div className="max-w-5xl space-y-4">
-      <Link href="/dsa" className="text-sm text-muted-foreground hover:underline">← Code</Link>
-      <h1 className="text-2xl font-semibold">{t.name} roadmap</h1>
-      <ol className="relative ml-3 border-l pl-6">
+    <PageShell width="narrow" title={`${t.name} roadmap`} subtitle={<Link href="/dsa" className="hover:text-foreground">← DSA</Link>}
+      actions={<Ring value={total ? (done / total) * 100 : 0} size={64} stroke={6}><span className="text-xs font-semibold tabular-nums">{done}/{total}</span></Ring>}>
+      <ol className="relative ml-3 border-l border-white/10 pl-6">
         {problems?.map((p) => (
-          <li key={p.id} className="relative pb-5 last:pb-0">
-            <span className={`absolute -left-[31px] top-3 size-3 rounded-full border-2 ${solved.has(p.id) ? "border-green-500 bg-green-500" : "border-muted-foreground bg-background"}`} />
-            <Link href={`/problems/${p.slug}`} className="flex items-center justify-between rounded-lg border p-3 hover:bg-muted/40">
+          <li key={p.id} className="relative pb-4 last:pb-0">
+            <span className={`absolute -left-[31px] top-4 size-3 rounded-full border-2 ${solved.has(p.id) ? "border-success bg-success" : "border-muted-foreground bg-background"}`} />
+            <Link href={`/problems/${p.slug}`} className="glass lift flex items-center justify-between gap-3 p-3">
               <span><span className="mr-2 text-muted-foreground">{p.roadmap_step}.</span>{p.title}</span>
-              <Badge variant="outline" className={color[p.difficulty as keyof typeof color]}>{p.difficulty}</Badge>
+              <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${DIFF_CLS[p.difficulty as keyof typeof DIFF_CLS]}`}>{p.difficulty}</span>
             </Link>
           </li>
         ))}
       </ol>
-    </div>
+    </PageShell>
   );
 }

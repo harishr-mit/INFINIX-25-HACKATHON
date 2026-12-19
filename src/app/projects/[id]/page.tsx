@@ -6,6 +6,7 @@ import { parseRepo } from "@/lib/github";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { PageShell, PlatformBadge } from "@/components/kit";
 import { EditBox } from "@/components/edit-box";
 import { addMilestone, deleteMilestone, deleteProject, toggleMilestone, updateMilestone, updateProject } from "../actions";
 import { Field, fmtDate, hidden, ProjectFields, StatusBadge } from "../shared";
@@ -13,7 +14,7 @@ import { StatusSelect } from "./status-select";
 import { CodeBrowser } from "./code-browser";
 
 const TABS = [["overview", "Overview"], ["milestones", "Milestones"], ["code", "Code"]] as const;
-const xBtn = "grid size-9 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-red-400";
+const xBtn = "grid size-9 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-destructive";
 
 export default async function ProjectPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string; path?: string }> }) {
   const { id } = await params;
@@ -32,12 +33,12 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   const pct = ms.length ? (dn / ms.length) * 100 : 0;
 
   return (
-    <div className="max-w-5xl space-y-6">
+    <PageShell>
       <div className="space-y-3">
         <Link href="/projects" className="inline-flex h-9 items-center text-sm text-muted-foreground hover:text-foreground hover:underline">← Projects</Link>
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-semibold">{p.title}</h1><StatusBadge status={p.status} />
-          {p.github_url && <a href={p.github_url} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center text-sm text-primary underline">GitHub ↗</a>}
+          {p.github_url && <a href={p.github_url} target="_blank" rel="noreferrer" aria-label="Open on GitHub"><PlatformBadge platform="github" /></a>}
         </div>
       </div>
 
@@ -50,7 +51,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
 
       {tab === "overview" && (
         <div className="space-y-6">
-          <section className="space-y-3 rounded-lg border bg-card p-4">
+          <section className="space-y-3 glass p-4">
             <p className={p.description ? "" : "text-muted-foreground"}>{p.description || "No description yet. Use Edit details below to add one."}</p>
             {!!p.tech_stack?.length && <div className="flex flex-wrap gap-1.5">{p.tech_stack.map((x: string) => <Badge key={x} variant="secondary" className="h-6 px-2.5 text-[0.8rem]">{x}</Badge>)}</div>}
             <div className="space-y-1 text-sm text-muted-foreground">
@@ -59,7 +60,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
             <StatusSelect id={p.id} status={p.status} />
           </section>
 
-          <details className="group rounded-lg border bg-card">
+          <details className="group glass">
             <summary className="flex h-10 cursor-pointer items-center px-4 text-sm font-medium hover:text-primary">Edit details</summary>
             <form action={updateProject} className="grid gap-3 p-4 pt-0 sm:grid-cols-2">
               {hidden("id", p.id)}<ProjectFields p={p} />
@@ -67,8 +68,8 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
             </form>
           </details>
 
-          <details className="rounded-lg border border-red-400/30 bg-card">
-            <summary className="flex h-10 cursor-pointer items-center px-4 text-sm font-medium text-red-400">Delete project</summary>
+          <details className="rounded-xl border border-destructive/30">
+            <summary className="flex h-10 cursor-pointer items-center px-4 text-sm font-medium text-destructive">Delete project</summary>
             <form action={deleteProject} className="space-y-3 p-4 pt-0">
               {hidden("id", p.id)}
               <p className="text-sm text-muted-foreground">This permanently deletes &quot;{p.title}&quot; and all its milestones. This cannot be undone.</p>
@@ -81,8 +82,8 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
       {tab === "milestones" && (
         <div className="space-y-4">
           {ms.length > 0 && <div className="space-y-1 text-sm text-muted-foreground"><div><b className="text-foreground">{dn}/{ms.length}</b> done. Click a milestone to tick it off.</div><Progress value={pct} aria-label="Milestone progress" /></div>}
-          {!ms.length && <p className="rounded-lg border bg-card p-4 text-muted-foreground">No milestones yet. Break the project into small steps and add the first one below.</p>}
-          <ul className="divide-y rounded-lg border bg-card">
+          {!ms.length && <p className="glass p-4 text-muted-foreground">No milestones yet. Break the project into small steps and add the first one below.</p>}
+          <ul className="divide-y glass">
             {ms.map((m) => {
               const overdue = !m.done && !!m.due && m.due < today;
               return (
@@ -90,12 +91,12 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
                   <div className="flex items-center justify-between gap-2">
                     <form action={toggleMilestone}>{hidden("id", m.id)}{hidden("done", String(m.done))}
                       <SubmitBtn className={`flex min-h-9 items-center gap-3 rounded-md text-left text-sm hover:text-primary ${m.done ? "text-muted-foreground line-through" : ""}`} aria-label={`${m.done ? "Mark not done" : "Mark done"}: ${m.title}`}>
-                        <span className={`grid size-5 shrink-0 place-items-center rounded border ${m.done ? "border-green-500 bg-green-500 text-black" : "border-muted-foreground"}`}>{m.done ? "✓" : ""}</span>
+                        <span className={`grid size-5 shrink-0 place-items-center rounded border ${m.done ? "border-success bg-success text-black" : "border-muted-foreground"}`}>{m.done ? "✓" : ""}</span>
                         <span>{m.title}</span>
                       </SubmitBtn>
                     </form>
                     <div className="flex shrink-0 items-center gap-2">
-                      {m.due && <span className={`text-xs ${overdue ? "font-medium text-amber-400" : "text-muted-foreground"}`}>{overdue && "Overdue: "}Due {fmtDate(m.due)}</span>}
+                      {m.due && <span className={`text-xs ${overdue ? "font-medium text-warning" : "text-muted-foreground"}`}>{overdue && "Overdue: "}Due {fmtDate(m.due)}</span>}
                       <form action={deleteMilestone}>{hidden("id", m.id)}<SubmitBtn className={xBtn} aria-label={`Delete milestone: ${m.title}`}>✕</SubmitBtn></form>
                     </div>
                   </div>
@@ -119,13 +120,13 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
       )}
 
       {tab === "code" && (repo ? <CodeBrowser id={id} path={path} /> : (
-        <section className="space-y-4 rounded-lg border bg-card p-4">
+        <section className="space-y-4 glass p-4">
           <p className="text-muted-foreground">
             {p.github_url ? "The GitHub link on this project doesn't look like a repository URL (expected https://github.com/owner/repo)." : "This project has no GitHub link yet."}{" "}
             To browse its code here, add one: open the <Link href={`/projects/${p.id}?tab=overview`} className="text-primary underline">Overview tab</Link> and use <b className="text-foreground">Edit details</b>.
           </p>
         </section>
       ))}
-    </div>
+    </PageShell>
   );
 }

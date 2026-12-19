@@ -1,0 +1,636 @@
+{
+ "data": {
+  "handle": "KhushiHansrajani",
+  "realName": "Khushi Hansrajani",
+  "avatar": "https://assets.leetcode.com/users/default_avatar.jpg",
+  "ranking": 170375,
+  "country": "India",
+  "company": null,
+  "school": "National institute of technology, Raipur ",
+  "solved": {
+   "all": 567,
+   "easy": 172,
+   "medium": 324,
+   "hard": 71
+  },
+  "totals": {
+   "all": 4143,
+   "easy": 980,
+   "medium": 2162,
+   "hard": 1001
+  },
+  "acceptanceRate": 69.7,
+  "beatsPercentage": {
+   "easy": 96.19,
+   "medium": 97.31,
+   "hard": 94.77
+  },
+  "submissionsBy": [
+   {
+    "difficulty": "All",
+    "count": 567,
+    "submissions": 762
+   },
+   {
+    "difficulty": "Easy",
+    "count": 172,
+    "submissions": 229
+   },
+   {
+    "difficulty": "Medium",
+    "count": 324,
+    "submissions": 443
+   },
+   {
+    "difficulty": "Hard",
+    "count": 71,
+    "submissions": 90
+   }
+  ],
+  "tags": [
+   {
+    "tag": "Array",
+    "slug": "array",
+    "solved": 314,
+    "level": "fundamental"
+   },
+   {
+    "tag": "String",
+    "slug": "string",
+    "solved": 123,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Hash Table",
+    "slug": "hash-table",
+    "solved": 118,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Dynamic Programming",
+    "slug": "dynamic-programming",
+    "solved": 93,
+    "level": "advanced"
+   },
+   {
+    "tag": "Sorting",
+    "slug": "sorting",
+    "solved": 91,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Math",
+    "slug": "math",
+    "solved": 88,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Depth-First Search",
+    "slug": "depth-first-search",
+    "solved": 64,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Two Pointers",
+    "slug": "two-pointers",
+    "solved": 63,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Tree",
+    "slug": "tree",
+    "solved": 52,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Greedy",
+    "slug": "greedy",
+    "solved": 52,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Binary Tree",
+    "slug": "binary-tree",
+    "solved": 51,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Binary Search",
+    "slug": "binary-search",
+    "solved": 50,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Breadth-First Search",
+    "slug": "breadth-first-search",
+    "solved": 48,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Matrix",
+    "slug": "matrix",
+    "solved": 47,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Stack",
+    "slug": "stack",
+    "solved": 41,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Sliding Window",
+    "slug": "sliding-window",
+    "solved": 37,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Bit Manipulation",
+    "slug": "bit-manipulation",
+    "solved": 37,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Simulation",
+    "slug": "simulation",
+    "solved": 34,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Linked List",
+    "slug": "linked-list",
+    "solved": 33,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Graph Theory",
+    "slug": "graph",
+    "solved": 25,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Recursion",
+    "slug": "recursion",
+    "solved": 22,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Backtracking",
+    "slug": "backtracking",
+    "solved": 18,
+    "level": "advanced"
+   },
+   {
+    "tag": "Union-Find",
+    "slug": "union-find",
+    "solved": 18,
+    "level": "advanced"
+   },
+   {
+    "tag": "Divide and Conquer",
+    "slug": "divide-and-conquer",
+    "solved": 17,
+    "level": "advanced"
+   },
+   {
+    "tag": "Design",
+    "slug": "design",
+    "solved": 15,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Monotonic Stack",
+    "slug": "monotonic-stack",
+    "solved": 12,
+    "level": "advanced"
+   },
+   {
+    "tag": "Queue",
+    "slug": "queue",
+    "solved": 9,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Enumeration",
+    "slug": "enumeration",
+    "solved": 8,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Shortest Path",
+    "slug": "shortest-path",
+    "solved": 8,
+    "level": "advanced"
+   },
+   {
+    "tag": "Topological Sort",
+    "slug": "topological-sort",
+    "solved": 7,
+    "level": "advanced"
+   },
+   {
+    "tag": "Trie",
+    "slug": "trie",
+    "solved": 6,
+    "level": "advanced"
+   },
+   {
+    "tag": "Ordered Set",
+    "slug": "ordered-set",
+    "solved": 3,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Data Stream",
+    "slug": "data-stream",
+    "solved": 3,
+    "level": "advanced"
+   },
+   {
+    "tag": "Rolling Hash",
+    "slug": "rolling-hash",
+    "solved": 3,
+    "level": "advanced"
+   },
+   {
+    "tag": "Quickselect",
+    "slug": "quickselect",
+    "solved": 3,
+    "level": "advanced"
+   },
+   {
+    "tag": "Binary Indexed Tree",
+    "slug": "binary-indexed-tree",
+    "solved": 3,
+    "level": "advanced"
+   },
+   {
+    "tag": "Segment Tree",
+    "slug": "segment-tree",
+    "solved": 3,
+    "level": "advanced"
+   },
+   {
+    "tag": "Monotonic Queue",
+    "slug": "monotonic-queue",
+    "solved": 3,
+    "level": "advanced"
+   },
+   {
+    "tag": "Game Theory",
+    "slug": "game-theory",
+    "solved": 2,
+    "level": "advanced"
+   },
+   {
+    "tag": "Iterator",
+    "slug": "iterator",
+    "solved": 1,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Brainteaser",
+    "slug": "brainteaser",
+    "solved": 1,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Bitmask",
+    "slug": "bitmask",
+    "solved": 1,
+    "level": "advanced"
+   }
+  ],
+  "contest": {
+   "attended": 10,
+   "rating": 1585,
+   "globalRanking": 237478,
+   "totalParticipants": 896435,
+   "topPercentage": 26.83,
+   "badge": null
+  },
+  "contestHistory": [
+   {
+    "title": "Weekly Contest 395",
+    "ts": 1714271400,
+    "rating": 1515,
+    "ranking": 10311,
+    "solved": 1,
+    "totalProblems": 4,
+    "trend": "UP"
+   },
+   {
+    "title": "Weekly Contest 396",
+    "ts": 1714876200,
+    "rating": 1498,
+    "ranking": 13836,
+    "solved": 1,
+    "totalProblems": 4,
+    "trend": "DOWN"
+   },
+   {
+    "title": "Weekly Contest 398",
+    "ts": 1716085800,
+    "rating": 1527,
+    "ranking": 9052,
+    "solved": 3,
+    "totalProblems": 4,
+    "trend": "UP"
+   },
+   {
+    "title": "Weekly Contest 399",
+    "ts": 1716690600,
+    "rating": 1502,
+    "ranking": 19279,
+    "solved": 2,
+    "totalProblems": 4,
+    "trend": "DOWN"
+   },
+   {
+    "title": "Weekly Contest 401",
+    "ts": 1717900200,
+    "rating": 1559,
+    "ranking": 5157,
+    "solved": 3,
+    "totalProblems": 4,
+    "trend": "UP"
+   },
+   {
+    "title": "Weekly Contest 403",
+    "ts": 1719109800,
+    "rating": 1571,
+    "ranking": 11294,
+    "solved": 2,
+    "totalProblems": 4,
+    "trend": "UP"
+   },
+   {
+    "title": "Weekly Contest 404",
+    "ts": 1719714600,
+    "rating": 1549,
+    "ranking": 16711,
+    "solved": 1,
+    "totalProblems": 4,
+    "trend": "DOWN"
+   },
+   {
+    "title": "Weekly Contest 408",
+    "ts": 1722133800,
+    "rating": 1559,
+    "ranking": 11096,
+    "solved": 2,
+    "totalProblems": 4,
+    "trend": "UP"
+   },
+   {
+    "title": "Biweekly Contest 136",
+    "ts": 1722695400,
+    "rating": 1589,
+    "ranking": 6830,
+    "solved": 2,
+    "totalProblems": 4,
+    "trend": "UP"
+   },
+   {
+    "title": "Biweekly Contest 137",
+    "ts": 1723905000,
+    "rating": 1585,
+    "ranking": 13112,
+    "solved": 1,
+    "totalProblems": 4,
+    "trend": "DOWN"
+   }
+  ],
+  "calendar": [
+   {
+    "date": "2026-07-08",
+    "count": 5
+   },
+   {
+    "date": "2026-09-01",
+    "count": 1
+   },
+   {
+    "date": "2026-09-02",
+    "count": 1
+   },
+   {
+    "date": "2026-09-03",
+    "count": 1
+   },
+   {
+    "date": "2026-09-04",
+    "count": 1
+   },
+   {
+    "date": "2026-09-05",
+    "count": 2
+   },
+   {
+    "date": "2026-09-06",
+    "count": 4
+   },
+   {
+    "date": "2026-09-07",
+    "count": 3
+   },
+   {
+    "date": "2026-09-08",
+    "count": 1
+   },
+   {
+    "date": "2026-09-09",
+    "count": 1
+   },
+   {
+    "date": "2026-09-10",
+    "count": 2
+   },
+   {
+    "date": "2026-09-11",
+    "count": 1
+   },
+   {
+    "date": "2026-09-12",
+    "count": 1
+   },
+   {
+    "date": "2026-09-13",
+    "count": 3
+   },
+   {
+    "date": "2026-09-14",
+    "count": 2
+   },
+   {
+    "date": "2026-09-15",
+    "count": 1
+   },
+   {
+    "date": "2026-09-16",
+    "count": 2
+   },
+   {
+    "date": "2026-09-18",
+    "count": 1
+   },
+   {
+    "date": "2026-09-19",
+    "count": 1
+   },
+   {
+    "date": "2026-09-20",
+    "count": 1
+   },
+   {
+    "date": "2026-09-23",
+    "count": 2
+   }
+  ],
+  "streak": 16,
+  "maxStreak": 16,
+  "totalActiveDays": 21,
+  "activeYears": [
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "recentAc": [
+   {
+    "title": "Minimum Operations to Reduce X to Zero",
+    "slug": "minimum-operations-to-reduce-x-to-zero",
+    "ts": 1790195116
+   },
+   {
+    "title": "Reverse Degree of a String",
+    "slug": "reverse-degree-of-a-string",
+    "ts": 1789937695
+   },
+   {
+    "title": "Circle and Rectangle Overlapping",
+    "slug": "circle-and-rectangle-overlapping",
+    "ts": 1789849578
+   },
+   {
+    "title": "Maximum Number of Non-Overlapping Substrings",
+    "slug": "maximum-number-of-non-overlapping-substrings",
+    "ts": 1789770857
+   },
+   {
+    "title": "Number of Sets of K Non-Overlapping Line Segments",
+    "slug": "number-of-sets-of-k-non-overlapping-line-segments",
+    "ts": 1789583844
+   },
+   {
+    "title": "Partition Array Into Two Arrays to Minimize Sum Difference",
+    "slug": "partition-array-into-two-arrays-to-minimize-sum-difference",
+    "ts": 1789583743
+   },
+   {
+    "title": "Maximum Number of Non-overlapping Palindrome Substrings",
+    "slug": "maximum-number-of-non-overlapping-palindrome-substrings",
+    "ts": 1789502487
+   },
+   {
+    "title": "Rectangle Overlap",
+    "slug": "rectangle-overlap",
+    "ts": 1789417420
+   },
+   {
+    "title": "Image Overlap",
+    "slug": "image-overlap",
+    "ts": 1789333111
+   },
+   {
+    "title": "Maximum Score of Non-overlapping Intervals",
+    "slug": "maximum-score-of-non-overlapping-intervals",
+    "ts": 1789245814
+   },
+   {
+    "title": "Unique 3-Digit Even Numbers",
+    "slug": "unique-3-digit-even-numbers",
+    "ts": 1789161666
+   },
+   {
+    "title": "Count Nodes Equal to Average of Subtree",
+    "slug": "count-nodes-equal-to-average-of-subtree",
+    "ts": 1789071577
+   },
+   {
+    "title": "Count Commas in Range II",
+    "slug": "count-commas-in-range-ii",
+    "ts": 1788976345
+   },
+   {
+    "title": "Count Commas in Range",
+    "slug": "count-commas-in-range",
+    "ts": 1788896560
+   },
+   {
+    "title": "Distinct Subsequences II",
+    "slug": "distinct-subsequences-ii",
+    "ts": 1788817768
+   },
+   {
+    "title": "Distinct Subsequences",
+    "slug": "distinct-subsequences",
+    "ts": 1788728615
+   },
+   {
+    "title": "Smallest Stable Index II",
+    "slug": "smallest-stable-index-ii",
+    "ts": 1788643198
+   },
+   {
+    "title": "Smallest Stable Index I",
+    "slug": "smallest-stable-index-i",
+    "ts": 1788555446
+   },
+   {
+    "title": "Construct Uniform Parity Array II",
+    "slug": "construct-uniform-parity-array-ii",
+    "ts": 1788466313
+   },
+   {
+    "title": "Construct Uniform Parity Array I",
+    "slug": "construct-uniform-parity-array-i",
+    "ts": 1788374700
+   }
+  ],
+  "languages": [
+   {
+    "language": "C++",
+    "solved": 567
+   },
+   {
+    "language": "Java",
+    "solved": 2
+   }
+  ],
+  "badges": [
+   {
+    "name": "100 Days Badge 2024",
+    "icon": "https://assets.leetcode.com/static_assets/marketing/2024-100-lg.png",
+    "ts": "2024-07-22"
+   },
+   {
+    "name": "50 Days Badge 2024",
+    "icon": "https://assets.leetcode.com/static_assets/marketing/2024-50-lg.png",
+    "ts": "2024-05-21"
+   },
+   {
+    "name": "50 Days Badge 2023",
+    "icon": "https://assets.leetcode.com/static_assets/marketing/lg50.png",
+    "ts": "2023-12-31"
+   },
+   {
+    "name": "Jul LeetCoding Challenge",
+    "icon": "https://leetcode.com/static/images/badges/dcc-2024-7.png",
+    "ts": "2024-07-31"
+   }
+  ]
+ },
+ "source": "live",
+ "fetchedAt": "2026-12-19T01:42:13.622Z"
+}

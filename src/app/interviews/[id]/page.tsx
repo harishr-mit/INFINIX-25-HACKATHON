@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { EditBox } from "@/components/edit-box";
 import { fmtDateTime } from "@/lib/format";
+import { PageShell } from "@/components/kit";
 import { acceptRequest, cancelRequest, rateInterviewer, submitScore, updateRequest } from "../actions";
 
 export default async function InterviewPage({ params }: { params: Promise<{ id: string }> }) {
@@ -33,13 +34,13 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
   const sel = "rounded-md border bg-background px-2 py-2 text-sm";
 
   return (
-    <div className="max-w-5xl space-y-6">
+    <PageShell>
       <Link href="/interviews" className="text-sm text-muted-foreground hover:underline">← Mock interviews</Link>
       <div className="flex items-center gap-3">
         <h1 className="text-2xl font-semibold">{TYPES[r.type]} interview</h1>
         <Badge variant="outline">{STATUS_LABEL[r.status]}</Badge>
       </div>
-      <dl className="grid grid-cols-[8rem_1fr] gap-y-1 text-sm">
+      <dl className="glass grid grid-cols-[8rem_1fr] gap-y-1.5 p-5 text-sm">
         <dt className="text-muted-foreground">Candidate</dt><dd>{student?.full_name}{showCandidate && student ? ` · ${[student.college, student.branch, student.year && `year ${student.year}`, student.cgpa && `CGPA ${student.cgpa}`].filter(Boolean).join(", ")}` : ""}</dd>
         {showCandidate && !!student?.target_roles?.length && <><dt className="text-muted-foreground">Targets</dt><dd>{student.target_roles.join(", ")}</dd></>}
         <dt className="text-muted-foreground">Topics</dt><dd>{r.topics?.join(", ") || "any"}</dd>
@@ -50,7 +51,7 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
       </dl>
 
       {canAccept && (
-        <form action={acceptRequest} className="space-y-2 rounded-lg border p-4">
+        <form action={acceptRequest} className="glass space-y-2 p-5">
           <h2 className="font-medium">Accept and schedule</h2>
           <input type="hidden" name="id" value={id} />
           <Input type="datetime-local" name="scheduled_at" required />
@@ -60,7 +61,7 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
       )}
 
       {isInterviewer && r.status === "scheduled" && (
-        <form action={submitScore} className="space-y-4 rounded-lg border p-4">
+        <form action={submitScore} className="glass space-y-4 p-5">
           <h2 className="font-medium">Score the interview</h2>
           <input type="hidden" name="id" value={id} />
           {RUBRIC.map(([k, label]) => (
@@ -79,7 +80,7 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
       )}
 
       {score && r.status === "completed" && (
-        <div className="space-y-2 rounded-lg border p-4 text-sm">
+        <div className="glass space-y-2 p-5 text-sm">
           <h2 className="font-medium">Result: {avg}/5</h2>
           {RUBRIC.map(([k, label]) => <div key={k} className="flex justify-between"><span>{label}</span><span>{rubric[k]}/5</span></div>)}
           {!!(score.questions as string[])?.length && <><div className="pt-2 text-muted-foreground">Questions asked</div><ul className="list-disc pl-5">{(score.questions as string[]).map((q) => <li key={q}>{q}</li>)}</ul></>}
@@ -89,7 +90,7 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
       )}
 
       {isStudent && r.status === "completed" && !score?.student_rating && (
-        <form action={rateInterviewer} className="flex items-center gap-2 rounded-lg border p-4 text-sm">
+        <form action={rateInterviewer} className="glass flex items-center gap-2 p-5 text-sm">
           <input type="hidden" name="id" value={id} />
           Rate your interviewer
           <select name="rating" defaultValue="5" className={sel}>{[1, 2, 3, 4, 5].map((n) => <option key={n}>{n}</option>)}</select>
@@ -109,8 +110,8 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
       )}
 
       {isStudent && ["open", "scheduled"].includes(r.status) && (
-        <form action={cancelRequest}><input type="hidden" name="id" value={id} /><Button type="submit" variant="outline" size="sm">Cancel request</Button></form>
+        <form action={cancelRequest} className="border-t pt-4"><input type="hidden" name="id" value={id} /><Button type="submit" variant="outline" size="sm" className="border-destructive/40 text-destructive hover:bg-destructive/10">Cancel request</Button></form>
       )}
-    </div>
+    </PageShell>
   );
 }

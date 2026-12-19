@@ -1,0 +1,1818 @@
+{
+ "data": {
+  "handle": "abhisek100samal-x",
+  "name": "Abhisek samal",
+  "avatar": "https://avatars.githubusercontent.com/u/295323972?v=4",
+  "bio": "Aspiring Data Scientist | Python • SQL • Machine Learning • Generative AI | Turning data into meaningful insights\r\n",
+  "company": null,
+  "location": "Bangalore,  India",
+  "blog": null,
+  "followers": 30,
+  "following": 26,
+  "publicRepos": 16,
+  "createdAt": "2026-06-20T08:42:24Z",
+  "stars": 33,
+  "forks": 0,
+  "watchers": 33,
+  "openIssues": 1,
+  "languages": [
+   {
+    "language": "Jupyter Notebook",
+    "bytes": 30072482,
+    "repos": 12
+   },
+   {
+    "language": "Python",
+    "bytes": 84841,
+    "repos": 4
+   },
+   {
+    "language": "HTML",
+    "bytes": 70141,
+    "repos": 2
+   }
+  ],
+  "repoLanguages": [
+   {
+    "language": "Jupyter Notebook",
+    "repos": 13
+   },
+   {
+    "language": "Python",
+    "repos": 1
+   },
+   {
+    "language": "HTML",
+    "repos": 1
+   }
+  ],
+  "topics": [],
+  "repos": [
+   {
+    "name": "Pyothon_with_DSA",
+    "description": null,
+    "url": "https://github.com/abhisek100samal-x/Pyothon_with_DSA",
+    "stars": 0,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-12-07T06:58:34Z",
+    "createdAt": "2026-11-15T15:06:15Z",
+    "topics": [],
+    "sizeKb": 27
+   },
+   {
+    "name": "Abhisek-Samal",
+    "description": "Readme_Abhisek",
+    "url": "https://github.com/abhisek100samal-x/Abhisek-Samal",
+    "stars": 0,
+    "forks": 0,
+    "language": null,
+    "pushedAt": "2026-11-10T07:08:26Z",
+    "createdAt": "2026-11-10T07:06:46Z",
+    "topics": [],
+    "sizeKb": 6981
+   },
+   {
+    "name": "HYBRID_RAG",
+    "description": "A fully local, private Retrieval-Augmented Generation (RAG) chatbot. Upload a PDF, index it, and ask questions about it in a chat interface. Answers are grounded in your document and cite the source page numbers.",
+    "url": "https://github.com/abhisek100samal-x/HYBRID_RAG",
+    "stars": 0,
+    "forks": 0,
+    "language": "Python",
+    "pushedAt": "2026-11-05T04:33:55Z",
+    "createdAt": "2026-11-03T06:35:50Z",
+    "topics": [],
+    "sizeKb": 17
+   },
+   {
+    "name": "DEMO_PROJECT1_BOSTON_INSTITUTE",
+    "description": "End-to-end machine-learning pipeline that predicts whether a loan applicant will have payment difficulties, using 307,511 applications from the Home Credit dataset.",
+    "url": "https://github.com/abhisek100samal-x/DEMO_PROJECT1_BOSTON_INSTITUTE",
+    "stars": 3,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-11-05T04:29:44Z",
+    "createdAt": "2026-10-14T07:27:29Z",
+    "topics": [],
+    "sizeKb": 10055
+   },
+   {
+    "name": "Insurance-Customer-Response-Prediction-BOSTON-INSTITUTE-Capstone-project-",
+    "description": null,
+    "url": "https://github.com/abhisek100samal-x/Insurance-Customer-Response-Prediction-BOSTON-INSTITUTE-Capstone-project-",
+    "stars": 1,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-11-03T06:44:03Z",
+    "createdAt": "2026-10-19T03:14:36Z",
+    "topics": [],
+    "sizeKb": 20490
+   },
+   {
+    "name": "Unsupervised_Learning",
+    "description": "A hands-on notebook demonstrating K-Means clustering on synthetic data, including how to choose the optimal number of clusters (K) using the Elbow Method, KneeLocator, and the Silhouette Score.",
+    "url": "https://github.com/abhisek100samal-x/Unsupervised_Learning",
+    "stars": 3,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-10-11T14:49:31Z",
+    "createdAt": "2026-10-11T14:48:56Z",
+    "topics": [],
+    "sizeKb": 87
+   },
+   {
+    "name": "SQL",
+    "description": null,
+    "url": "https://github.com/abhisek100samal-x/SQL",
+    "stars": 2,
+    "forks": 0,
+    "language": "HTML",
+    "pushedAt": "2026-10-04T05:11:07Z",
+    "createdAt": "2026-10-04T05:04:49Z",
+    "topics": [],
+    "sizeKb": 134
+   },
+   {
+    "name": "Cross_validation",
+    "description": null,
+    "url": "https://github.com/abhisek100samal-x/Cross_validation",
+    "stars": 2,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-10-01T04:24:12Z",
+    "createdAt": "2026-10-01T04:23:42Z",
+    "topics": [],
+    "sizeKb": 25
+   },
+   {
+    "name": "Heart_disease_prediction",
+    "description": "This project predicts whether a patient has heart disease using clinical data from 918 patients, including age, blood pressure, cholesterol, chest pain type, ECG results, and exercise test measurements.",
+    "url": "https://github.com/abhisek100samal-x/Heart_disease_prediction",
+    "stars": 2,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-09-30T05:49:11Z",
+    "createdAt": "2026-09-30T05:47:50Z",
+    "topics": [],
+    "sizeKb": 250
+   },
+   {
+    "name": "House_price_prediction",
+    "description": null,
+    "url": "https://github.com/abhisek100samal-x/House_price_prediction",
+    "stars": 2,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-09-27T16:09:17Z",
+    "createdAt": "2026-09-27T16:08:30Z",
+    "topics": [],
+    "sizeKb": 335
+   },
+   {
+    "name": "SIMPLE-LR-MODEL",
+    "description": "Linear regression is a foundational statistical and machine learning technique used to model the relationship between a dependent variable and one or more independent variables. By fitting a straight line—known as the line of best fit—through a set of data points, it estimates how changes in the input variables affect the target outcome.",
+    "url": "https://github.com/abhisek100samal-x/SIMPLE-LR-MODEL",
+    "stars": 3,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-09-24T15:02:51Z",
+    "createdAt": "2026-09-14T10:57:04Z",
+    "topics": [],
+    "sizeKb": 131
+   },
+   {
+    "name": "Insurance_price_prediction",
+    "description": null,
+    "url": "https://github.com/abhisek100samal-x/Insurance_price_prediction",
+    "stars": 3,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-09-24T15:00:07Z",
+    "createdAt": "2026-09-16T13:48:55Z",
+    "topics": [],
+    "sizeKb": 560
+   },
+   {
+    "name": "Car_price_prediction",
+    "description": "The Car Price Prediction project is a machine learning regression application developed to estimate the selling price of used cars based on important vehicle characteristics. The model analyzes factors such as car brand, model, manufacturing year, kilometers driven, fuel type and other relevant features that influence a vehicle’s market value.",
+    "url": "https://github.com/abhisek100samal-x/Car_price_prediction",
+    "stars": 3,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-09-24T14:58:16Z",
+    "createdAt": "2026-09-18T16:48:51Z",
+    "topics": [],
+    "sizeKb": 572
+   },
+   {
+    "name": "Creditcard_fraud_detection_project",
+    "description": null,
+    "url": "https://github.com/abhisek100samal-x/Creditcard_fraud_detection_project",
+    "stars": 3,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-09-24T14:52:38Z",
+    "createdAt": "2026-09-23T16:37:21Z",
+    "topics": [],
+    "sizeKb": 922
+   },
+   {
+    "name": "Linear_regression",
+    "description": "Simple linear regression predicting exam scores from study hours, using synthetic data. Covers data generation, train/test split, model fitting, evaluation (R²=0.97), and interpreting slope/intercept to explain how study time drives scores.",
+    "url": "https://github.com/abhisek100samal-x/Linear_regression",
+    "stars": 3,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-09-20T10:58:02Z",
+    "createdAt": "2026-09-20T10:55:58Z",
+    "topics": [],
+    "sizeKb": 189
+   },
+   {
+    "name": "ML-MODEL-PROBLEMS---SOLUTIONS",
+    "description": null,
+    "url": "https://github.com/abhisek100samal-x/ML-MODEL-PROBLEMS---SOLUTIONS",
+    "stars": 3,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-09-15T17:04:03Z",
+    "createdAt": "2026-09-15T16:59:46Z",
+    "topics": [],
+    "sizeKb": 145
+   }
+  ],
+  "topRepos": [
+   {
+    "name": "DEMO_PROJECT1_BOSTON_INSTITUTE",
+    "description": "End-to-end machine-learning pipeline that predicts whether a loan applicant will have payment difficulties, using 307,511 applications from the Home Credit dataset.",
+    "url": "https://github.com/abhisek100samal-x/DEMO_PROJECT1_BOSTON_INSTITUTE",
+    "stars": 3,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-11-05T04:29:44Z",
+    "createdAt": "2026-10-14T07:27:29Z",
+    "topics": [],
+    "sizeKb": 10055
+   },
+   {
+    "name": "Unsupervised_Learning",
+    "description": "A hands-on notebook demonstrating K-Means clustering on synthetic data, including how to choose the optimal number of clusters (K) using the Elbow Method, KneeLocator, and the Silhouette Score.",
+    "url": "https://github.com/abhisek100samal-x/Unsupervised_Learning",
+    "stars": 3,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-10-11T14:49:31Z",
+    "createdAt": "2026-10-11T14:48:56Z",
+    "topics": [],
+    "sizeKb": 87
+   },
+   {
+    "name": "SIMPLE-LR-MODEL",
+    "description": "Linear regression is a foundational statistical and machine learning technique used to model the relationship between a dependent variable and one or more independent variables. By fitting a straight line—known as the line of best fit—through a set of data points, it estimates how changes in the input variables affect the target outcome.",
+    "url": "https://github.com/abhisek100samal-x/SIMPLE-LR-MODEL",
+    "stars": 3,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-09-24T15:02:51Z",
+    "createdAt": "2026-09-14T10:57:04Z",
+    "topics": [],
+    "sizeKb": 131
+   },
+   {
+    "name": "Insurance_price_prediction",
+    "description": null,
+    "url": "https://github.com/abhisek100samal-x/Insurance_price_prediction",
+    "stars": 3,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-09-24T15:00:07Z",
+    "createdAt": "2026-09-16T13:48:55Z",
+    "topics": [],
+    "sizeKb": 560
+   },
+   {
+    "name": "Car_price_prediction",
+    "description": "The Car Price Prediction project is a machine learning regression application developed to estimate the selling price of used cars based on important vehicle characteristics. The model analyzes factors such as car brand, model, manufacturing year, kilometers driven, fuel type and other relevant features that influence a vehicle’s market value.",
+    "url": "https://github.com/abhisek100samal-x/Car_price_prediction",
+    "stars": 3,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-09-24T14:58:16Z",
+    "createdAt": "2026-09-18T16:48:51Z",
+    "topics": [],
+    "sizeKb": 572
+   },
+   {
+    "name": "Creditcard_fraud_detection_project",
+    "description": null,
+    "url": "https://github.com/abhisek100samal-x/Creditcard_fraud_detection_project",
+    "stars": 3,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2026-09-24T14:52:38Z",
+    "createdAt": "2026-09-23T16:37:21Z",
+    "topics": [],
+    "sizeKb": 922
+   }
+  ],
+  "contributions": {
+   "total": 82,
+   "commits": 65,
+   "pullRequests": 0,
+   "issues": 0,
+   "reviews": 0,
+   "repositories": 16
+  },
+  "calendar": [
+   {
+    "date": "2025-12-14",
+    "count": 0
+   },
+   {
+    "date": "2025-12-15",
+    "count": 0
+   },
+   {
+    "date": "2025-12-16",
+    "count": 0
+   },
+   {
+    "date": "2025-12-17",
+    "count": 0
+   },
+   {
+    "date": "2025-12-18",
+    "count": 0
+   },
+   {
+    "date": "2025-12-19",
+    "count": 0
+   },
+   {
+    "date": "2025-12-20",
+    "count": 0
+   },
+   {
+    "date": "2025-12-21",
+    "count": 0
+   },
+   {
+    "date": "2025-12-22",
+    "count": 0
+   },
+   {
+    "date": "2025-12-23",
+    "count": 0
+   },
+   {
+    "date": "2025-12-24",
+    "count": 0
+   },
+   {
+    "date": "2025-12-25",
+    "count": 0
+   },
+   {
+    "date": "2025-12-26",
+    "count": 0
+   },
+   {
+    "date": "2025-12-27",
+    "count": 0
+   },
+   {
+    "date": "2025-12-28",
+    "count": 0
+   },
+   {
+    "date": "2025-12-29",
+    "count": 0
+   },
+   {
+    "date": "2025-12-30",
+    "count": 0
+   },
+   {
+    "date": "2025-12-31",
+    "count": 0
+   },
+   {
+    "date": "2026-01-01",
+    "count": 0
+   },
+   {
+    "date": "2026-01-02",
+    "count": 0
+   },
+   {
+    "date": "2026-01-03",
+    "count": 0
+   },
+   {
+    "date": "2026-01-04",
+    "count": 0
+   },
+   {
+    "date": "2026-01-05",
+    "count": 0
+   },
+   {
+    "date": "2026-01-06",
+    "count": 0
+   },
+   {
+    "date": "2026-01-07",
+    "count": 0
+   },
+   {
+    "date": "2026-01-08",
+    "count": 0
+   },
+   {
+    "date": "2026-01-09",
+    "count": 0
+   },
+   {
+    "date": "2026-01-10",
+    "count": 0
+   },
+   {
+    "date": "2026-01-11",
+    "count": 0
+   },
+   {
+    "date": "2026-01-12",
+    "count": 0
+   },
+   {
+    "date": "2026-01-13",
+    "count": 0
+   },
+   {
+    "date": "2026-01-14",
+    "count": 0
+   },
+   {
+    "date": "2026-01-15",
+    "count": 0
+   },
+   {
+    "date": "2026-01-16",
+    "count": 0
+   },
+   {
+    "date": "2026-01-17",
+    "count": 0
+   },
+   {
+    "date": "2026-01-18",
+    "count": 0
+   },
+   {
+    "date": "2026-01-19",
+    "count": 0
+   },
+   {
+    "date": "2026-01-20",
+    "count": 0
+   },
+   {
+    "date": "2026-01-21",
+    "count": 0
+   },
+   {
+    "date": "2026-01-22",
+    "count": 0
+   },
+   {
+    "date": "2026-01-23",
+    "count": 0
+   },
+   {
+    "date": "2026-01-24",
+    "count": 0
+   },
+   {
+    "date": "2026-01-25",
+    "count": 0
+   },
+   {
+    "date": "2026-01-26",
+    "count": 0
+   },
+   {
+    "date": "2026-01-27",
+    "count": 0
+   },
+   {
+    "date": "2026-01-28",
+    "count": 0
+   },
+   {
+    "date": "2026-01-29",
+    "count": 0
+   },
+   {
+    "date": "2026-01-30",
+    "count": 0
+   },
+   {
+    "date": "2026-01-31",
+    "count": 0
+   },
+   {
+    "date": "2026-02-01",
+    "count": 0
+   },
+   {
+    "date": "2026-02-02",
+    "count": 0
+   },
+   {
+    "date": "2026-02-03",
+    "count": 0
+   },
+   {
+    "date": "2026-02-04",
+    "count": 0
+   },
+   {
+    "date": "2026-02-05",
+    "count": 0
+   },
+   {
+    "date": "2026-02-06",
+    "count": 0
+   },
+   {
+    "date": "2026-02-07",
+    "count": 0
+   },
+   {
+    "date": "2026-02-08",
+    "count": 0
+   },
+   {
+    "date": "2026-02-09",
+    "count": 0
+   },
+   {
+    "date": "2026-02-10",
+    "count": 0
+   },
+   {
+    "date": "2026-02-11",
+    "count": 0
+   },
+   {
+    "date": "2026-02-12",
+    "count": 0
+   },
+   {
+    "date": "2026-02-13",
+    "count": 0
+   },
+   {
+    "date": "2026-02-14",
+    "count": 0
+   },
+   {
+    "date": "2026-02-15",
+    "count": 0
+   },
+   {
+    "date": "2026-02-16",
+    "count": 0
+   },
+   {
+    "date": "2026-02-17",
+    "count": 0
+   },
+   {
+    "date": "2026-02-18",
+    "count": 0
+   },
+   {
+    "date": "2026-02-19",
+    "count": 0
+   },
+   {
+    "date": "2026-02-20",
+    "count": 0
+   },
+   {
+    "date": "2026-02-21",
+    "count": 0
+   },
+   {
+    "date": "2026-02-22",
+    "count": 0
+   },
+   {
+    "date": "2026-02-23",
+    "count": 0
+   },
+   {
+    "date": "2026-02-24",
+    "count": 0
+   },
+   {
+    "date": "2026-02-25",
+    "count": 0
+   },
+   {
+    "date": "2026-02-26",
+    "count": 0
+   },
+   {
+    "date": "2026-02-27",
+    "count": 0
+   },
+   {
+    "date": "2026-02-28",
+    "count": 0
+   },
+   {
+    "date": "2026-03-01",
+    "count": 0
+   },
+   {
+    "date": "2026-03-02",
+    "count": 0
+   },
+   {
+    "date": "2026-03-03",
+    "count": 0
+   },
+   {
+    "date": "2026-03-04",
+    "count": 0
+   },
+   {
+    "date": "2026-03-05",
+    "count": 0
+   },
+   {
+    "date": "2026-03-06",
+    "count": 0
+   },
+   {
+    "date": "2026-03-07",
+    "count": 0
+   },
+   {
+    "date": "2026-03-08",
+    "count": 0
+   },
+   {
+    "date": "2026-03-09",
+    "count": 0
+   },
+   {
+    "date": "2026-03-10",
+    "count": 0
+   },
+   {
+    "date": "2026-03-11",
+    "count": 0
+   },
+   {
+    "date": "2026-03-12",
+    "count": 0
+   },
+   {
+    "date": "2026-03-13",
+    "count": 0
+   },
+   {
+    "date": "2026-03-14",
+    "count": 0
+   },
+   {
+    "date": "2026-03-15",
+    "count": 0
+   },
+   {
+    "date": "2026-03-16",
+    "count": 0
+   },
+   {
+    "date": "2026-03-17",
+    "count": 0
+   },
+   {
+    "date": "2026-03-18",
+    "count": 0
+   },
+   {
+    "date": "2026-03-19",
+    "count": 0
+   },
+   {
+    "date": "2026-03-20",
+    "count": 0
+   },
+   {
+    "date": "2026-03-21",
+    "count": 0
+   },
+   {
+    "date": "2026-03-22",
+    "count": 0
+   },
+   {
+    "date": "2026-03-23",
+    "count": 0
+   },
+   {
+    "date": "2026-03-24",
+    "count": 0
+   },
+   {
+    "date": "2026-03-25",
+    "count": 0
+   },
+   {
+    "date": "2026-03-26",
+    "count": 0
+   },
+   {
+    "date": "2026-03-27",
+    "count": 0
+   },
+   {
+    "date": "2026-03-28",
+    "count": 0
+   },
+   {
+    "date": "2026-03-29",
+    "count": 0
+   },
+   {
+    "date": "2026-03-30",
+    "count": 0
+   },
+   {
+    "date": "2026-03-31",
+    "count": 0
+   },
+   {
+    "date": "2026-04-01",
+    "count": 0
+   },
+   {
+    "date": "2026-04-02",
+    "count": 0
+   },
+   {
+    "date": "2026-04-03",
+    "count": 0
+   },
+   {
+    "date": "2026-04-04",
+    "count": 0
+   },
+   {
+    "date": "2026-04-05",
+    "count": 0
+   },
+   {
+    "date": "2026-04-06",
+    "count": 0
+   },
+   {
+    "date": "2026-04-07",
+    "count": 0
+   },
+   {
+    "date": "2026-04-08",
+    "count": 0
+   },
+   {
+    "date": "2026-04-09",
+    "count": 0
+   },
+   {
+    "date": "2026-04-10",
+    "count": 0
+   },
+   {
+    "date": "2026-04-11",
+    "count": 0
+   },
+   {
+    "date": "2026-04-12",
+    "count": 0
+   },
+   {
+    "date": "2026-04-13",
+    "count": 0
+   },
+   {
+    "date": "2026-04-14",
+    "count": 0
+   },
+   {
+    "date": "2026-04-15",
+    "count": 0
+   },
+   {
+    "date": "2026-04-16",
+    "count": 0
+   },
+   {
+    "date": "2026-04-17",
+    "count": 0
+   },
+   {
+    "date": "2026-04-18",
+    "count": 0
+   },
+   {
+    "date": "2026-04-19",
+    "count": 0
+   },
+   {
+    "date": "2026-04-20",
+    "count": 0
+   },
+   {
+    "date": "2026-04-21",
+    "count": 0
+   },
+   {
+    "date": "2026-04-22",
+    "count": 0
+   },
+   {
+    "date": "2026-04-23",
+    "count": 0
+   },
+   {
+    "date": "2026-04-24",
+    "count": 0
+   },
+   {
+    "date": "2026-04-25",
+    "count": 0
+   },
+   {
+    "date": "2026-04-26",
+    "count": 0
+   },
+   {
+    "date": "2026-04-27",
+    "count": 0
+   },
+   {
+    "date": "2026-04-28",
+    "count": 0
+   },
+   {
+    "date": "2026-04-29",
+    "count": 0
+   },
+   {
+    "date": "2026-04-30",
+    "count": 0
+   },
+   {
+    "date": "2026-05-01",
+    "count": 0
+   },
+   {
+    "date": "2026-05-02",
+    "count": 0
+   },
+   {
+    "date": "2026-05-03",
+    "count": 0
+   },
+   {
+    "date": "2026-05-04",
+    "count": 0
+   },
+   {
+    "date": "2026-05-05",
+    "count": 0
+   },
+   {
+    "date": "2026-05-06",
+    "count": 0
+   },
+   {
+    "date": "2026-05-07",
+    "count": 0
+   },
+   {
+    "date": "2026-05-08",
+    "count": 0
+   },
+   {
+    "date": "2026-05-09",
+    "count": 0
+   },
+   {
+    "date": "2026-05-10",
+    "count": 0
+   },
+   {
+    "date": "2026-05-11",
+    "count": 0
+   },
+   {
+    "date": "2026-05-12",
+    "count": 0
+   },
+   {
+    "date": "2026-05-13",
+    "count": 0
+   },
+   {
+    "date": "2026-05-14",
+    "count": 0
+   },
+   {
+    "date": "2026-05-15",
+    "count": 0
+   },
+   {
+    "date": "2026-05-16",
+    "count": 0
+   },
+   {
+    "date": "2026-05-17",
+    "count": 0
+   },
+   {
+    "date": "2026-05-18",
+    "count": 0
+   },
+   {
+    "date": "2026-05-19",
+    "count": 0
+   },
+   {
+    "date": "2026-05-20",
+    "count": 0
+   },
+   {
+    "date": "2026-05-21",
+    "count": 0
+   },
+   {
+    "date": "2026-05-22",
+    "count": 0
+   },
+   {
+    "date": "2026-05-23",
+    "count": 0
+   },
+   {
+    "date": "2026-05-24",
+    "count": 0
+   },
+   {
+    "date": "2026-05-25",
+    "count": 0
+   },
+   {
+    "date": "2026-05-26",
+    "count": 0
+   },
+   {
+    "date": "2026-05-27",
+    "count": 0
+   },
+   {
+    "date": "2026-05-28",
+    "count": 0
+   },
+   {
+    "date": "2026-05-29",
+    "count": 0
+   },
+   {
+    "date": "2026-05-30",
+    "count": 0
+   },
+   {
+    "date": "2026-05-31",
+    "count": 0
+   },
+   {
+    "date": "2026-06-01",
+    "count": 0
+   },
+   {
+    "date": "2026-06-02",
+    "count": 0
+   },
+   {
+    "date": "2026-06-03",
+    "count": 0
+   },
+   {
+    "date": "2026-06-04",
+    "count": 0
+   },
+   {
+    "date": "2026-06-05",
+    "count": 0
+   },
+   {
+    "date": "2026-06-06",
+    "count": 0
+   },
+   {
+    "date": "2026-06-07",
+    "count": 0
+   },
+   {
+    "date": "2026-06-08",
+    "count": 0
+   },
+   {
+    "date": "2026-06-09",
+    "count": 0
+   },
+   {
+    "date": "2026-06-10",
+    "count": 0
+   },
+   {
+    "date": "2026-06-11",
+    "count": 0
+   },
+   {
+    "date": "2026-06-12",
+    "count": 0
+   },
+   {
+    "date": "2026-06-13",
+    "count": 0
+   },
+   {
+    "date": "2026-06-14",
+    "count": 0
+   },
+   {
+    "date": "2026-06-15",
+    "count": 0
+   },
+   {
+    "date": "2026-06-16",
+    "count": 0
+   },
+   {
+    "date": "2026-06-17",
+    "count": 0
+   },
+   {
+    "date": "2026-06-18",
+    "count": 0
+   },
+   {
+    "date": "2026-06-19",
+    "count": 0
+   },
+   {
+    "date": "2026-06-20",
+    "count": 1
+   },
+   {
+    "date": "2026-06-21",
+    "count": 0
+   },
+   {
+    "date": "2026-06-22",
+    "count": 0
+   },
+   {
+    "date": "2026-06-23",
+    "count": 0
+   },
+   {
+    "date": "2026-06-24",
+    "count": 0
+   },
+   {
+    "date": "2026-06-25",
+    "count": 0
+   },
+   {
+    "date": "2026-06-26",
+    "count": 0
+   },
+   {
+    "date": "2026-06-27",
+    "count": 0
+   },
+   {
+    "date": "2026-06-28",
+    "count": 0
+   },
+   {
+    "date": "2026-06-29",
+    "count": 0
+   },
+   {
+    "date": "2026-06-30",
+    "count": 0
+   },
+   {
+    "date": "2026-07-01",
+    "count": 0
+   },
+   {
+    "date": "2026-07-02",
+    "count": 0
+   },
+   {
+    "date": "2026-07-03",
+    "count": 0
+   },
+   {
+    "date": "2026-07-04",
+    "count": 0
+   },
+   {
+    "date": "2026-07-05",
+    "count": 0
+   },
+   {
+    "date": "2026-07-06",
+    "count": 0
+   },
+   {
+    "date": "2026-07-07",
+    "count": 0
+   },
+   {
+    "date": "2026-07-08",
+    "count": 0
+   },
+   {
+    "date": "2026-07-09",
+    "count": 0
+   },
+   {
+    "date": "2026-07-10",
+    "count": 0
+   },
+   {
+    "date": "2026-07-11",
+    "count": 0
+   },
+   {
+    "date": "2026-07-12",
+    "count": 0
+   },
+   {
+    "date": "2026-07-13",
+    "count": 0
+   },
+   {
+    "date": "2026-07-14",
+    "count": 0
+   },
+   {
+    "date": "2026-07-15",
+    "count": 0
+   },
+   {
+    "date": "2026-07-16",
+    "count": 0
+   },
+   {
+    "date": "2026-07-17",
+    "count": 0
+   },
+   {
+    "date": "2026-07-18",
+    "count": 0
+   },
+   {
+    "date": "2026-07-19",
+    "count": 0
+   },
+   {
+    "date": "2026-07-20",
+    "count": 0
+   },
+   {
+    "date": "2026-07-21",
+    "count": 0
+   },
+   {
+    "date": "2026-07-22",
+    "count": 0
+   },
+   {
+    "date": "2026-07-23",
+    "count": 0
+   },
+   {
+    "date": "2026-07-24",
+    "count": 0
+   },
+   {
+    "date": "2026-07-25",
+    "count": 0
+   },
+   {
+    "date": "2026-07-26",
+    "count": 0
+   },
+   {
+    "date": "2026-07-27",
+    "count": 0
+   },
+   {
+    "date": "2026-07-28",
+    "count": 0
+   },
+   {
+    "date": "2026-07-29",
+    "count": 0
+   },
+   {
+    "date": "2026-07-30",
+    "count": 0
+   },
+   {
+    "date": "2026-07-31",
+    "count": 0
+   },
+   {
+    "date": "2026-08-01",
+    "count": 0
+   },
+   {
+    "date": "2026-08-02",
+    "count": 0
+   },
+   {
+    "date": "2026-08-03",
+    "count": 0
+   },
+   {
+    "date": "2026-08-04",
+    "count": 0
+   },
+   {
+    "date": "2026-08-05",
+    "count": 0
+   },
+   {
+    "date": "2026-08-06",
+    "count": 0
+   },
+   {
+    "date": "2026-08-07",
+    "count": 0
+   },
+   {
+    "date": "2026-08-08",
+    "count": 0
+   },
+   {
+    "date": "2026-08-09",
+    "count": 0
+   },
+   {
+    "date": "2026-08-10",
+    "count": 0
+   },
+   {
+    "date": "2026-08-11",
+    "count": 0
+   },
+   {
+    "date": "2026-08-12",
+    "count": 0
+   },
+   {
+    "date": "2026-08-13",
+    "count": 0
+   },
+   {
+    "date": "2026-08-14",
+    "count": 0
+   },
+   {
+    "date": "2026-08-15",
+    "count": 0
+   },
+   {
+    "date": "2026-08-16",
+    "count": 0
+   },
+   {
+    "date": "2026-08-17",
+    "count": 0
+   },
+   {
+    "date": "2026-08-18",
+    "count": 0
+   },
+   {
+    "date": "2026-08-19",
+    "count": 0
+   },
+   {
+    "date": "2026-08-20",
+    "count": 0
+   },
+   {
+    "date": "2026-08-21",
+    "count": 0
+   },
+   {
+    "date": "2026-08-22",
+    "count": 0
+   },
+   {
+    "date": "2026-08-23",
+    "count": 0
+   },
+   {
+    "date": "2026-08-24",
+    "count": 0
+   },
+   {
+    "date": "2026-08-25",
+    "count": 0
+   },
+   {
+    "date": "2026-08-26",
+    "count": 0
+   },
+   {
+    "date": "2026-08-27",
+    "count": 0
+   },
+   {
+    "date": "2026-08-28",
+    "count": 0
+   },
+   {
+    "date": "2026-08-29",
+    "count": 0
+   },
+   {
+    "date": "2026-08-30",
+    "count": 0
+   },
+   {
+    "date": "2026-08-31",
+    "count": 0
+   },
+   {
+    "date": "2026-09-01",
+    "count": 0
+   },
+   {
+    "date": "2026-09-02",
+    "count": 0
+   },
+   {
+    "date": "2026-09-03",
+    "count": 0
+   },
+   {
+    "date": "2026-09-04",
+    "count": 0
+   },
+   {
+    "date": "2026-09-05",
+    "count": 0
+   },
+   {
+    "date": "2026-09-06",
+    "count": 0
+   },
+   {
+    "date": "2026-09-07",
+    "count": 0
+   },
+   {
+    "date": "2026-09-08",
+    "count": 0
+   },
+   {
+    "date": "2026-09-09",
+    "count": 0
+   },
+   {
+    "date": "2026-09-10",
+    "count": 0
+   },
+   {
+    "date": "2026-09-11",
+    "count": 0
+   },
+   {
+    "date": "2026-09-12",
+    "count": 0
+   },
+   {
+    "date": "2026-09-13",
+    "count": 0
+   },
+   {
+    "date": "2026-09-14",
+    "count": 4
+   },
+   {
+    "date": "2026-09-15",
+    "count": 3
+   },
+   {
+    "date": "2026-09-16",
+    "count": 3
+   },
+   {
+    "date": "2026-09-17",
+    "count": 0
+   },
+   {
+    "date": "2026-09-18",
+    "count": 5
+   },
+   {
+    "date": "2026-09-19",
+    "count": 0
+   },
+   {
+    "date": "2026-09-20",
+    "count": 4
+   },
+   {
+    "date": "2026-09-21",
+    "count": 0
+   },
+   {
+    "date": "2026-09-22",
+    "count": 0
+   },
+   {
+    "date": "2026-09-23",
+    "count": 6
+   },
+   {
+    "date": "2026-09-24",
+    "count": 4
+   },
+   {
+    "date": "2026-09-25",
+    "count": 0
+   },
+   {
+    "date": "2026-09-26",
+    "count": 0
+   },
+   {
+    "date": "2026-09-27",
+    "count": 2
+   },
+   {
+    "date": "2026-09-28",
+    "count": 0
+   },
+   {
+    "date": "2026-09-29",
+    "count": 0
+   },
+   {
+    "date": "2026-09-30",
+    "count": 2
+   },
+   {
+    "date": "2026-10-01",
+    "count": 2
+   },
+   {
+    "date": "2026-10-02",
+    "count": 0
+   },
+   {
+    "date": "2026-10-03",
+    "count": 0
+   },
+   {
+    "date": "2026-10-04",
+    "count": 2
+   },
+   {
+    "date": "2026-10-05",
+    "count": 0
+   },
+   {
+    "date": "2026-10-06",
+    "count": 0
+   },
+   {
+    "date": "2026-10-07",
+    "count": 0
+   },
+   {
+    "date": "2026-10-08",
+    "count": 0
+   },
+   {
+    "date": "2026-10-09",
+    "count": 0
+   },
+   {
+    "date": "2026-10-10",
+    "count": 0
+   },
+   {
+    "date": "2026-10-11",
+    "count": 2
+   },
+   {
+    "date": "2026-10-12",
+    "count": 0
+   },
+   {
+    "date": "2026-10-13",
+    "count": 0
+   },
+   {
+    "date": "2026-10-14",
+    "count": 4
+   },
+   {
+    "date": "2026-10-15",
+    "count": 4
+   },
+   {
+    "date": "2026-10-16",
+    "count": 0
+   },
+   {
+    "date": "2026-10-17",
+    "count": 2
+   },
+   {
+    "date": "2026-10-18",
+    "count": 0
+   },
+   {
+    "date": "2026-10-19",
+    "count": 2
+   },
+   {
+    "date": "2026-10-20",
+    "count": 0
+   },
+   {
+    "date": "2026-10-21",
+    "count": 0
+   },
+   {
+    "date": "2026-10-22",
+    "count": 0
+   },
+   {
+    "date": "2026-10-23",
+    "count": 0
+   },
+   {
+    "date": "2026-10-24",
+    "count": 0
+   },
+   {
+    "date": "2026-10-25",
+    "count": 0
+   },
+   {
+    "date": "2026-10-26",
+    "count": 0
+   },
+   {
+    "date": "2026-10-27",
+    "count": 0
+   },
+   {
+    "date": "2026-10-28",
+    "count": 0
+   },
+   {
+    "date": "2026-10-29",
+    "count": 0
+   },
+   {
+    "date": "2026-10-30",
+    "count": 0
+   },
+   {
+    "date": "2026-10-31",
+    "count": 0
+   },
+   {
+    "date": "2026-11-01",
+    "count": 0
+   },
+   {
+    "date": "2026-11-02",
+    "count": 8
+   },
+   {
+    "date": "2026-11-03",
+    "count": 5
+   },
+   {
+    "date": "2026-11-04",
+    "count": 0
+   },
+   {
+    "date": "2026-11-05",
+    "count": 4
+   },
+   {
+    "date": "2026-11-06",
+    "count": 0
+   },
+   {
+    "date": "2026-11-07",
+    "count": 0
+   },
+   {
+    "date": "2026-11-08",
+    "count": 0
+   },
+   {
+    "date": "2026-11-09",
+    "count": 0
+   },
+   {
+    "date": "2026-11-10",
+    "count": 4
+   },
+   {
+    "date": "2026-11-11",
+    "count": 0
+   },
+   {
+    "date": "2026-11-12",
+    "count": 0
+   },
+   {
+    "date": "2026-11-13",
+    "count": 0
+   },
+   {
+    "date": "2026-11-14",
+    "count": 0
+   },
+   {
+    "date": "2026-11-15",
+    "count": 4
+   },
+   {
+    "date": "2026-11-16",
+    "count": 0
+   },
+   {
+    "date": "2026-11-17",
+    "count": 0
+   },
+   {
+    "date": "2026-11-18",
+    "count": 0
+   },
+   {
+    "date": "2026-11-19",
+    "count": 0
+   },
+   {
+    "date": "2026-11-20",
+    "count": 0
+   },
+   {
+    "date": "2026-11-21",
+    "count": 0
+   },
+   {
+    "date": "2026-11-22",
+    "count": 0
+   },
+   {
+    "date": "2026-11-23",
+    "count": 0
+   },
+   {
+    "date": "2026-11-24",
+    "count": 0
+   },
+   {
+    "date": "2026-11-25",
+    "count": 0
+   },
+   {
+    "date": "2026-11-26",
+    "count": 0
+   },
+   {
+    "date": "2026-11-27",
+    "count": 0
+   },
+   {
+    "date": "2026-11-28",
+    "count": 0
+   },
+   {
+    "date": "2026-11-29",
+    "count": 0
+   },
+   {
+    "date": "2026-11-30",
+    "count": 0
+   },
+   {
+    "date": "2026-12-01",
+    "count": 1
+   },
+   {
+    "date": "2026-12-02",
+    "count": 1
+   },
+   {
+    "date": "2026-12-03",
+    "count": 2
+   },
+   {
+    "date": "2026-12-04",
+    "count": 0
+   },
+   {
+    "date": "2026-12-05",
+    "count": 0
+   },
+   {
+    "date": "2026-12-06",
+    "count": 0
+   },
+   {
+    "date": "2026-12-07",
+    "count": 1
+   },
+   {
+    "date": "2026-12-08",
+    "count": 0
+   },
+   {
+    "date": "2026-12-09",
+    "count": 0
+   },
+   {
+    "date": "2026-12-10",
+    "count": 0
+   },
+   {
+    "date": "2026-12-11",
+    "count": 0
+   },
+   {
+    "date": "2026-12-12",
+    "count": 0
+   },
+   {
+    "date": "2026-12-13",
+    "count": 0
+   },
+   {
+    "date": "2026-12-14",
+    "count": 0
+   },
+   {
+    "date": "2026-12-15",
+    "count": 0
+   },
+   {
+    "date": "2026-12-16",
+    "count": 0
+   },
+   {
+    "date": "2026-12-17",
+    "count": 0
+   },
+   {
+    "date": "2026-12-18",
+    "count": 0
+   },
+   {
+    "date": "2026-12-19",
+    "count": 0
+   }
+  ],
+  "streak": 0,
+  "maxStreak": 3,
+  "activeDays": 26
+ },
+ "source": "live",
+ "fetchedAt": "2026-12-19T01:42:19.367Z"
+}
