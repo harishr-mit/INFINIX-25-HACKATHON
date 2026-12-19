@@ -27,23 +27,58 @@ export const COMPANIES: Company[] = [
 
 export const getCompany = (slug?: string) => COMPANIES.find((c) => c.slug === slug);
 
-export type Gap = { slug: string; name: string; weight: number; score: number; impact: number };
-export type Match = { match: number; topic: number; volume: number; aptitude: number; focusTopics: { slug: string; name: string; weight: number; score: number }[]; gaps: Gap[] };
+export type Gap = { slug: string; name: string; weight: number; score: number; impact: number; have: number; need: number };
+export type Extra = { label: string; have: number; need: number; unit: string };
+export type Match = { match: number; topic: number; volume: number; aptitude: number; hard: number; contest: number; interview: number; focusTopics: { slug: string; name: string; weight: number; score: number; have: number; need: number }[]; gaps: Gap[]; extras: Extra[] };
+/** Everything matchProfile needs, so it can be tested without a Unified. topics[].total = solved count blended across platforms. */
+export type Profile = { topics: { slug: string; name?: string; total: number }[]; easy: number; medium: number; hard: number; cf: number | null; lcContest: number | null; interview: number; aptitude: number };
 
-/** Match % = topic coverage weighted by company focus (60%) + volume vs suggested solved (25%) + aptitude, scaled by importance (15%). */
-export function matchCompany(c: Company, u: Unified): Match {
-  const byTopic = new Map(u.topics.map((t) => [t.slug, t]));
-  const focusTopics = Object.entries(c.focus).filter(([, w]) => w > 0).map(([slug, weight]) => ({ slug, name: byTopic.get(slug)?.name ?? slug, weight, score: byTopic.get(slug)?.score ?? 0 }));
-  const wsum = focusTopics.reduce((a, t) => a + t.weight, 0) || 1;
-  const topic = focusTopics.reduce((a, t) => a + t.weight * t.score, 0) / wsum;
-  const hardish = u.totals.medium + 2 * u.totals.hard + u.totals.easy * 0.5; // difficulty-weighted volume
-  const volume = Math.min(100, (hardish / (c.minSolved * (0.5 * c.mix[0] + c.mix[1] + 2 * c.mix[2]) / 100)) * 100);
-  const apt = u.breakdown.find((b) => b.key === "aptitude")?.score ?? 0;
-  const wa = 0.15 * (0.3 + 0.7 * c.aptitude);
-  const match = Math.round((0.6 * topic + 0.25 * volume + wa * apt) / (0.85 + wa));
-  const gaps = focusTopics.map((t) => ({ ...t, impact: Math.round((t.weight / wsum) * (100 - t.score) * 10) / 10 })).filter((t) => t.score < 60).sort((a, b) => b.impact - a.impact);
-  return { match, topic: Math.round(topic), volume: Math.round(volume), aptitude: Math.round(apt), focusTopics, gaps };
+// Bar per tier: solved needed per focus-weight point, hard solves, CF/LC-contest rating, and how much hard + contest count toward the match.
+const TIERS = {
+  1: { depth: 45, hard: 200, rating: 2100, hardW: 0.15, ratingW: 0.18 }, // Google, Uber, Atlassian
+  2: { depth: 32, hard: 90, rating: 1700, hardW: 0.08, ratingW: 0.08 }, // Amazon, Microsoft, Flipkart, Goldman
+  3: { depth: 24, hard: 30, rating: 1400, hardW: 0.03, ratingW: 0.03 }, // Adobe, Walmart, Oracle
+  4: { depth: 22, hard: 0, rating: 0, hardW: 0, ratingW: 0 }, // TCS Digital, Infosys SP / Zoho
+} as const;
+const TIER: Record<string, keyof typeof TIERS> = { google: 1, uber: 1, atlassian: 1, amazon: 2, microsoft: 2, flipkart: 2, "goldman-sachs": 2, adobe: 3, walmart: 3, oracle: 3, "tcs-digital": 4, "infosys-zoho": 4 };
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+
+export const toProfile = (u: Unified): Profile => ({
+  topics: u.topics, easy: u.totals.easy, medium: u.totals.medium, hard: u.platforms.leetcode?.data.solved.hard ?? u.totals.hard,
+  cf: u.platforms.codeforces?.data.rating ?? null, lcContest: u.platforms.leetcode?.data.contest?.rating ?? null,
+  interview: u.breakdown.find((b) => b.key === "interviews")?.score ?? 0, aptitude: u.breakdown.find((b) => b.key === "aptitude")?.score ?? 0,
+});
+
+/** Match % = weighted blend of: topic depth (solved vs this company's per-topic need, scaled by tier), difficulty-weighted volume,
+ *  hard-problem count and CF/LC contest rating (top tiers only), mock-interview score and aptitude (scaled by company importance). */
+export function matchProfile(c: Company, p: Profile): Match {
+  const t = TIERS[TIER[c.slug] ?? 3];
+  const byTopic = new Map(p.topics.map((x) => [x.slug, x]));
+  const focusTopics = Object.entries(c.focus).filter(([, w]) => w > 0).map(([slug, weight]) => {
+    const have = byTopic.get(slug)?.total ?? 0, need = Math.round(weight * t.depth);
+    return { slug, name: byTopic.get(slug)?.name ?? slug, weight, have, need, score: 100 * clamp01(have / need) };
+  });
+  const wsum = focusTopics.reduce((a, x) => a + x.weight, 0) || 1;
+  const topic = focusTopics.reduce((a, x) => a + x.weight * x.score, 0) / wsum;
+  const wtd = p.medium + 2 * p.hard + p.easy * 0.5, need = c.minSolved * (0.5 * c.mix[0] + c.mix[1] + 2 * c.mix[2]) / 100;
+  const volume = 100 * clamp01(wtd / need);
+  const hard = t.hard ? 100 * clamp01(p.hard / t.hard) : 100;
+  const rate = (r: number | null, floor: number) => (r == null ? 0 : clamp01((r - floor) / (t.rating - floor)));
+  const contest = t.rating ? 100 * (0.6 * rate(p.cf, 900) + 0.4 * rate(p.lcContest, 1200)) : 100;
+  const wa = 0.2 * c.aptitude, wi = c.slug === "amazon" ? 0.14 : 0.1;
+  const ws = [[0.45, topic], [0.12, volume], [t.hardW, hard], [t.ratingW, contest], [wi, p.interview], [wa, p.aptitude]] as const;
+  const crit = Math.min(0.2, 0.07 * focusTopics.filter((x) => x.weight >= 5 && x.score < 25).length); // a near-zero core topic is an interview-ending hole
+  const match = Math.round((ws.reduce((a, [w, v]) => a + w * v, 0) / ws.reduce((a, [w]) => a + w, 0)) * (1 - crit));
+  const gaps = focusTopics.map((x) => ({ ...x, impact: Math.round((x.weight / wsum) * (100 - x.score) * 10) / 10 })).filter((x) => x.score < 70).sort((a, b) => b.impact - a.impact);
+  const extras: Extra[] = [];
+  if (t.hard && p.hard < t.hard) extras.push({ label: "Hard problems solved", have: p.hard, need: t.hard, unit: "" });
+  if (t.rating && (p.cf ?? 0) < t.rating) extras.push({ label: "Codeforces rating", have: p.cf ?? 0, need: t.rating, unit: "" });
+  if (t.rating && (p.lcContest ?? 0) < t.rating) extras.push({ label: "LeetCode contest rating", have: p.lcContest ?? 0, need: t.rating, unit: "" });
+  if (p.interview < 60) extras.push({ label: "Mock interview score", have: Math.round(p.interview), need: 60, unit: "/100" });
+  if (c.aptitude >= 0.5 && p.aptitude < 70) extras.push({ label: "Aptitude score", have: Math.round(p.aptitude), need: 70, unit: "/100" });
+  return { match, topic: Math.round(topic), volume: Math.round(volume), aptitude: Math.round(p.aptitude), hard: Math.round(hard), contest: Math.round(contest), interview: Math.round(p.interview), focusTopics, gaps, extras };
 }
+export const matchCompany = (c: Company, u: Unified): Match => matchProfile(c, toProfile(u));
 
 export const topicHref = (slug: string) => `/dsa/${slug}`;
 export const leetcodeTagHref = (slug: string) => `https://leetcode.com/tag/${slug}/`;

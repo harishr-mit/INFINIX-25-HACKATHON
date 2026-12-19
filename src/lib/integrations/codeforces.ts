@@ -55,7 +55,7 @@ export const getCodeforces = (handle: string) =>
     const [info, ratings, subs] = await Promise.all([
       api<any[]>("user.info", `handles=${encodeURIComponent(handle)}`),
       api<any[]>("user.rating", q).catch(() => []), // unrated users return an empty list or error
-      api<any[]>("user.status", `${q}&from=1&count=10000`),
+      api<any[]>("user.status", `${q}&from=1&count=5000`),
     ]);
     return computeCodeforces(handle, info[0], ratings, subs);
   });

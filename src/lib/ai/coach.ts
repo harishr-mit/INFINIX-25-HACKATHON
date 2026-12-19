@@ -55,11 +55,12 @@ export async function generatePlan(u: Unified, targets: string[]): Promise<Coach
     { json: true, system: SYSTEM },
   );
   try {
-    const p = JSON.parse(raw ?? "");
+    const p = JSON.parse((raw ?? "").replace(/^\s*```(?:json)?|```\s*$/g, ""));
     if (typeof p.summary === "string" && Array.isArray(p.focus) && Array.isArray(p.week) && p.week.length) {
       return { summary: p.summary, focus: p.focus.slice(0, 4), week: p.week.slice(0, 7), warnings: Array.isArray(p.warnings) ? p.warnings : [], source: "gemini" };
     }
   } catch { /* fall through */ }
+  if (raw) console.warn("[coach] fallback: Gemini plan did not match the schema");
   return fallbackPlan(u);
 }
 

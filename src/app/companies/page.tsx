@@ -70,6 +70,11 @@ async function Detail({ c, m }: { c: Company; m: ReturnType<typeof matchCompany>
               ))}
             </ul>
           )}
+          {m.extras.length > 0 && (
+            <ul className="mt-3 space-y-1 border-t border-white/10 pt-3 text-xs text-muted-foreground">
+              {m.extras.map((x) => <li key={x.label}>{x.label}: <span className="text-foreground">{x.have}{x.unit}</span> of ~{x.need}{x.unit} expected</li>)}
+            </ul>
+          )}
         </BentoCard>
         <BentoCard span={7} title="Close the gap in 4 weeks" icon={Sparkles} action={<span className="text-xs text-muted-foreground">{ai ? "Powered by Gemini" : "offline mode"}</span>}>
           <p className="text-sm leading-relaxed">{plan}</p>

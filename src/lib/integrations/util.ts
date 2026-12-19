@@ -2,7 +2,8 @@ import type { Day, PlatformResult } from "./types.ts";
 import fs from "node:fs";
 import path from "node:path";
 
-export const REVALIDATE = { next: { revalidate: 3600 } } as const;
+// Next's fetch cache rejects bodies over 2MB (CF user.status), so fetch raw and cache the normalized result in withFixture instead.
+export const REVALIDATE = { cache: "no-store" } as const;
 export const iso = (ts: number) => new Date(ts * 1000).toISOString().slice(0, 10);
 export const sig = () => AbortSignal.timeout(8000);
 
@@ -33,15 +34,22 @@ export const entries = <K, V extends number>(m: Map<K, V>) => [...m.entries()].s
 const dir = path.join(process.cwd(), "src/lib/integrations/fixtures");
 export const fixturePath = (platform: string, handle: string) => path.join(dir, `${platform}-${handle.toLowerCase()}.json`);
 
-/** Live fetch -> fixture fallback -> null. Never throws. */
+// shortcut: per-instance memory cache (globalThis survives dev HMR); use unstable_cache/Redis if deployed multi-instance.
+const g = globalThis as unknown as { __integ?: Map<string, { at: number; v: unknown; ttl: number }> };
+const memo = (g.__integ ??= new Map());
+
+/** Live fetch -> fixture fallback -> null. Never throws. Result cached 1h (live) / 5min (fixture) per platform+handle. */
 export async function withFixture<T>(platform: string, handle: string, live: () => Promise<T>): Promise<PlatformResult<T> | null> {
+  const k = `${platform}:${handle.toLowerCase()}`, hit = memo.get(k);
+  if (hit && Date.now() - hit.at < hit.ttl) return hit.v as PlatformResult<T>;
+  const put = <R,>(v: R, ttl: number) => (memo.set(k, { at: Date.now(), v, ttl }), v);
   try {
-    return { data: await live(), source: "live", fetchedAt: new Date().toISOString() };
+    return put({ data: await live(), source: "live" as const, fetchedAt: new Date().toISOString() }, 3_600_000);
   } catch (e) {
     console.warn(`[integrations] ${platform}/${handle} live failed: ${(e as Error).message}`);
   }
   try {
     const f = JSON.parse(fs.readFileSync(fixturePath(platform, handle), "utf8")) as PlatformResult<T>;
-    return { ...f, source: "fixture" };
+    return put({ ...f, source: "fixture" as const }, 300_000);
   } catch { return null; }
 }
