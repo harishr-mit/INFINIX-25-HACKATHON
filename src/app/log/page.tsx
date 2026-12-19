@@ -33,7 +33,7 @@ export default async function Log() {
     sb.from("manual_solves").select("id, title, url, platform, difficulty, solved_at, topic_id, topics(name)").eq("user_id", user!.id).order("solved_at", { ascending: false }).limit(50),
   ]);
   return (
-    <div className="max-w-3xl space-y-4">
+    <div className="max-w-5xl space-y-4">
       <h1 className="text-2xl font-semibold">Code</h1>
       <PracticeTabs active="log" />
       <p className="text-sm text-muted-foreground">Solved problems on LeetCode, GFG, Codeforces or other sites? Add them here (one by one or from a CSV) so your dashboard counts them too.</p>

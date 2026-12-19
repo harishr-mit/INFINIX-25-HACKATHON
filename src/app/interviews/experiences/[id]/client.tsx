@@ -27,7 +27,7 @@ export function Notes({ id, initial }: { id: number; initial: string }) {
   return (
     <div className="space-y-2">
       <textarea value={body} onChange={(e) => { setBody(e.target.value); setMsg(null); }} rows={12} maxLength={20000} placeholder="Write what was asked, what went well, what to fix before next time…" aria-label="Private notes"
-        className="w-full resize-y rounded-lg border border-white/10 bg-[#07070a] p-4 font-mono text-[0.95rem] leading-8 text-zinc-100 shadow-inner outline-none placeholder:text-zinc-600 focus:border-primary/60 [background-image:repeating-linear-gradient(transparent,transparent_calc(2rem-1px),rgba(255,255,255,0.05)_calc(2rem-1px),rgba(255,255,255,0.05)_2rem)] [background-attachment:local]" />
+        className="w-full resize-y rounded-lg border bg-background p-4 text-sm leading-6 outline-none placeholder:text-muted-foreground focus:border-primary/60" />
       <div className="flex items-center gap-3">
         <Button type="button" onClick={save} disabled={pending || !dirty && !!msg?.ok}>{pending ? "Saving…" : "Save notes"}</Button>
         {msg && <span role="status" className={`text-sm ${msg.ok ? "text-green-400" : "text-red-400"}`}>{msg.text}</span>}

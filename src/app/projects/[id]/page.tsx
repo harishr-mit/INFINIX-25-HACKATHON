@@ -32,7 +32,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   const pct = ms.length ? (dn / ms.length) * 100 : 0;
 
   return (
-    <div className={`${tab === "code" ? "max-w-5xl" : "max-w-4xl"} space-y-6`}>
+    <div className="max-w-5xl space-y-6">
       <div className="space-y-3">
         <Link href="/projects" className="inline-flex h-9 items-center text-sm text-muted-foreground hover:text-foreground hover:underline">← Projects</Link>
         <div className="flex flex-wrap items-center gap-3">

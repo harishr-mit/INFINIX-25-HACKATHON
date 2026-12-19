@@ -33,7 +33,7 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
   const sel = "rounded-md border bg-background px-2 py-2 text-sm";
 
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="max-w-5xl space-y-6">
       <Link href="/interviews" className="text-sm text-muted-foreground hover:underline">← Mock interviews</Link>
       <div className="flex items-center gap-3">
         <h1 className="text-2xl font-semibold">{TYPES[r.type]} interview</h1>

@@ -4,6 +4,7 @@ import { TYPES, STATUS_LABEL } from "@/lib/interviews";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button-variants";
+import { InterviewTabs } from "@/components/practice-tabs";
 import { Input } from "@/components/ui/input";
 import { applyInterviewer, requestInterview } from "./actions";
 import { fmtDateTime } from "@/lib/format";
@@ -43,7 +44,7 @@ export default async function Interviews() {
         <label className="grid gap-1 text-sm">Interview type<select name="type" className={sel}>{Object.entries(TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
         <label className="grid gap-1 text-sm">Topics (comma separated)<Input name="topics" placeholder="e.g. Arrays, DBMS" /></label>
         <label className="grid gap-1 text-sm sm:col-span-2">When are you free?<Input name="slots" placeholder="e.g. weekdays after 6 pm" /></label>
-        <div className="flex flex-wrap gap-2 sm:col-span-2"><Button type="submit" className="min-w-0 flex-1">Post request to the board</Button><Link href="/interviews/experiences" className={`${buttonVariants({ variant: "outline" })} flex-1`}>Mock Interview</Link></div>
+        <Button type="submit" className="sm:col-span-2">Post request to the board</Button>
       </form>
     </section>
   );
@@ -56,10 +57,10 @@ export default async function Interviews() {
   );
 
   return (
-    <div className="max-w-6xl space-y-8">
-      <div className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="text-2xl font-semibold">Mock interviews</h1><p className="text-sm text-muted-foreground">{approved
+    <div className="max-w-5xl space-y-8">
+      <div className="space-y-4"><h1 className="text-2xl font-semibold">Mock interviews</h1><InterviewTabs active="peer" /><p className="text-sm text-muted-foreground">{approved
         ? "You are an interviewer. Pick a student from the board, schedule a call, then score them on the rubric."
-        : "Practise with a real person: post a request, an approved interviewer picks it up and schedules a call, then scores you on a rubric."}</p></div><Link href="/interviews/experiences" className={buttonVariants({ variant: "outline" })}>Mock Interview</Link></div>
+        : "Practise with a real person: post a request, an approved interviewer picks it up and schedules a call, then scores you on a rubric."}</p></div>
 
       {approved ? (
         <>

@@ -21,7 +21,7 @@ export default async function Dashboard() {
   ]);
   if (me?.role === "admin") redirect("/admin"); // admins have no practice data; their home is the cohort view
   const d = forUser(raw, user!.id);
-  // interviewer feedback collected through the Mock Interview feedback links (RLS returns only the caller's own rows; empty if the migration is not applied yet)
+  // interviewer feedback collected through the interview-log feedback links (RLS returns only the caller's own rows; empty if the migration is not applied yet)
   const { data: ext } = await sb.from("experience_feedback").select("ratings");
   const extAvg = CATEGORIES.map(([k, label]) => ({ label, value: ext?.length ? Math.round((ext.reduce((a, f) => a + Number((f.ratings as Record<string, number>)[k] ?? 0), 0) / ext.length) * 10) / 10 : 0 }));
   const { readiness } = d;
@@ -101,8 +101,8 @@ export default async function Dashboard() {
         <ChartCard title="Interview score over time (avg of 5 criteria, 1-5)" table={{ head: ["Day", "Score"], rows: interviews.trend.map((q) => [q.day, q.score]) }}>{interviews.trend.length ? <TrendLine data={interviews.trend} yKey="score" name="Score" color="orange" domain={[0, 5]} /> : <p className="py-8 text-center text-sm text-muted-foreground">No scored interviews yet.</p>}</ChartCard>
         <ChartCard title="Interview rubric profile" note="average per criterion across your interviews" table={{ head: ["Criterion", "Average"], rows: interviews.radar.map((r) => [r.label, r.value]) }}>{interviews.count ? <RubricRadar data={interviews.radar} /> : <p className="py-8 text-center text-sm text-muted-foreground">Complete a mock interview to see your profile.</p>}</ChartCard>
         {ext?.length
-          ? <ChartCard title={`Interviewer feedback: 10 categories (avg of ${ext.length} ${ext.length === 1 ? "response" : "responses"}, 1-5)`} note="from your Mock Interview feedback links" table={{ head: ["Category", "Average"], rows: extAvg.map((x) => [x.label, x.value]) }}><HBars data={extAvg} xKey="label" yKey="value" name="Average" max={5} labelWidth={170} /></ChartCard>
-          : <div className="rounded-lg border p-4"><h3 className="text-sm font-medium">Interviewer feedback</h3><p className="mt-1 text-sm text-muted-foreground">Share a feedback link with an interviewer after a real or practice interview to see 10-category ratings here.</p><Link href="/interviews/experiences" className="mt-2 inline-block text-sm text-primary underline">Open Mock Interview</Link></div>}
+          ? <ChartCard title={`Interviewer feedback: 10 categories (avg of ${ext.length} ${ext.length === 1 ? "response" : "responses"}, 1-5)`} note="from feedback links in your interview log" table={{ head: ["Category", "Average"], rows: extAvg.map((x) => [x.label, x.value]) }}><HBars data={extAvg} xKey="label" yKey="value" name="Average" max={5} labelWidth={170} /></ChartCard>
+          : <div className="rounded-lg border p-4"><h3 className="text-sm font-medium">Interviewer feedback</h3><p className="mt-1 text-sm text-muted-foreground">Share a feedback link with an interviewer after a real or practice interview to see 10-category ratings here.</p><Link href="/interviews/experiences" className="mt-2 inline-block text-sm text-primary underline">Open interview log</Link></div>}
         <div className="rounded-lg border p-4"><h3 className="text-sm font-medium">Aptitude by area</h3>
           <table className="mt-2 w-full text-sm"><thead><tr className="text-left text-xs text-muted-foreground"><th>Area</th><th>Quizzes</th><th>Accuracy</th><th>Avg time</th></tr></thead>
             <tbody>{areas.map((a) => <tr key={a.label}><td>{a.label}</td><td>{a.attempts}</td><td>{a.attempts ? `${a.accuracy}%` : "—"}</td><td>{a.attempts ? `${a.avgTime}s` : "—"}</td></tr>)}</tbody></table></div>

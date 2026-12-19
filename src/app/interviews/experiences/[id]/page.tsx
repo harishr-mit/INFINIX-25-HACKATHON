@@ -31,17 +31,17 @@ export default async function Experience({ params }: { params: Promise<{ id: str
     : active ? <Badge variant="outline" className="text-amber-400">Waiting for feedback</Badge> : <Badge variant="outline">No active link</Badge>;
 
   return (
-    <div className="max-w-3xl space-y-8">
+    <div className="max-w-5xl space-y-8">
       <div className="space-y-1">
-        <Link href="/interviews/experiences" className="text-sm text-muted-foreground hover:underline">← All interviews</Link>
+        <Link href="/interviews/experiences" className="text-sm text-muted-foreground hover:underline">← Interview log</Link>
         <div className="flex flex-wrap items-center gap-3"><h1 className="text-2xl font-semibold">{e.company}: {e.role}</h1>{statusBadge}</div>
         <p className="text-sm text-muted-foreground">{fmtDate(e.interview_date)} · {e.type} · {e.round} · {MODES[e.mode]}</p>
         {e.details && <p className="pt-1 text-sm">{e.details}</p>}
       </div>
 
-      <div className="flex flex-wrap gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <EditBox><form action={updateExperience} className="grid gap-3 sm:grid-cols-2">{hidden}<ExperienceFields e={e} /><Button type="submit" className="sm:col-span-2">Save changes</Button></form></EditBox>
-        <ConfirmForm action={deleteExperience} message="Delete this interview, its feedback and your notes? This cannot be undone.">{hidden}<SubmitBtn className="text-xs text-muted-foreground underline hover:text-red-400">Delete interview</SubmitBtn></ConfirmForm>
+        <ConfirmForm action={deleteExperience} message="Delete this interview, its feedback and your notes? This cannot be undone.">{hidden}<SubmitBtn className="rounded-md border border-red-500/40 px-3 py-1.5 text-xs font-medium text-red-400 hover:bg-red-500/10">Delete interview</SubmitBtn></ConfirmForm>
       </div>
 
       <section className="space-y-3 rounded-xl border p-5">
@@ -56,7 +56,7 @@ export default async function Experience({ params }: { params: Promise<{ id: str
             </div>
           </>
         ) : (
-          <form action={generateLink}>{hidden}<Button type="submit">Generate Feedback Link</Button>
+          <form action={generateLink}>{hidden}<Button type="submit">Generate feedback link</Button>
             {links?.length ? <span className="ml-3 text-sm text-muted-foreground">{links.at(-1)!.status === "used" ? "The last link was used." : "The last link was revoked."}</span> : null}</form>
         )}
       </section>

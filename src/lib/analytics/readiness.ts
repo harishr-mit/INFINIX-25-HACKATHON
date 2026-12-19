@@ -16,6 +16,8 @@ const W = { easy: 1, medium: 2, hard: 3 } as Record<string, number>;
 const WEIGHTS = { coding: 0.4, quiz: 0.3, interview: 0.2, goal: 0.1 };
 const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 const dayOf = (t: string | number | Date) => new Date(t).toLocaleDateString("en-CA");
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const shortDay = (k: string) => `${+k.slice(8)} ${MON[+k.slice(5, 7) - 1]}`; // "2026-12-05" -> "5 Dec", same style as fmtDate
 const rubricAvg = (r: Record<string, number>) => mean(Object.values(r));
 const matches = (tok: string, t: { name: string; slug: string }) => {
   const x = tok.trim().toLowerCase(), n = t.name.toLowerCase();
@@ -63,7 +65,7 @@ export function dailySubmissions(ds: Dataset, days = 14, today = new Date()) {
   const keys = Array.from({ length: days }, (_, i) => dayOf(new Date(today.getFullYear(), today.getMonth(), today.getDate() - (days - 1 - i), 12)));
   return keys.map((k) => {
     const day = ds.submissions.filter((s) => dayOf(s.created_at) === k);
-    return { day: k.slice(5), accepted: day.filter((s) => s.status === "accepted").length, other: day.filter((s) => s.status !== "accepted").length };
+    return { day: shortDay(k), accepted: day.filter((s) => s.status === "accepted").length, other: day.filter((s) => s.status !== "accepted").length };
   });
 }
 export function codingSummary(ds: Dataset) {
@@ -81,7 +83,7 @@ export function codingSummary(ds: Dataset) {
   };
 }
 export const quizTrend = (ds: Dataset, last = 15) =>
-  [...ds.attempts].sort((a, b) => a.created_at.localeCompare(b.created_at)).slice(-last).map((a) => ({ day: dayOf(a.created_at).slice(5), accuracy: Math.round((a.score / a.total) * 100) }));
+  [...ds.attempts].sort((a, b) => a.created_at.localeCompare(b.created_at)).slice(-last).map((a) => ({ day: shortDay(dayOf(a.created_at)), accuracy: Math.round((a.score / a.total) * 100) }));
 export function aptitudeAreas(ds: Dataset) {
   const slug = new Map(ds.topics.map((t) => [t.id, t.slug]));
   return [["quant", "Quantitative"], ["logical", "Logical"], ["verbal", "Verbal"]].map(([p, label]) => {
@@ -96,7 +98,7 @@ export function interviewSummary(ds: Dataset) {
   return {
     count: done.length,
     average: done.length ? +mean(done.map((i) => rubricAvg(i.rubric!))).toFixed(1) : 0,
-    trend: done.map((i) => ({ day: dayOf(i.at).slice(5), score: +rubricAvg(i.rubric!).toFixed(1) })),
+    trend: done.map((i) => ({ day: shortDay(dayOf(i.at)), score: +rubricAvg(i.rubric!).toFixed(1) })),
     radar: Object.entries(RUBRIC_LABEL).map(([k, label]) => ({ label, value: done.length ? +mean(done.map((i) => i.rubric![k] ?? 0)).toFixed(1) : 0 })),
   };
 }

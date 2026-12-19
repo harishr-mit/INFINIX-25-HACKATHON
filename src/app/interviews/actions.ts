@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createAdmin, createClient } from "@/lib/supabase/server";
 import { RUBRIC, TYPES } from "@/lib/interviews";
+import { fmtDateTime } from "@/lib/format";
 
 async function me() {
   const sb = await createClient();
@@ -50,7 +51,7 @@ export async function acceptRequest(fd: FormData) {
   const { data } = await sb.from("interview_requests")
     .update({ interviewer_id: user.id, status: "scheduled", scheduled_at: when.toISOString(), meet_link: link })
     .eq("id", id).eq("status", "open").neq("student_id", user.id).select("student_id, type");
-  if (data?.[0]) await notify(data[0].student_id, "Interview scheduled", `${await nameOf(user.id)} will take your ${TYPES[data[0].type]} mock interview on ${when.toLocaleString()}.`, `/interviews/${id}`);
+  if (data?.[0]) await notify(data[0].student_id, "Interview scheduled", `${await nameOf(user.id)} will take your ${TYPES[data[0].type]} mock interview on ${fmtDateTime(when)}.`, `/interviews/${id}`);
   done(id);
 }
 

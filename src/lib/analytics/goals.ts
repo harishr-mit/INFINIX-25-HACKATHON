@@ -40,7 +40,7 @@ export function planTasks(goals: Goal[], a: Activity, topicName: (id: number | n
     if (remaining <= 0) continue;
     const left = g.due_date ? Math.max(1, Math.ceil((new Date(g.due_date + "T23:59:59").getTime() - today.getTime()) / 86400000)) : 7;
     const t = g.topic_id ? ` in ${topicName(g.topic_id)}` : "";
-    if (g.metric === "problems_solved") out.push({ goal_id: g.id, title: `Solve ${Math.ceil(remaining / left)} problem(s)${t} (goal: ${g.title})` });
+    if (g.metric === "problems_solved") out.push({ goal_id: g.id, title: `Solve ${Math.ceil(remaining / left)} ${Math.ceil(remaining / left) === 1 ? "problem" : "problems"}${t} (goal: ${g.title})` });
     else if (g.metric === "quiz_accuracy") out.push({ goal_id: g.id, title: `Take an aptitude quiz${t} aiming for ${p.target}%+ (goal: ${g.title})` });
     else out.push({ goal_id: g.id, title: `Book or complete a mock interview (goal: ${g.title})` });
   }

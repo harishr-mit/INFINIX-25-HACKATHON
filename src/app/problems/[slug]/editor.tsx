@@ -65,12 +65,12 @@ export function Editor({ slug, starter, sampleInput }: { slug: string; starter: 
       </section>
 
       {/* console: testcase / result, with Run + Submit at the bottom like LeetCode */}
-      <section className="flex h-64 shrink-0 flex-col overflow-hidden rounded-lg border bg-card">
-        <div className="flex shrink-0 border-b bg-muted/30 px-1">{tabBtn("case", "Testcase")}{tabBtn("result", "Test Result")}</div>
+      <section className="flex h-52 shrink-0 flex-col overflow-hidden rounded-lg border bg-card">
+        <div className="flex shrink-0 border-b bg-muted/30 px-1">{tabBtn("case", "Testcase")}{tabBtn("result", "Test result")}</div>
         <div className="min-h-0 flex-1 overflow-y-auto p-3 text-sm">
           {tab === "case" ? (
             <label className="block space-y-1"><span className="text-xs text-muted-foreground">Input used by Run (starts as the sample)</span>
-              <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={5} spellCheck={false} className="w-full rounded-md border bg-background p-2 font-mono text-sm" /></label>
+              <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={3} spellCheck={false} className="w-full rounded-md border bg-background p-2 font-mono text-sm" /></label>
           ) : busy ? (
             <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" /> {busy === "run" ? "Running your code…" : "Judging against all test cases…"}</p>
           ) : !res ? (

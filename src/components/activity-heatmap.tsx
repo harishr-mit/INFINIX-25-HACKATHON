@@ -33,20 +33,21 @@ export async function ActivityHeatmap() {
   return (
     <section className="rounded-xl border bg-card p-5">
       <h2 className="font-medium">{total} practice actions in the last year</h2>
+      {/* weeks share the card width (min 9px each, then it scrolls) so the grid never leaves a dead strip on the right */}
       <div className="mt-4 overflow-x-auto pb-1">
-        <div className="flex w-max gap-2">
-          <div className="grid grid-rows-7 gap-[3px] pt-[18px] text-[10px] leading-[11px] text-muted-foreground">
-            {["", "Mon", "", "Wed", "", "Fri", ""].map((l, i) => <span key={i}>{l}</span>)}
+        <div className="flex min-w-[40rem] gap-2">
+          <div className="grid grid-rows-[13px_repeat(7,1fr)] gap-[3px] text-[10px] text-muted-foreground">
+            {["", "", "Mon", "", "Wed", "", "Fri", ""].map((l, i) => <span key={i} className="flex items-center">{l}</span>)}
           </div>
-          <div>
-            <div className="mb-[5px] grid h-[13px] grid-flow-col auto-cols-[11px] gap-[3px] text-[10px] text-muted-foreground">
+          <div className="min-w-0 flex-1">
+            <div className="mb-[3px] grid h-[13px] gap-[3px] text-[10px] text-muted-foreground" style={{ gridTemplateColumns: `repeat(${weeks}, minmax(9px, 1fr))` }}>
               {labels.map((l, i) => <span key={i} className="overflow-visible whitespace-nowrap">{l}</span>)}
             </div>
-            <div className="grid grid-flow-col grid-rows-7 auto-cols-[11px] gap-[3px]">
+            <div className="grid grid-flow-col grid-rows-7 gap-[3px]" style={{ gridTemplateColumns: `repeat(${weeks}, minmax(9px, 1fr))` }}>
               {days.map((d, i) => {
                 if (!d) return <span key={i} />;
                 const k = dayKey(d), n = counts.get(k) ?? 0;
-                return <span key={i} title={`${n} on ${d.toDateString()}`} className={`size-[11px] rounded-[2px] ${SHADES[level(n)]}`} />;
+                return <span key={i} title={`${n} on ${d.toDateString()}`} className={`aspect-square w-full rounded-[2px] ${SHADES[level(n)]}`} />;
               })}
             </div>
           </div>

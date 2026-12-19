@@ -33,9 +33,9 @@ export function Board({ cards }: { cards: Card[] }) {
                 {c.node}
                 <div className="mt-1 flex items-center justify-between text-xs text-muted-foreground">
                   {c.movable ? (
-                    <><button type="button" disabled={i === 0} onClick={() => go(c.id, COLS[i - 1].key)} className="rounded px-1.5 py-0.5 hover:bg-muted disabled:opacity-20" aria-label="move left">←</button>
-                      <button type="button" disabled={i === 2} onClick={() => go(c.id, COLS[i + 1].key)} className="rounded px-1.5 py-0.5 hover:bg-muted disabled:opacity-20" aria-label="move right">→</button></>
-                  ) : <span>auto-tracked</span>}
+                    <><button type="button" disabled={i === 0} onClick={() => go(c.id, COLS[i - 1].key)} className="rounded px-1.5 py-0.5 hover:bg-muted disabled:invisible" aria-label="move left">←</button>
+                      <button type="button" disabled={i === 2} onClick={() => go(c.id, COLS[i + 1].key)} className="rounded px-1.5 py-0.5 hover:bg-muted disabled:invisible" aria-label="move right">→</button></>
+                  ) : <span title="Measurable goals move between columns by themselves as you make progress">Auto-tracked</span>}
                 </div>
               </div>
             ))}

@@ -17,8 +17,8 @@ export default async function Roadmap({ params }: { params: Promise<{ topic: str
     solvedIds(sb, user!.id),
   ]);
   return (
-    <div className="max-w-2xl space-y-4">
-      <Link href="/dsa" className="text-sm text-muted-foreground hover:underline">← DSA</Link>
+    <div className="max-w-5xl space-y-4">
+      <Link href="/dsa" className="text-sm text-muted-foreground hover:underline">← Code</Link>
       <h1 className="text-2xl font-semibold">{t.name} roadmap</h1>
       <ol className="relative ml-3 border-l pl-6">
         {problems?.map((p) => (

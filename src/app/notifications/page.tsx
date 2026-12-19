@@ -18,7 +18,7 @@ export default async function Notifications() {
   const { data: { user } } = await sb.auth.getUser();
   const { data } = await sb.from("notifications").select("*").eq("user_id", user!.id).order("created_at", { ascending: false }).limit(50);
   return (
-    <div className="max-w-2xl space-y-4">
+    <div className="max-w-5xl space-y-4">
       <div className="flex items-center justify-between">
         <div><h1 className="text-2xl font-semibold">Notifications</h1><p className="text-sm text-muted-foreground">Updates when an interviewer accepts, schedules or scores your mock interview.</p></div>
         <form action={markAllRead}><Button type="submit" variant="outline" size="sm" disabled={!data?.some((n) => !n.read)}>Mark all read</Button></form>

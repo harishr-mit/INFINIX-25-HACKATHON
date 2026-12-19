@@ -26,7 +26,7 @@ export async function SkillsPanel() {
           {list.map((s) => (
             <li key={s.name} title={`${s.count} accepted/used`} className="flex items-center gap-3 py-1.5 text-sm">
               <span className="min-w-0 flex-1 truncate">{s.name}</span>
-              <span className="h-1 w-16 overflow-hidden rounded-full bg-muted"><span className={`block h-full ${LEVEL_STYLE[s.level][1]}`} style={{ width: `${Math.min(100, (s.count / 8) * 100)}%` }} /></span>
+              <span className="h-1 w-16 overflow-hidden rounded-full bg-muted"><span className={`block h-full ${LEVEL_STYLE[s.level][1]}`} style={{ width: `${Math.min(100, (s.score / 8) * 100)}%` }} /></span>
               <span className={`w-24 text-right text-xs ${LEVEL_STYLE[s.level][0]}`}>{s.level}</span>
             </li>
           ))}
