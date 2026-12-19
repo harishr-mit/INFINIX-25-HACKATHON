@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createAdmin, createClient } from "@/lib/supabase/server";
-import { RUBRIC, STATUS_LABEL, TYPES } from "@/lib/interviews";
+import { RUBRIC, STATUS_LABEL, TYPES, parseSlots } from "@/lib/interviews";
+import { SlotChips, SlotInputs } from "../slots";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,6 +33,7 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
   const rubric = (score?.rubric ?? {}) as Record<string, number>;
   const avg = score ? (Object.values(rubric).reduce((a, b) => a + b, 0) / Math.max(Object.keys(rubric).length, 1)).toFixed(1) : null;
   const sel = "rounded-md border bg-background px-2 py-2 text-sm";
+  const slots = parseSlots(r.preferred_slots);
 
   return (
     <PageShell>
@@ -44,7 +46,7 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
         <dt className="text-muted-foreground">Candidate</dt><dd>{student?.full_name}{showCandidate && student ? ` · ${[student.college, student.branch, student.year && `year ${student.year}`, student.cgpa && `CGPA ${student.cgpa}`].filter(Boolean).join(", ")}` : ""}</dd>
         {showCandidate && !!student?.target_roles?.length && <><dt className="text-muted-foreground">Targets</dt><dd>{student.target_roles.join(", ")}</dd></>}
         <dt className="text-muted-foreground">Topics</dt><dd>{r.topics?.join(", ") || "any"}</dd>
-        <dt className="text-muted-foreground">Preferred slots</dt><dd>{r.preferred_slots || "—"}</dd>
+        <dt className="text-muted-foreground">Free slots</dt><dd><SlotChips value={r.preferred_slots} /></dd>
         <dt className="text-muted-foreground">Interviewer</dt><dd>{interviewer?.full_name ?? "not assigned yet"}</dd>
         {r.scheduled_at && <><dt className="text-muted-foreground">When</dt><dd>{fmtDateTime(r.scheduled_at)}</dd></>}
         {r.meet_link && <><dt className="text-muted-foreground">Meeting link</dt><dd><a href={r.meet_link} target="_blank" rel="noreferrer" className="underline">{r.meet_link}</a></dd></>}
@@ -54,7 +56,13 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
         <form action={acceptRequest} className="glass space-y-2 p-5">
           <h2 className="font-medium">Accept and schedule</h2>
           <input type="hidden" name="id" value={id} />
-          <Input type="datetime-local" name="scheduled_at" required />
+          {slots?.length ? (
+            <fieldset className="space-y-1.5 text-sm">
+              <legend className="mb-1 text-muted-foreground">Pick one of the student&apos;s slots</legend>
+              {slots.map((s, i) => <label key={s} className="flex items-center gap-2"><input type="radio" name="scheduled_at" value={s} defaultChecked={i === 0} /> {fmtDateTime(s)}</label>)}
+              <label className="grid gap-1 pt-1 text-xs text-muted-foreground">None work? Propose another time (overrides the pick)<Input type="datetime-local" name="other_time" /></label>
+            </fieldset>
+          ) : <Input type="datetime-local" name="scheduled_at" required />}
           <Input type="url" name="meet_link" placeholder="Meet / Zoom link (https://…)" required />
           <Button type="submit">Accept</Button>
         </form>
@@ -103,7 +111,7 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
           <form action={updateRequest} className="grid gap-2 sm:grid-cols-2"><input type="hidden" name="id" value={id} />
             <select name="type" defaultValue={r.type} className={sel}>{Object.entries(TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
             <Input name="topics" defaultValue={r.topics?.join(", ") ?? ""} placeholder="Topics (comma separated)" />
-            <Input name="slots" defaultValue={r.preferred_slots ?? ""} placeholder="Preferred slots" className="sm:col-span-2" />
+            <SlotInputs defaults={parseSlots(r.preferred_slots) ?? []} />
             <Button type="submit" size="sm" className="sm:col-span-2">Save</Button>
           </form>
         </EditBox>

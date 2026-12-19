@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createAdmin, createClient } from "@/lib/supabase/server";
-import { RUBRIC, TYPES } from "@/lib/interviews";
+import { RUBRIC, TYPES, slotsFromForm } from "@/lib/interviews";
 import { fmtDateTime } from "@/lib/format";
 
 async function me() {
@@ -23,7 +23,9 @@ export async function requestInterview(fd: FormData) {
   const type = str(fd, "type");
   if (!(type in TYPES)) return;
   const topics = str(fd, "topics").split(",").map((s) => s.trim()).filter(Boolean).slice(0, 8);
-  await sb.from("interview_requests").insert({ student_id: user.id, type, topics, preferred_slots: str(fd, "slots").slice(0, 300) });
+  const slots = slotsFromForm(fd);
+  if (!slots.length) return; // the student must offer at least one future time
+  await sb.from("interview_requests").insert({ student_id: user.id, type, topics, preferred_slots: slots.join(",") });
   done();
 }
 
@@ -33,7 +35,9 @@ export async function updateRequest(fd: FormData) {
   if (!(type in TYPES)) return;
   const topics = str(fd, "topics").split(",").map((s) => s.trim()).filter(Boolean).slice(0, 8);
   // only while still open: once an interviewer accepted, the type/topics they agreed to must not change under them
-  await sb.from("interview_requests").update({ type, topics, preferred_slots: str(fd, "slots").slice(0, 300) }).eq("id", id).eq("student_id", user.id).eq("status", "open");
+  const slots = slotsFromForm(fd);
+  if (!slots.length) return;
+  await sb.from("interview_requests").update({ type, topics, preferred_slots: slots.join(",") }).eq("id", id).eq("student_id", user.id).eq("status", "open");
   done(id);
 }
 
@@ -46,7 +50,8 @@ export async function applyInterviewer() {
 
 export async function acceptRequest(fd: FormData) {
   const { sb, user } = await me();
-  const id = Number(fd.get("id")), link = str(fd, "meet_link"), when = new Date(str(fd, "scheduled_at"));
+  // the interviewer picks one of the student's slots, or proposes another time
+  const id = Number(fd.get("id")), link = str(fd, "meet_link"), when = new Date(str(fd, "other_time") || str(fd, "scheduled_at"));
   if (!/^https?:\/\//i.test(link) || isNaN(when.getTime())) return;
   const { data } = await sb.from("interview_requests")
     .update({ interviewer_id: user.id, status: "scheduled", scheduled_at: when.toISOString(), meet_link: link })
