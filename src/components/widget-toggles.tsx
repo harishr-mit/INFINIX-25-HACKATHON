@@ -20,10 +20,10 @@ export function WidgetToggles({ groups }: { groups: { id: string; label: string;
         <span className="text-muted-foreground">Show:</span>
         {groups.map((g) => (
           <button key={g.id} onClick={() => toggle(g.id)} aria-pressed={!hidden.has(g.id)}
-            className={`rounded-full border px-3 py-1 ${hidden.has(g.id) ? "text-muted-foreground" : "bg-muted font-medium"}`}>{hidden.has(g.id) ? "○" : "●"} {g.label}</button>
+            className={`rounded-full border px-3 py-1 transition-colors ${hidden.has(g.id) ? "text-muted-foreground hover:text-foreground" : "border-primary/50 bg-primary/15 font-medium text-primary"}`}>{hidden.has(g.id) ? "○" : "●"} {g.label}</button>
         ))}
       </div>
-      {groups.filter((g) => !hidden.has(g.id)).map((g) => <section key={g.id} className="space-y-3"><h2 className="text-lg font-medium">{g.label}</h2>{g.node}</section>)}
+      {groups.filter((g) => !hidden.has(g.id)).map((g) => <section key={g.id} className="space-y-3"><h2 className="text-lg font-semibold tracking-tight">{g.label}</h2>{g.node}</section>)}
     </div>
   );
 }

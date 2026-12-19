@@ -26,11 +26,11 @@ export function PasswordForm({ email }: { email: string }) {
 
   return (
     <form onSubmit={submit} className="space-y-3">
-      <label className="block space-y-1 text-sm"><span className="text-xs text-muted-foreground">Current password</span><Input type="password" value={cur} onChange={(e) => setCur(e.target.value)} required autoComplete="current-password" /></label>
-      <label className="block space-y-1 text-sm"><span className="text-xs text-muted-foreground">New password (at least 6 characters)</span><Input type="password" value={next} onChange={(e) => setNext(e.target.value)} minLength={6} required autoComplete="new-password" /></label>
-      <label className="block space-y-1 text-sm"><span className="text-xs text-muted-foreground">Repeat new password</span><Input type="password" value={again} onChange={(e) => setAgain(e.target.value)} minLength={6} required autoComplete="new-password" /></label>
+      <label className="block space-y-1 text-sm"><span className="text-sm font-medium">Current password</span><Input type="password" value={cur} onChange={(e) => setCur(e.target.value)} required autoComplete="current-password" /></label>
+      <label className="block space-y-1 text-sm"><span className="text-sm font-medium">New password <span className="font-normal text-muted-foreground">(at least 6 characters)</span></span><Input type="password" value={next} onChange={(e) => setNext(e.target.value)} minLength={6} required autoComplete="new-password" /></label>
+      <label className="block space-y-1 text-sm"><span className="text-sm font-medium">Repeat new password</span><Input type="password" value={again} onChange={(e) => setAgain(e.target.value)} minLength={6} required autoComplete="new-password" /></label>
       <Button type="submit" disabled={busy}>{busy ? "Saving…" : "Change password"}</Button>
-      {msg && <p className={`text-sm ${msg.ok ? "text-green-400" : "text-red-400"}`}>{msg.text}</p>}
+      {msg && <p className={`text-sm ${msg.ok ? "text-success" : "text-destructive"}`}>{msg.text}</p>}
     </form>
   );
 }

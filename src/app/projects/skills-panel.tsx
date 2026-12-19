@@ -2,7 +2,8 @@ import { createClient } from "@/lib/supabase/server";
 import { loadActivity } from "@/lib/analytics/load";
 import { deriveSkills } from "@/lib/analytics/skills";
 
-const LEVEL_STYLE = { Advanced: ["text-green-400", "bg-green-500"], Intermediate: ["text-yellow-400", "bg-yellow-500"], Beginner: ["text-muted-foreground", "bg-muted-foreground/50"] } as const;
+// the meter shows the level itself (1/2/3 segments), so bar and label can never disagree
+const LEVEL_STYLE = { Advanced: ["text-success", "bg-success", 3], Intermediate: ["text-warning", "bg-warning", 2], Beginner: ["text-muted-foreground", "bg-muted-foreground/60", 1] } as const;
 
 /** Server component: derived skills. Render on /profile. */
 export async function SkillsPanel() {
@@ -26,7 +27,7 @@ export async function SkillsPanel() {
           {list.map((s) => (
             <li key={s.name} title={`${s.count} accepted/used`} className="flex items-center gap-3 py-1.5 text-sm">
               <span className="min-w-0 flex-1 truncate">{s.name}</span>
-              <span className="h-1 w-16 overflow-hidden rounded-full bg-muted"><span className={`block h-full ${LEVEL_STYLE[s.level][1]}`} style={{ width: `${Math.min(100, (s.score / 8) * 100)}%` }} /></span>
+              <span className="flex w-16 gap-0.5" aria-hidden>{[1, 2, 3].map((n) => <span key={n} className={`h-1.5 flex-1 rounded-full ${n <= LEVEL_STYLE[s.level][2] ? LEVEL_STYLE[s.level][1] : "bg-white/10"}`} />)}</span>
               <span className={`w-24 text-right text-xs ${LEVEL_STYLE[s.level][0]}`}>{s.level}</span>
             </li>
           ))}
@@ -35,10 +36,10 @@ export async function SkillsPanel() {
     ) : null;
   };
   return (
-    <section className="space-y-5 rounded-xl border bg-card p-5">
+    <section className="glass space-y-5 p-5">
       <div>
         <h2 className="font-medium">Skills</h2>
-        <p className="text-xs text-muted-foreground">Derived from accepted solutions and project stacks. Beginner 1–2 · Intermediate 3–7 · Advanced 8+.</p>
+        <p className="text-xs text-muted-foreground">Derived from accepted solutions and project stacks. Beginner 1-2, Intermediate 3-7, Advanced 8+ uses.</p>
       </div>
       {group("language", "Languages")}{group("dsa", "DSA topics")}{group("project", "Project technologies")}
       {!skills.length && <p className="text-sm text-muted-foreground">Solve problems or add a project to see skills here.</p>}
