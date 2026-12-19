@@ -79,3 +79,9 @@ Design system (agent A, done 133c545): dark-first, "love at first sight": deep n
 
 ## For the user at 10:00
 - Paste `supabase/migrations/goal_status.sql` in the Supabase SQL editor, then I re-run `node --env-file=.env.local scripts/seed-demo.ts` (goal status/priority columns are missing in the live DB).
+
+## Status 07:16: done, merged to main (58a6552)
+- Prod build green; tsc clean; 2 old lint errors (problems/page Date.now, problems/list setState), harmless.
+- Browser-checked as aarav (strong, readiness 83) and vikram (weak, 38): landing (signed out) → Try live demo → dashboard, analytics tabs, companies (aarav 67–92%, vikram 14–47%), coach (Gemini plan on load), contests, practice-next (263 LeetCode slugs verified live), compare, leaderboard, report, public profile, palette.
+- Not checked: mobile layout (window would not resize), print/PDF page breaks, onboarding live handle validation in a browser.
+- Decisions (cont.): 07:12 handles for sneha/karthik/meera/ananya are real public accounts, so their cross-platform numbers don't line up perfectly; 07:10 pitch privacy answer corrected (profile link is unguessable, not opt-in).
