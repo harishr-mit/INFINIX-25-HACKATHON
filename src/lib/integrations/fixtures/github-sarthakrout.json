@@ -1,0 +1,1932 @@
+{
+ "data": {
+  "handle": "SarthakRout",
+  "name": "Sarthak Rout",
+  "avatar": "https://avatars.githubusercontent.com/u/45921559?v=4",
+  "bio": "Systems @ Quantbox Research | IITK CSE '23",
+  "company": "Quantbox Research",
+  "location": "Bengaluru, KA, India",
+  "blog": "sarthakrout.com",
+  "followers": 60,
+  "following": 42,
+  "publicRepos": 28,
+  "createdAt": "2018-12-16T18:17:04Z",
+  "stars": 43,
+  "forks": 38,
+  "watchers": 43,
+  "openIssues": 2,
+  "languages": [
+   {
+    "language": "Jupyter Notebook",
+    "bytes": 2848168,
+    "repos": 1
+   },
+   {
+    "language": "C++",
+    "bytes": 220476,
+    "repos": 4
+   },
+   {
+    "language": "TypeScript",
+    "bytes": 133704,
+    "repos": 3
+   },
+   {
+    "language": "Verilog",
+    "bytes": 125877,
+    "repos": 1
+   },
+   {
+    "language": "C",
+    "bytes": 96668,
+    "repos": 3
+   },
+   {
+    "language": "Batchfile",
+    "bytes": 91145,
+    "repos": 1
+   },
+   {
+    "language": "Python",
+    "bytes": 88145,
+    "repos": 7
+   },
+   {
+    "language": "HTML",
+    "bytes": 57375,
+    "repos": 4
+   },
+   {
+    "language": "JavaScript",
+    "bytes": 25705,
+    "repos": 4
+   },
+   {
+    "language": "CSS",
+    "bytes": 9877,
+    "repos": 3
+   },
+   {
+    "language": "Assembly",
+    "bytes": 8918,
+    "repos": 1
+   },
+   {
+    "language": "Cuda",
+    "bytes": 8695,
+    "repos": 1
+   },
+   {
+    "language": "Makefile",
+    "bytes": 4517,
+    "repos": 2
+   },
+   {
+    "language": "Shell",
+    "bytes": 382,
+    "repos": 3
+   },
+   {
+    "language": "Procfile",
+    "bytes": 103,
+    "repos": 1
+   }
+  ],
+  "repoLanguages": [
+   {
+    "language": "C++",
+    "repos": 4
+   },
+   {
+    "language": "Python",
+    "repos": 4
+   },
+   {
+    "language": "TypeScript",
+    "repos": 2
+   },
+   {
+    "language": "Batchfile",
+    "repos": 1
+   },
+   {
+    "language": "Jupyter Notebook",
+    "repos": 1
+   },
+   {
+    "language": "Verilog",
+    "repos": 1
+   },
+   {
+    "language": "JavaScript",
+    "repos": 1
+   }
+  ],
+  "topics": [
+   {
+    "topic": "machine-learning",
+    "repos": 2
+   },
+   {
+    "topic": "beginner-project",
+    "repos": 1
+   },
+   {
+    "topic": "deep-learning",
+    "repos": 1
+   },
+   {
+    "topic": "implementation-of-algorithms",
+    "repos": 1
+   },
+   {
+    "topic": "angular8",
+    "repos": 1
+   },
+   {
+    "topic": "beginner",
+    "repos": 1
+   },
+   {
+    "topic": "cv2",
+    "repos": 1
+   },
+   {
+    "topic": "python3",
+    "repos": 1
+   }
+  ],
+  "repos": [
+   {
+    "name": "CS614",
+    "description": "Linux Kernel Programming",
+    "url": "https://github.com/SarthakRout/CS614",
+    "stars": 3,
+    "forks": 1,
+    "language": "Batchfile",
+    "pushedAt": "2023-08-15T11:07:29Z",
+    "createdAt": "2023-02-07T06:15:23Z",
+    "topics": [],
+    "sizeKb": 1263
+   },
+   {
+    "name": "CS423",
+    "description": "Multicore Architecture Assignments",
+    "url": "https://github.com/SarthakRout/CS423",
+    "stars": 1,
+    "forks": 0,
+    "language": "C++",
+    "pushedAt": "2023-04-22T02:14:06Z",
+    "createdAt": "2023-02-11T10:53:08Z",
+    "topics": [],
+    "sizeKb": 20706
+   },
+   {
+    "name": "CS433",
+    "description": "Design Assignments for CS433 - Parallel Programming",
+    "url": "https://github.com/SarthakRout/CS433",
+    "stars": 3,
+    "forks": 0,
+    "language": "C++",
+    "pushedAt": "2022-04-27T18:29:06Z",
+    "createdAt": "2022-03-08T16:14:57Z",
+    "topics": [],
+    "sizeKb": 735
+   },
+   {
+    "name": "eMess",
+    "description": "Mess Token Booking System - CS315 Course Project ",
+    "url": "https://github.com/SarthakRout/eMess",
+    "stars": 0,
+    "forks": 0,
+    "language": "TypeScript",
+    "pushedAt": "2022-04-17T21:28:27Z",
+    "createdAt": "2022-03-19T03:08:36Z",
+    "topics": [],
+    "sizeKb": 5771
+   },
+   {
+    "name": "InfoSec101",
+    "description": "Collection of awesome resources for beginners on cyber security",
+    "url": "https://github.com/SarthakRout/InfoSec101",
+    "stars": 24,
+    "forks": 35,
+    "language": null,
+    "pushedAt": "2021-07-15T17:48:47Z",
+    "createdAt": "2021-04-10T11:03:34Z",
+    "topics": [],
+    "sizeKb": 74
+   },
+   {
+    "name": "MLGym",
+    "description": "This repository shall contain implementation of algorithms and models in an attempt to understand machine learning better.",
+    "url": "https://github.com/SarthakRout/MLGym",
+    "stars": 0,
+    "forks": 0,
+    "language": "Jupyter Notebook",
+    "pushedAt": "2021-05-14T14:09:18Z",
+    "createdAt": "2021-02-25T10:45:49Z",
+    "topics": [
+     "beginner-project",
+     "deep-learning",
+     "implementation-of-algorithms",
+     "machine-learning"
+    ],
+    "sizeKb": 25912
+   },
+   {
+    "name": "CS220_Assignments",
+    "description": "This repository shall contain assignments of 4th semester courses.",
+    "url": "https://github.com/SarthakRout/CS220_Assignments",
+    "stars": 1,
+    "forks": 0,
+    "language": "Verilog",
+    "pushedAt": "2021-05-02T15:38:39Z",
+    "createdAt": "2021-01-23T07:37:48Z",
+    "topics": [],
+    "sizeKb": 117
+   },
+   {
+    "name": "gradeLess",
+    "description": "This is an Advanced Track Project for ESC101 course at IITK under Dr. Piyush Rai where we integrated web development with machine learning to provide a platform where a teacher can correct answer sheets in bulk. It can check true/false type and multiple correct answer type questions with an user-friendly web app.",
+    "url": "https://github.com/SarthakRout/gradeLess",
+    "stars": 2,
+    "forks": 0,
+    "language": "Python",
+    "pushedAt": "2021-03-17T20:52:27Z",
+    "createdAt": "2019-10-28T13:26:43Z",
+    "topics": [
+     "angular8",
+     "beginner",
+     "cv2",
+     "machine-learning",
+     "python3"
+    ],
+    "sizeKb": 9473
+   },
+   {
+    "name": "GoogleHashCode2021",
+    "description": "Google Hash Code 2021 - Submitted Files and Strategy",
+    "url": "https://github.com/SarthakRout/GoogleHashCode2021",
+    "stars": 3,
+    "forks": 1,
+    "language": "C++",
+    "pushedAt": "2021-02-28T20:36:22Z",
+    "createdAt": "2021-02-28T20:30:33Z",
+    "topics": [],
+    "sizeKb": 2853
+   },
+   {
+    "name": "HCL-HackIITK-Hackathon",
+    "description": "This repository contains relevant material submitted for HCL HackIITK Hackathon for detection of malware using Machine Learning.",
+    "url": "https://github.com/SarthakRout/HCL-HackIITK-Hackathon",
+    "stars": 3,
+    "forks": 0,
+    "language": "Python",
+    "pushedAt": "2021-01-10T10:12:11Z",
+    "createdAt": "2021-01-10T09:48:06Z",
+    "topics": [],
+    "sizeKb": 582
+   },
+   {
+    "name": "BlackBox-2021",
+    "description": "This repository contains material relevant to BlackBox 2021 for Y20 freshers organised by Programming Club IITK. ",
+    "url": "https://github.com/SarthakRout/BlackBox-2021",
+    "stars": 0,
+    "forks": 0,
+    "language": "Python",
+    "pushedAt": "2021-01-08T14:01:51Z",
+    "createdAt": "2021-01-05T18:44:51Z",
+    "topics": [],
+    "sizeKb": 274
+   },
+   {
+    "name": "TestApp",
+    "description": "This is an online assessment application built with Angular integrated with Firebase and Google Sheets. ",
+    "url": "https://github.com/SarthakRout/TestApp",
+    "stars": 2,
+    "forks": 1,
+    "language": "TypeScript",
+    "pushedAt": "2020-10-07T17:35:00Z",
+    "createdAt": "2020-09-06T16:28:21Z",
+    "topics": [],
+    "sizeKb": 1183
+   },
+   {
+    "name": "MooWrap",
+    "description": "This is a wrapper for MooKIT - IITK to provide additional functionality.",
+    "url": "https://github.com/SarthakRout/MooWrap",
+    "stars": 0,
+    "forks": 0,
+    "language": "JavaScript",
+    "pushedAt": "2020-09-25T20:59:18Z",
+    "createdAt": "2020-09-25T17:48:29Z",
+    "topics": [],
+    "sizeKb": 242
+   },
+   {
+    "name": "PClub-Scraping",
+    "description": "This is a repo for PClub Recruitment Test - Scraping .",
+    "url": "https://github.com/SarthakRout/PClub-Scraping",
+    "stars": 0,
+    "forks": 0,
+    "language": "Python",
+    "pushedAt": "2020-04-02T19:34:40Z",
+    "createdAt": "2020-04-02T07:44:35Z",
+    "topics": [],
+    "sizeKb": 10
+   },
+   {
+    "name": "PClub-CP",
+    "description": "This repo contains a complete competitive programming problem with sample cases, test cases and a solution file.",
+    "url": "https://github.com/SarthakRout/PClub-CP",
+    "stars": 1,
+    "forks": 0,
+    "language": "C++",
+    "pushedAt": "2020-04-02T18:09:05Z",
+    "createdAt": "2020-04-02T12:13:24Z",
+    "topics": [],
+    "sizeKb": 7097
+   }
+  ],
+  "topRepos": [
+   {
+    "name": "InfoSec101",
+    "description": "Collection of awesome resources for beginners on cyber security",
+    "url": "https://github.com/SarthakRout/InfoSec101",
+    "stars": 24,
+    "forks": 35,
+    "language": null,
+    "pushedAt": "2021-07-15T17:48:47Z",
+    "createdAt": "2021-04-10T11:03:34Z",
+    "topics": [],
+    "sizeKb": 74
+   },
+   {
+    "name": "CS614",
+    "description": "Linux Kernel Programming",
+    "url": "https://github.com/SarthakRout/CS614",
+    "stars": 3,
+    "forks": 1,
+    "language": "Batchfile",
+    "pushedAt": "2023-08-15T11:07:29Z",
+    "createdAt": "2023-02-07T06:15:23Z",
+    "topics": [],
+    "sizeKb": 1263
+   },
+   {
+    "name": "CS433",
+    "description": "Design Assignments for CS433 - Parallel Programming",
+    "url": "https://github.com/SarthakRout/CS433",
+    "stars": 3,
+    "forks": 0,
+    "language": "C++",
+    "pushedAt": "2022-04-27T18:29:06Z",
+    "createdAt": "2022-03-08T16:14:57Z",
+    "topics": [],
+    "sizeKb": 735
+   },
+   {
+    "name": "GoogleHashCode2021",
+    "description": "Google Hash Code 2021 - Submitted Files and Strategy",
+    "url": "https://github.com/SarthakRout/GoogleHashCode2021",
+    "stars": 3,
+    "forks": 1,
+    "language": "C++",
+    "pushedAt": "2021-02-28T20:36:22Z",
+    "createdAt": "2021-02-28T20:30:33Z",
+    "topics": [],
+    "sizeKb": 2853
+   },
+   {
+    "name": "HCL-HackIITK-Hackathon",
+    "description": "This repository contains relevant material submitted for HCL HackIITK Hackathon for detection of malware using Machine Learning.",
+    "url": "https://github.com/SarthakRout/HCL-HackIITK-Hackathon",
+    "stars": 3,
+    "forks": 0,
+    "language": "Python",
+    "pushedAt": "2021-01-10T10:12:11Z",
+    "createdAt": "2021-01-10T09:48:06Z",
+    "topics": [],
+    "sizeKb": 582
+   },
+   {
+    "name": "gradeLess",
+    "description": "This is an Advanced Track Project for ESC101 course at IITK under Dr. Piyush Rai where we integrated web development with machine learning to provide a platform where a teacher can correct answer sheets in bulk. It can check true/false type and multiple correct answer type questions with an user-friendly web app.",
+    "url": "https://github.com/SarthakRout/gradeLess",
+    "stars": 2,
+    "forks": 0,
+    "language": "Python",
+    "pushedAt": "2021-03-17T20:52:27Z",
+    "createdAt": "2019-10-28T13:26:43Z",
+    "topics": [
+     "angular8",
+     "beginner",
+     "cv2",
+     "machine-learning",
+     "python3"
+    ],
+    "sizeKb": 9473
+   }
+  ],
+  "contributions": {
+   "total": 3481,
+   "commits": 0,
+   "pullRequests": 0,
+   "issues": 0,
+   "reviews": 0,
+   "repositories": 0
+  },
+  "calendar": [
+   {
+    "date": "2025-12-14",
+    "count": 0
+   },
+   {
+    "date": "2025-12-15",
+    "count": 0
+   },
+   {
+    "date": "2025-12-16",
+    "count": 0
+   },
+   {
+    "date": "2025-12-17",
+    "count": 3
+   },
+   {
+    "date": "2025-12-18",
+    "count": 5
+   },
+   {
+    "date": "2025-12-19",
+    "count": 1
+   },
+   {
+    "date": "2025-12-20",
+    "count": 0
+   },
+   {
+    "date": "2025-12-21",
+    "count": 0
+   },
+   {
+    "date": "2025-12-22",
+    "count": 0
+   },
+   {
+    "date": "2025-12-23",
+    "count": 0
+   },
+   {
+    "date": "2025-12-24",
+    "count": 0
+   },
+   {
+    "date": "2025-12-25",
+    "count": 0
+   },
+   {
+    "date": "2025-12-26",
+    "count": 0
+   },
+   {
+    "date": "2025-12-27",
+    "count": 0
+   },
+   {
+    "date": "2025-12-28",
+    "count": 0
+   },
+   {
+    "date": "2025-12-29",
+    "count": 0
+   },
+   {
+    "date": "2025-12-30",
+    "count": 0
+   },
+   {
+    "date": "2025-12-31",
+    "count": 0
+   },
+   {
+    "date": "2026-01-01",
+    "count": 0
+   },
+   {
+    "date": "2026-01-02",
+    "count": 0
+   },
+   {
+    "date": "2026-01-03",
+    "count": 0
+   },
+   {
+    "date": "2026-01-04",
+    "count": 0
+   },
+   {
+    "date": "2026-01-05",
+    "count": 0
+   },
+   {
+    "date": "2026-01-06",
+    "count": 0
+   },
+   {
+    "date": "2026-01-07",
+    "count": 0
+   },
+   {
+    "date": "2026-01-08",
+    "count": 0
+   },
+   {
+    "date": "2026-01-09",
+    "count": 0
+   },
+   {
+    "date": "2026-01-10",
+    "count": 0
+   },
+   {
+    "date": "2026-01-11",
+    "count": 0
+   },
+   {
+    "date": "2026-01-12",
+    "count": 0
+   },
+   {
+    "date": "2026-01-13",
+    "count": 0
+   },
+   {
+    "date": "2026-01-14",
+    "count": 0
+   },
+   {
+    "date": "2026-01-15",
+    "count": 0
+   },
+   {
+    "date": "2026-01-16",
+    "count": 0
+   },
+   {
+    "date": "2026-01-17",
+    "count": 0
+   },
+   {
+    "date": "2026-01-18",
+    "count": 0
+   },
+   {
+    "date": "2026-01-19",
+    "count": 0
+   },
+   {
+    "date": "2026-01-20",
+    "count": 0
+   },
+   {
+    "date": "2026-01-21",
+    "count": 0
+   },
+   {
+    "date": "2026-01-22",
+    "count": 0
+   },
+   {
+    "date": "2026-01-23",
+    "count": 0
+   },
+   {
+    "date": "2026-01-24",
+    "count": 0
+   },
+   {
+    "date": "2026-01-25",
+    "count": 0
+   },
+   {
+    "date": "2026-01-26",
+    "count": 0
+   },
+   {
+    "date": "2026-01-27",
+    "count": 0
+   },
+   {
+    "date": "2026-01-28",
+    "count": 0
+   },
+   {
+    "date": "2026-01-29",
+    "count": 0
+   },
+   {
+    "date": "2026-01-30",
+    "count": 0
+   },
+   {
+    "date": "2026-01-31",
+    "count": 0
+   },
+   {
+    "date": "2026-02-01",
+    "count": 0
+   },
+   {
+    "date": "2026-02-02",
+    "count": 0
+   },
+   {
+    "date": "2026-02-03",
+    "count": 0
+   },
+   {
+    "date": "2026-02-04",
+    "count": 0
+   },
+   {
+    "date": "2026-02-05",
+    "count": 0
+   },
+   {
+    "date": "2026-02-06",
+    "count": 0
+   },
+   {
+    "date": "2026-02-07",
+    "count": 0
+   },
+   {
+    "date": "2026-02-08",
+    "count": 17
+   },
+   {
+    "date": "2026-02-09",
+    "count": 15
+   },
+   {
+    "date": "2026-02-10",
+    "count": 33
+   },
+   {
+    "date": "2026-02-11",
+    "count": 53
+   },
+   {
+    "date": "2026-02-12",
+    "count": 31
+   },
+   {
+    "date": "2026-02-13",
+    "count": 3
+   },
+   {
+    "date": "2026-02-14",
+    "count": 1
+   },
+   {
+    "date": "2026-02-15",
+    "count": 5
+   },
+   {
+    "date": "2026-02-16",
+    "count": 2
+   },
+   {
+    "date": "2026-02-17",
+    "count": 5
+   },
+   {
+    "date": "2026-02-18",
+    "count": 46
+   },
+   {
+    "date": "2026-02-19",
+    "count": 4
+   },
+   {
+    "date": "2026-02-20",
+    "count": 0
+   },
+   {
+    "date": "2026-02-21",
+    "count": 2
+   },
+   {
+    "date": "2026-02-22",
+    "count": 2
+   },
+   {
+    "date": "2026-02-23",
+    "count": 0
+   },
+   {
+    "date": "2026-02-24",
+    "count": 0
+   },
+   {
+    "date": "2026-02-25",
+    "count": 6
+   },
+   {
+    "date": "2026-02-26",
+    "count": 1
+   },
+   {
+    "date": "2026-02-27",
+    "count": 12
+   },
+   {
+    "date": "2026-02-28",
+    "count": 2
+   },
+   {
+    "date": "2026-03-01",
+    "count": 4
+   },
+   {
+    "date": "2026-03-02",
+    "count": 0
+   },
+   {
+    "date": "2026-03-03",
+    "count": 3
+   },
+   {
+    "date": "2026-03-04",
+    "count": 0
+   },
+   {
+    "date": "2026-03-05",
+    "count": 0
+   },
+   {
+    "date": "2026-03-06",
+    "count": 1
+   },
+   {
+    "date": "2026-03-07",
+    "count": 0
+   },
+   {
+    "date": "2026-03-08",
+    "count": 0
+   },
+   {
+    "date": "2026-03-09",
+    "count": 0
+   },
+   {
+    "date": "2026-03-10",
+    "count": 0
+   },
+   {
+    "date": "2026-03-11",
+    "count": 0
+   },
+   {
+    "date": "2026-03-12",
+    "count": 0
+   },
+   {
+    "date": "2026-03-13",
+    "count": 0
+   },
+   {
+    "date": "2026-03-14",
+    "count": 8
+   },
+   {
+    "date": "2026-03-15",
+    "count": 0
+   },
+   {
+    "date": "2026-03-16",
+    "count": 0
+   },
+   {
+    "date": "2026-03-17",
+    "count": 0
+   },
+   {
+    "date": "2026-03-18",
+    "count": 0
+   },
+   {
+    "date": "2026-03-19",
+    "count": 5
+   },
+   {
+    "date": "2026-03-20",
+    "count": 0
+   },
+   {
+    "date": "2026-03-21",
+    "count": 0
+   },
+   {
+    "date": "2026-03-22",
+    "count": 9
+   },
+   {
+    "date": "2026-03-23",
+    "count": 6
+   },
+   {
+    "date": "2026-03-24",
+    "count": 22
+   },
+   {
+    "date": "2026-03-25",
+    "count": 6
+   },
+   {
+    "date": "2026-03-26",
+    "count": 17
+   },
+   {
+    "date": "2026-03-27",
+    "count": 9
+   },
+   {
+    "date": "2026-03-28",
+    "count": 0
+   },
+   {
+    "date": "2026-03-29",
+    "count": 0
+   },
+   {
+    "date": "2026-03-30",
+    "count": 0
+   },
+   {
+    "date": "2026-03-31",
+    "count": 0
+   },
+   {
+    "date": "2026-04-01",
+    "count": 0
+   },
+   {
+    "date": "2026-04-02",
+    "count": 0
+   },
+   {
+    "date": "2026-04-03",
+    "count": 5
+   },
+   {
+    "date": "2026-04-04",
+    "count": 0
+   },
+   {
+    "date": "2026-04-05",
+    "count": 0
+   },
+   {
+    "date": "2026-04-06",
+    "count": 0
+   },
+   {
+    "date": "2026-04-07",
+    "count": 7
+   },
+   {
+    "date": "2026-04-08",
+    "count": 22
+   },
+   {
+    "date": "2026-04-09",
+    "count": 2
+   },
+   {
+    "date": "2026-04-10",
+    "count": 10
+   },
+   {
+    "date": "2026-04-11",
+    "count": 1
+   },
+   {
+    "date": "2026-04-12",
+    "count": 5
+   },
+   {
+    "date": "2026-04-13",
+    "count": 13
+   },
+   {
+    "date": "2026-04-14",
+    "count": 12
+   },
+   {
+    "date": "2026-04-15",
+    "count": 42
+   },
+   {
+    "date": "2026-04-16",
+    "count": 0
+   },
+   {
+    "date": "2026-04-17",
+    "count": 0
+   },
+   {
+    "date": "2026-04-18",
+    "count": 0
+   },
+   {
+    "date": "2026-04-19",
+    "count": 1
+   },
+   {
+    "date": "2026-04-20",
+    "count": 11
+   },
+   {
+    "date": "2026-04-21",
+    "count": 5
+   },
+   {
+    "date": "2026-04-22",
+    "count": 0
+   },
+   {
+    "date": "2026-04-23",
+    "count": 0
+   },
+   {
+    "date": "2026-04-24",
+    "count": 0
+   },
+   {
+    "date": "2026-04-25",
+    "count": 0
+   },
+   {
+    "date": "2026-04-26",
+    "count": 0
+   },
+   {
+    "date": "2026-04-27",
+    "count": 0
+   },
+   {
+    "date": "2026-04-28",
+    "count": 0
+   },
+   {
+    "date": "2026-04-29",
+    "count": 0
+   },
+   {
+    "date": "2026-04-30",
+    "count": 2
+   },
+   {
+    "date": "2026-05-01",
+    "count": 0
+   },
+   {
+    "date": "2026-05-02",
+    "count": 0
+   },
+   {
+    "date": "2026-05-03",
+    "count": 0
+   },
+   {
+    "date": "2026-05-04",
+    "count": 0
+   },
+   {
+    "date": "2026-05-05",
+    "count": 0
+   },
+   {
+    "date": "2026-05-06",
+    "count": 0
+   },
+   {
+    "date": "2026-05-07",
+    "count": 3
+   },
+   {
+    "date": "2026-05-08",
+    "count": 0
+   },
+   {
+    "date": "2026-05-09",
+    "count": 0
+   },
+   {
+    "date": "2026-05-10",
+    "count": 0
+   },
+   {
+    "date": "2026-05-11",
+    "count": 0
+   },
+   {
+    "date": "2026-05-12",
+    "count": 0
+   },
+   {
+    "date": "2026-05-13",
+    "count": 0
+   },
+   {
+    "date": "2026-05-14",
+    "count": 0
+   },
+   {
+    "date": "2026-05-15",
+    "count": 0
+   },
+   {
+    "date": "2026-05-16",
+    "count": 0
+   },
+   {
+    "date": "2026-05-17",
+    "count": 0
+   },
+   {
+    "date": "2026-05-18",
+    "count": 0
+   },
+   {
+    "date": "2026-05-19",
+    "count": 16
+   },
+   {
+    "date": "2026-05-20",
+    "count": 12
+   },
+   {
+    "date": "2026-05-21",
+    "count": 0
+   },
+   {
+    "date": "2026-05-22",
+    "count": 0
+   },
+   {
+    "date": "2026-05-23",
+    "count": 0
+   },
+   {
+    "date": "2026-05-24",
+    "count": 0
+   },
+   {
+    "date": "2026-05-25",
+    "count": 0
+   },
+   {
+    "date": "2026-05-26",
+    "count": 0
+   },
+   {
+    "date": "2026-05-27",
+    "count": 0
+   },
+   {
+    "date": "2026-05-28",
+    "count": 0
+   },
+   {
+    "date": "2026-05-29",
+    "count": 0
+   },
+   {
+    "date": "2026-05-30",
+    "count": 0
+   },
+   {
+    "date": "2026-05-31",
+    "count": 0
+   },
+   {
+    "date": "2026-06-01",
+    "count": 0
+   },
+   {
+    "date": "2026-06-02",
+    "count": 0
+   },
+   {
+    "date": "2026-06-03",
+    "count": 0
+   },
+   {
+    "date": "2026-06-04",
+    "count": 0
+   },
+   {
+    "date": "2026-06-05",
+    "count": 0
+   },
+   {
+    "date": "2026-06-06",
+    "count": 1
+   },
+   {
+    "date": "2026-06-07",
+    "count": 0
+   },
+   {
+    "date": "2026-06-08",
+    "count": 0
+   },
+   {
+    "date": "2026-06-09",
+    "count": 1
+   },
+   {
+    "date": "2026-06-10",
+    "count": 0
+   },
+   {
+    "date": "2026-06-11",
+    "count": 0
+   },
+   {
+    "date": "2026-06-12",
+    "count": 6
+   },
+   {
+    "date": "2026-06-13",
+    "count": 0
+   },
+   {
+    "date": "2026-06-14",
+    "count": 0
+   },
+   {
+    "date": "2026-06-15",
+    "count": 0
+   },
+   {
+    "date": "2026-06-16",
+    "count": 0
+   },
+   {
+    "date": "2026-06-17",
+    "count": 0
+   },
+   {
+    "date": "2026-06-18",
+    "count": 0
+   },
+   {
+    "date": "2026-06-19",
+    "count": 0
+   },
+   {
+    "date": "2026-06-20",
+    "count": 0
+   },
+   {
+    "date": "2026-06-21",
+    "count": 0
+   },
+   {
+    "date": "2026-06-22",
+    "count": 0
+   },
+   {
+    "date": "2026-06-23",
+    "count": 0
+   },
+   {
+    "date": "2026-06-24",
+    "count": 0
+   },
+   {
+    "date": "2026-06-25",
+    "count": 0
+   },
+   {
+    "date": "2026-06-26",
+    "count": 0
+   },
+   {
+    "date": "2026-06-27",
+    "count": 0
+   },
+   {
+    "date": "2026-06-28",
+    "count": 0
+   },
+   {
+    "date": "2026-06-29",
+    "count": 0
+   },
+   {
+    "date": "2026-06-30",
+    "count": 0
+   },
+   {
+    "date": "2026-07-01",
+    "count": 0
+   },
+   {
+    "date": "2026-07-02",
+    "count": 0
+   },
+   {
+    "date": "2026-07-03",
+    "count": 0
+   },
+   {
+    "date": "2026-07-04",
+    "count": 0
+   },
+   {
+    "date": "2026-07-05",
+    "count": 0
+   },
+   {
+    "date": "2026-07-06",
+    "count": 0
+   },
+   {
+    "date": "2026-07-07",
+    "count": 0
+   },
+   {
+    "date": "2026-07-08",
+    "count": 0
+   },
+   {
+    "date": "2026-07-09",
+    "count": 0
+   },
+   {
+    "date": "2026-07-10",
+    "count": 0
+   },
+   {
+    "date": "2026-07-11",
+    "count": 0
+   },
+   {
+    "date": "2026-07-12",
+    "count": 0
+   },
+   {
+    "date": "2026-07-13",
+    "count": 0
+   },
+   {
+    "date": "2026-07-14",
+    "count": 3
+   },
+   {
+    "date": "2026-07-15",
+    "count": 15
+   },
+   {
+    "date": "2026-07-16",
+    "count": 13
+   },
+   {
+    "date": "2026-07-17",
+    "count": 1
+   },
+   {
+    "date": "2026-07-18",
+    "count": 0
+   },
+   {
+    "date": "2026-07-19",
+    "count": 0
+   },
+   {
+    "date": "2026-07-20",
+    "count": 0
+   },
+   {
+    "date": "2026-07-21",
+    "count": 4
+   },
+   {
+    "date": "2026-07-22",
+    "count": 4
+   },
+   {
+    "date": "2026-07-23",
+    "count": 0
+   },
+   {
+    "date": "2026-07-24",
+    "count": 0
+   },
+   {
+    "date": "2026-07-25",
+    "count": 17
+   },
+   {
+    "date": "2026-07-26",
+    "count": 1
+   },
+   {
+    "date": "2026-07-27",
+    "count": 4
+   },
+   {
+    "date": "2026-07-28",
+    "count": 10
+   },
+   {
+    "date": "2026-07-29",
+    "count": 8
+   },
+   {
+    "date": "2026-07-30",
+    "count": 14
+   },
+   {
+    "date": "2026-07-31",
+    "count": 14
+   },
+   {
+    "date": "2026-08-01",
+    "count": 0
+   },
+   {
+    "date": "2026-08-02",
+    "count": 19
+   },
+   {
+    "date": "2026-08-03",
+    "count": 19
+   },
+   {
+    "date": "2026-08-04",
+    "count": 7
+   },
+   {
+    "date": "2026-08-05",
+    "count": 0
+   },
+   {
+    "date": "2026-08-06",
+    "count": 2
+   },
+   {
+    "date": "2026-08-07",
+    "count": 2
+   },
+   {
+    "date": "2026-08-08",
+    "count": 0
+   },
+   {
+    "date": "2026-08-09",
+    "count": 9
+   },
+   {
+    "date": "2026-08-10",
+    "count": 5
+   },
+   {
+    "date": "2026-08-11",
+    "count": 3
+   },
+   {
+    "date": "2026-08-12",
+    "count": 17
+   },
+   {
+    "date": "2026-08-13",
+    "count": 49
+   },
+   {
+    "date": "2026-08-14",
+    "count": 11
+   },
+   {
+    "date": "2026-08-15",
+    "count": 11
+   },
+   {
+    "date": "2026-08-16",
+    "count": 2
+   },
+   {
+    "date": "2026-08-17",
+    "count": 15
+   },
+   {
+    "date": "2026-08-18",
+    "count": 14
+   },
+   {
+    "date": "2026-08-19",
+    "count": 8
+   },
+   {
+    "date": "2026-08-20",
+    "count": 21
+   },
+   {
+    "date": "2026-08-21",
+    "count": 20
+   },
+   {
+    "date": "2026-08-22",
+    "count": 15
+   },
+   {
+    "date": "2026-08-23",
+    "count": 30
+   },
+   {
+    "date": "2026-08-24",
+    "count": 23
+   },
+   {
+    "date": "2026-08-25",
+    "count": 41
+   },
+   {
+    "date": "2026-08-26",
+    "count": 54
+   },
+   {
+    "date": "2026-08-27",
+    "count": 33
+   },
+   {
+    "date": "2026-08-28",
+    "count": 23
+   },
+   {
+    "date": "2026-08-29",
+    "count": 29
+   },
+   {
+    "date": "2026-08-30",
+    "count": 29
+   },
+   {
+    "date": "2026-08-31",
+    "count": 25
+   },
+   {
+    "date": "2026-09-01",
+    "count": 19
+   },
+   {
+    "date": "2026-09-02",
+    "count": 38
+   },
+   {
+    "date": "2026-09-03",
+    "count": 28
+   },
+   {
+    "date": "2026-09-04",
+    "count": 15
+   },
+   {
+    "date": "2026-09-05",
+    "count": 39
+   },
+   {
+    "date": "2026-09-06",
+    "count": 15
+   },
+   {
+    "date": "2026-09-07",
+    "count": 36
+   },
+   {
+    "date": "2026-09-08",
+    "count": 22
+   },
+   {
+    "date": "2026-09-09",
+    "count": 23
+   },
+   {
+    "date": "2026-09-10",
+    "count": 29
+   },
+   {
+    "date": "2026-09-11",
+    "count": 25
+   },
+   {
+    "date": "2026-09-12",
+    "count": 38
+   },
+   {
+    "date": "2026-09-13",
+    "count": 32
+   },
+   {
+    "date": "2026-09-14",
+    "count": 16
+   },
+   {
+    "date": "2026-09-15",
+    "count": 6
+   },
+   {
+    "date": "2026-09-16",
+    "count": 6
+   },
+   {
+    "date": "2026-09-17",
+    "count": 19
+   },
+   {
+    "date": "2026-09-18",
+    "count": 31
+   },
+   {
+    "date": "2026-09-19",
+    "count": 11
+   },
+   {
+    "date": "2026-09-20",
+    "count": 3
+   },
+   {
+    "date": "2026-09-21",
+    "count": 2
+   },
+   {
+    "date": "2026-09-22",
+    "count": 21
+   },
+   {
+    "date": "2026-09-23",
+    "count": 13
+   },
+   {
+    "date": "2026-09-24",
+    "count": 40
+   },
+   {
+    "date": "2026-09-25",
+    "count": 53
+   },
+   {
+    "date": "2026-09-26",
+    "count": 17
+   },
+   {
+    "date": "2026-09-27",
+    "count": 4
+   },
+   {
+    "date": "2026-09-28",
+    "count": 15
+   },
+   {
+    "date": "2026-09-29",
+    "count": 28
+   },
+   {
+    "date": "2026-09-30",
+    "count": 3
+   },
+   {
+    "date": "2026-10-01",
+    "count": 13
+   },
+   {
+    "date": "2026-10-02",
+    "count": 2
+   },
+   {
+    "date": "2026-10-03",
+    "count": 5
+   },
+   {
+    "date": "2026-10-04",
+    "count": 38
+   },
+   {
+    "date": "2026-10-05",
+    "count": 23
+   },
+   {
+    "date": "2026-10-06",
+    "count": 108
+   },
+   {
+    "date": "2026-10-07",
+    "count": 36
+   },
+   {
+    "date": "2026-10-08",
+    "count": 21
+   },
+   {
+    "date": "2026-10-09",
+    "count": 54
+   },
+   {
+    "date": "2026-10-10",
+    "count": 25
+   },
+   {
+    "date": "2026-10-11",
+    "count": 2
+   },
+   {
+    "date": "2026-10-12",
+    "count": 49
+   },
+   {
+    "date": "2026-10-13",
+    "count": 99
+   },
+   {
+    "date": "2026-10-14",
+    "count": 32
+   },
+   {
+    "date": "2026-10-15",
+    "count": 51
+   },
+   {
+    "date": "2026-10-16",
+    "count": 19
+   },
+   {
+    "date": "2026-10-17",
+    "count": 2
+   },
+   {
+    "date": "2026-10-18",
+    "count": 39
+   },
+   {
+    "date": "2026-10-19",
+    "count": 14
+   },
+   {
+    "date": "2026-10-20",
+    "count": 22
+   },
+   {
+    "date": "2026-10-21",
+    "count": 21
+   },
+   {
+    "date": "2026-10-22",
+    "count": 31
+   },
+   {
+    "date": "2026-10-23",
+    "count": 41
+   },
+   {
+    "date": "2026-10-24",
+    "count": 36
+   },
+   {
+    "date": "2026-10-25",
+    "count": 6
+   },
+   {
+    "date": "2026-10-26",
+    "count": 52
+   },
+   {
+    "date": "2026-10-27",
+    "count": 34
+   },
+   {
+    "date": "2026-10-28",
+    "count": 49
+   },
+   {
+    "date": "2026-10-29",
+    "count": 101
+   },
+   {
+    "date": "2026-10-30",
+    "count": 71
+   },
+   {
+    "date": "2026-10-31",
+    "count": 74
+   },
+   {
+    "date": "2026-11-01",
+    "count": 13
+   },
+   {
+    "date": "2026-11-02",
+    "count": 3
+   },
+   {
+    "date": "2026-11-03",
+    "count": 9
+   },
+   {
+    "date": "2026-11-04",
+    "count": 0
+   },
+   {
+    "date": "2026-11-05",
+    "count": 5
+   },
+   {
+    "date": "2026-11-06",
+    "count": 38
+   },
+   {
+    "date": "2026-11-07",
+    "count": 49
+   },
+   {
+    "date": "2026-11-08",
+    "count": 16
+   },
+   {
+    "date": "2026-11-09",
+    "count": 34
+   },
+   {
+    "date": "2026-11-10",
+    "count": 12
+   },
+   {
+    "date": "2026-11-11",
+    "count": 25
+   },
+   {
+    "date": "2026-11-12",
+    "count": 23
+   },
+   {
+    "date": "2026-11-13",
+    "count": 4
+   },
+   {
+    "date": "2026-11-14",
+    "count": 0
+   },
+   {
+    "date": "2026-11-15",
+    "count": 5
+   },
+   {
+    "date": "2026-11-16",
+    "count": 0
+   },
+   {
+    "date": "2026-11-17",
+    "count": 0
+   },
+   {
+    "date": "2026-11-18",
+    "count": 0
+   },
+   {
+    "date": "2026-11-19",
+    "count": 9
+   },
+   {
+    "date": "2026-11-20",
+    "count": 40
+   },
+   {
+    "date": "2026-11-21",
+    "count": 6
+   },
+   {
+    "date": "2026-11-22",
+    "count": 0
+   },
+   {
+    "date": "2026-11-23",
+    "count": 41
+   },
+   {
+    "date": "2026-11-24",
+    "count": 2
+   },
+   {
+    "date": "2026-11-25",
+    "count": 24
+   },
+   {
+    "date": "2026-11-26",
+    "count": 58
+   },
+   {
+    "date": "2026-11-27",
+    "count": 0
+   },
+   {
+    "date": "2026-11-28",
+    "count": 0
+   },
+   {
+    "date": "2026-11-29",
+    "count": 0
+   },
+   {
+    "date": "2026-11-30",
+    "count": 0
+   },
+   {
+    "date": "2026-12-01",
+    "count": 2
+   },
+   {
+    "date": "2026-12-02",
+    "count": 0
+   },
+   {
+    "date": "2026-12-03",
+    "count": 30
+   },
+   {
+    "date": "2026-12-04",
+    "count": 26
+   },
+   {
+    "date": "2026-12-05",
+    "count": 30
+   },
+   {
+    "date": "2026-12-06",
+    "count": 0
+   },
+   {
+    "date": "2026-12-07",
+    "count": 0
+   },
+   {
+    "date": "2026-12-08",
+    "count": 0
+   },
+   {
+    "date": "2026-12-09",
+    "count": 0
+   },
+   {
+    "date": "2026-12-10",
+    "count": 0
+   },
+   {
+    "date": "2026-12-11",
+    "count": 0
+   },
+   {
+    "date": "2026-12-12",
+    "count": 0
+   },
+   {
+    "date": "2026-12-13",
+    "count": 0
+   },
+   {
+    "date": "2026-12-14",
+    "count": 0
+   },
+   {
+    "date": "2026-12-15",
+    "count": 0
+   },
+   {
+    "date": "2026-12-16",
+    "count": 0
+   },
+   {
+    "date": "2026-12-17",
+    "count": 0
+   },
+   {
+    "date": "2026-12-18",
+    "count": 0
+   },
+   {
+    "date": "2026-12-19",
+    "count": 0
+   }
+  ],
+  "streak": 0,
+  "maxStreak": 87,
+  "activeDays": 178
+ },
+ "source": "live",
+ "fetchedAt": "2026-12-19T01:21:41.714Z"
+}

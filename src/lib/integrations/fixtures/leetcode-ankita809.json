@@ -1,0 +1,1754 @@
+{
+ "data": {
+  "handle": "Ankita809",
+  "realName": "Ankita",
+  "avatar": "https://assets.leetcode.com/users/Ankita809/avatar_1738697262.png",
+  "ranking": 41922,
+  "country": "India",
+  "company": null,
+  "school": null,
+  "solved": {
+   "all": 960,
+   "easy": 295,
+   "medium": 511,
+   "hard": 154
+  },
+  "totals": {
+   "all": 4143,
+   "easy": 980,
+   "medium": 2162,
+   "hard": 1001
+  },
+  "acceptanceRate": 66,
+  "beatsPercentage": {
+   "easy": 99.1,
+   "medium": 99.15,
+   "hard": 98.79
+  },
+  "submissionsBy": [
+   {
+    "difficulty": "All",
+    "count": 960,
+    "submissions": 2005
+   },
+   {
+    "difficulty": "Easy",
+    "count": 295,
+    "submissions": 636
+   },
+   {
+    "difficulty": "Medium",
+    "count": 511,
+    "submissions": 1144
+   },
+   {
+    "difficulty": "Hard",
+    "count": 154,
+    "submissions": 225
+   }
+  ],
+  "tags": [
+   {
+    "tag": "Array",
+    "slug": "array",
+    "solved": 557,
+    "level": "fundamental"
+   },
+   {
+    "tag": "String",
+    "slug": "string",
+    "solved": 217,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Hash Table",
+    "slug": "hash-table",
+    "solved": 197,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Math",
+    "slug": "math",
+    "solved": 185,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Dynamic Programming",
+    "slug": "dynamic-programming",
+    "solved": 160,
+    "level": "advanced"
+   },
+   {
+    "tag": "Sorting",
+    "slug": "sorting",
+    "solved": 134,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Greedy",
+    "slug": "greedy",
+    "solved": 110,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Depth-First Search",
+    "slug": "depth-first-search",
+    "solved": 96,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Binary Search",
+    "slug": "binary-search",
+    "solved": 93,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Two Pointers",
+    "slug": "two-pointers",
+    "solved": 89,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Breadth-First Search",
+    "slug": "breadth-first-search",
+    "solved": 79,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Matrix",
+    "slug": "matrix",
+    "solved": 78,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Tree",
+    "slug": "tree",
+    "solved": 72,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Bit Manipulation",
+    "slug": "bit-manipulation",
+    "solved": 69,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Simulation",
+    "slug": "simulation",
+    "solved": 61,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Binary Tree",
+    "slug": "binary-tree",
+    "solved": 61,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Stack",
+    "slug": "stack",
+    "solved": 55,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Sliding Window",
+    "slug": "sliding-window",
+    "solved": 55,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Graph Theory",
+    "slug": "graph",
+    "solved": 47,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Linked List",
+    "slug": "linked-list",
+    "solved": 36,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Enumeration",
+    "slug": "enumeration",
+    "solved": 35,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Backtracking",
+    "slug": "backtracking",
+    "solved": 32,
+    "level": "advanced"
+   },
+   {
+    "tag": "Recursion",
+    "slug": "recursion",
+    "solved": 31,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Union-Find",
+    "slug": "union-find",
+    "solved": 31,
+    "level": "advanced"
+   },
+   {
+    "tag": "Divide and Conquer",
+    "slug": "divide-and-conquer",
+    "solved": 28,
+    "level": "advanced"
+   },
+   {
+    "tag": "Design",
+    "slug": "design",
+    "solved": 21,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Segment Tree",
+    "slug": "segment-tree",
+    "solved": 18,
+    "level": "advanced"
+   },
+   {
+    "tag": "Monotonic Stack",
+    "slug": "monotonic-stack",
+    "solved": 17,
+    "level": "advanced"
+   },
+   {
+    "tag": "Ordered Set",
+    "slug": "ordered-set",
+    "solved": 15,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Shortest Path",
+    "slug": "shortest-path",
+    "solved": 13,
+    "level": "advanced"
+   },
+   {
+    "tag": "Queue",
+    "slug": "queue",
+    "solved": 12,
+    "level": "fundamental"
+   },
+   {
+    "tag": "Topological Sort",
+    "slug": "topological-sort",
+    "solved": 11,
+    "level": "advanced"
+   },
+   {
+    "tag": "Game Theory",
+    "slug": "game-theory",
+    "solved": 10,
+    "level": "advanced"
+   },
+   {
+    "tag": "Trie",
+    "slug": "trie",
+    "solved": 9,
+    "level": "advanced"
+   },
+   {
+    "tag": "Binary Indexed Tree",
+    "slug": "binary-indexed-tree",
+    "solved": 6,
+    "level": "advanced"
+   },
+   {
+    "tag": "Database",
+    "slug": "database",
+    "solved": 5,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Monotonic Queue",
+    "slug": "monotonic-queue",
+    "solved": 4,
+    "level": "advanced"
+   },
+   {
+    "tag": "Brainteaser",
+    "slug": "brainteaser",
+    "solved": 3,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Data Stream",
+    "slug": "data-stream",
+    "solved": 3,
+    "level": "advanced"
+   },
+   {
+    "tag": "Quickselect",
+    "slug": "quickselect",
+    "solved": 3,
+    "level": "advanced"
+   },
+   {
+    "tag": "Rolling Hash",
+    "slug": "rolling-hash",
+    "solved": 2,
+    "level": "advanced"
+   },
+   {
+    "tag": "Bitmask",
+    "slug": "bitmask",
+    "solved": 2,
+    "level": "advanced"
+   },
+   {
+    "tag": "Randomized",
+    "slug": "randomized",
+    "solved": 1,
+    "level": "intermediate"
+   },
+   {
+    "tag": "Suffix Array",
+    "slug": "suffix-array",
+    "solved": 1,
+    "level": "advanced"
+   }
+  ],
+  "contest": {
+   "attended": 6,
+   "rating": 1701,
+   "globalRanking": 124989,
+   "totalParticipants": 896435,
+   "topPercentage": 14.18,
+   "badge": null
+  },
+  "contestHistory": [
+   {
+    "title": "Biweekly Contest 148",
+    "ts": 1737210600,
+    "rating": 1465,
+    "ranking": 17239,
+    "solved": 1,
+    "totalProblems": 4,
+    "trend": "DOWN"
+   },
+   {
+    "title": "Weekly Contest 433",
+    "ts": 1737253800,
+    "rating": 1485,
+    "ranking": 9190,
+    "solved": 1,
+    "totalProblems": 4,
+    "trend": "UP"
+   },
+   {
+    "title": "Biweekly Contest 150",
+    "ts": 1739629800,
+    "rating": 1550,
+    "ranking": 4839,
+    "solved": 2,
+    "totalProblems": 4,
+    "trend": "UP"
+   },
+   {
+    "title": "Weekly Contest 454",
+    "ts": 1749954600,
+    "rating": 1589,
+    "ranking": 4665,
+    "solved": 3,
+    "totalProblems": 4,
+    "trend": "UP"
+   },
+   {
+    "title": "Biweekly Contest 159",
+    "ts": 1750516200,
+    "rating": 1612,
+    "ranking": 4680,
+    "solved": 1,
+    "totalProblems": 4,
+    "trend": "UP"
+   },
+   {
+    "title": "Biweekly Contest 160",
+    "ts": 1751725800,
+    "rating": 1701,
+    "ranking": 645,
+    "solved": 3,
+    "totalProblems": 4,
+    "trend": "UP"
+   }
+  ],
+  "calendar": [
+   {
+    "date": "2026-01-13",
+    "count": 2
+   },
+   {
+    "date": "2026-01-14",
+    "count": 5
+   },
+   {
+    "date": "2026-01-16",
+    "count": 4
+   },
+   {
+    "date": "2026-01-17",
+    "count": 2
+   },
+   {
+    "date": "2026-01-18",
+    "count": 7
+   },
+   {
+    "date": "2026-01-22",
+    "count": 5
+   },
+   {
+    "date": "2026-01-23",
+    "count": 2
+   },
+   {
+    "date": "2026-01-24",
+    "count": 5
+   },
+   {
+    "date": "2026-01-25",
+    "count": 4
+   },
+   {
+    "date": "2026-01-26",
+    "count": 3
+   },
+   {
+    "date": "2026-01-27",
+    "count": 1
+   },
+   {
+    "date": "2026-01-29",
+    "count": 2
+   },
+   {
+    "date": "2026-01-31",
+    "count": 2
+   },
+   {
+    "date": "2026-02-01",
+    "count": 3
+   },
+   {
+    "date": "2026-02-02",
+    "count": 1
+   },
+   {
+    "date": "2026-02-03",
+    "count": 1
+   },
+   {
+    "date": "2026-02-04",
+    "count": 1
+   },
+   {
+    "date": "2026-02-05",
+    "count": 7
+   },
+   {
+    "date": "2026-02-06",
+    "count": 4
+   },
+   {
+    "date": "2026-02-07",
+    "count": 6
+   },
+   {
+    "date": "2026-02-08",
+    "count": 3
+   },
+   {
+    "date": "2026-02-09",
+    "count": 1
+   },
+   {
+    "date": "2026-02-10",
+    "count": 3
+   },
+   {
+    "date": "2026-02-11",
+    "count": 5
+   },
+   {
+    "date": "2026-02-12",
+    "count": 4
+   },
+   {
+    "date": "2026-02-15",
+    "count": 1
+   },
+   {
+    "date": "2026-02-16",
+    "count": 4
+   },
+   {
+    "date": "2026-02-17",
+    "count": 5
+   },
+   {
+    "date": "2026-02-18",
+    "count": 2
+   },
+   {
+    "date": "2026-02-19",
+    "count": 3
+   },
+   {
+    "date": "2026-02-20",
+    "count": 1
+   },
+   {
+    "date": "2026-02-21",
+    "count": 13
+   },
+   {
+    "date": "2026-02-22",
+    "count": 8
+   },
+   {
+    "date": "2026-02-23",
+    "count": 1
+   },
+   {
+    "date": "2026-02-24",
+    "count": 4
+   },
+   {
+    "date": "2026-02-25",
+    "count": 2
+   },
+   {
+    "date": "2026-02-26",
+    "count": 1
+   },
+   {
+    "date": "2026-02-27",
+    "count": 2
+   },
+   {
+    "date": "2026-03-05",
+    "count": 2
+   },
+   {
+    "date": "2026-03-10",
+    "count": 3
+   },
+   {
+    "date": "2026-03-12",
+    "count": 3
+   },
+   {
+    "date": "2026-03-13",
+    "count": 1
+   },
+   {
+    "date": "2026-03-14",
+    "count": 1
+   },
+   {
+    "date": "2026-03-15",
+    "count": 4
+   },
+   {
+    "date": "2026-03-16",
+    "count": 1
+   },
+   {
+    "date": "2026-03-18",
+    "count": 2
+   },
+   {
+    "date": "2026-03-19",
+    "count": 2
+   },
+   {
+    "date": "2026-03-20",
+    "count": 1
+   },
+   {
+    "date": "2026-03-22",
+    "count": 2
+   },
+   {
+    "date": "2026-03-23",
+    "count": 4
+   },
+   {
+    "date": "2026-03-24",
+    "count": 3
+   },
+   {
+    "date": "2026-03-25",
+    "count": 4
+   },
+   {
+    "date": "2026-03-26",
+    "count": 1
+   },
+   {
+    "date": "2026-03-27",
+    "count": 2
+   },
+   {
+    "date": "2026-03-28",
+    "count": 1
+   },
+   {
+    "date": "2026-03-29",
+    "count": 1
+   },
+   {
+    "date": "2026-03-30",
+    "count": 2
+   },
+   {
+    "date": "2026-03-31",
+    "count": 3
+   },
+   {
+    "date": "2026-04-01",
+    "count": 1
+   },
+   {
+    "date": "2026-04-02",
+    "count": 3
+   },
+   {
+    "date": "2026-04-03",
+    "count": 1
+   },
+   {
+    "date": "2026-04-04",
+    "count": 4
+   },
+   {
+    "date": "2026-04-05",
+    "count": 1
+   },
+   {
+    "date": "2026-04-06",
+    "count": 1
+   },
+   {
+    "date": "2026-04-07",
+    "count": 3
+   },
+   {
+    "date": "2026-04-08",
+    "count": 2
+   },
+   {
+    "date": "2026-04-09",
+    "count": 1
+   },
+   {
+    "date": "2026-04-10",
+    "count": 1
+   },
+   {
+    "date": "2026-04-11",
+    "count": 1
+   },
+   {
+    "date": "2026-04-12",
+    "count": 1
+   },
+   {
+    "date": "2026-04-13",
+    "count": 3
+   },
+   {
+    "date": "2026-04-14",
+    "count": 1
+   },
+   {
+    "date": "2026-04-15",
+    "count": 1
+   },
+   {
+    "date": "2026-04-16",
+    "count": 3
+   },
+   {
+    "date": "2026-04-17",
+    "count": 1
+   },
+   {
+    "date": "2026-04-18",
+    "count": 2
+   },
+   {
+    "date": "2026-04-19",
+    "count": 3
+   },
+   {
+    "date": "2026-04-20",
+    "count": 1
+   },
+   {
+    "date": "2026-04-21",
+    "count": 2
+   },
+   {
+    "date": "2026-04-22",
+    "count": 2
+   },
+   {
+    "date": "2026-04-23",
+    "count": 2
+   },
+   {
+    "date": "2026-04-24",
+    "count": 1
+   },
+   {
+    "date": "2026-04-25",
+    "count": 3
+   },
+   {
+    "date": "2026-04-26",
+    "count": 1
+   },
+   {
+    "date": "2026-04-27",
+    "count": 1
+   },
+   {
+    "date": "2026-04-28",
+    "count": 1
+   },
+   {
+    "date": "2026-04-30",
+    "count": 4
+   },
+   {
+    "date": "2026-05-01",
+    "count": 1
+   },
+   {
+    "date": "2026-05-02",
+    "count": 1
+   },
+   {
+    "date": "2026-05-03",
+    "count": 2
+   },
+   {
+    "date": "2026-05-04",
+    "count": 1
+   },
+   {
+    "date": "2026-05-05",
+    "count": 4
+   },
+   {
+    "date": "2026-05-06",
+    "count": 2
+   },
+   {
+    "date": "2026-05-07",
+    "count": 1
+   },
+   {
+    "date": "2026-05-08",
+    "count": 1
+   },
+   {
+    "date": "2026-05-09",
+    "count": 1
+   },
+   {
+    "date": "2026-05-10",
+    "count": 4
+   },
+   {
+    "date": "2026-05-11",
+    "count": 1
+   },
+   {
+    "date": "2026-05-12",
+    "count": 1
+   },
+   {
+    "date": "2026-05-13",
+    "count": 1
+   },
+   {
+    "date": "2026-05-14",
+    "count": 1
+   },
+   {
+    "date": "2026-05-15",
+    "count": 1
+   },
+   {
+    "date": "2026-05-16",
+    "count": 2
+   },
+   {
+    "date": "2026-05-17",
+    "count": 19
+   },
+   {
+    "date": "2026-05-18",
+    "count": 7
+   },
+   {
+    "date": "2026-05-19",
+    "count": 2
+   },
+   {
+    "date": "2026-05-20",
+    "count": 6
+   },
+   {
+    "date": "2026-05-21",
+    "count": 8
+   },
+   {
+    "date": "2026-05-22",
+    "count": 5
+   },
+   {
+    "date": "2026-05-23",
+    "count": 20
+   },
+   {
+    "date": "2026-05-24",
+    "count": 25
+   },
+   {
+    "date": "2026-05-25",
+    "count": 3
+   },
+   {
+    "date": "2026-05-26",
+    "count": 8
+   },
+   {
+    "date": "2026-05-27",
+    "count": 1
+   },
+   {
+    "date": "2026-05-28",
+    "count": 1
+   },
+   {
+    "date": "2026-05-29",
+    "count": 11
+   },
+   {
+    "date": "2026-05-30",
+    "count": 14
+   },
+   {
+    "date": "2026-05-31",
+    "count": 17
+   },
+   {
+    "date": "2026-06-01",
+    "count": 2
+   },
+   {
+    "date": "2026-06-02",
+    "count": 10
+   },
+   {
+    "date": "2026-06-03",
+    "count": 5
+   },
+   {
+    "date": "2026-06-04",
+    "count": 9
+   },
+   {
+    "date": "2026-06-05",
+    "count": 6
+   },
+   {
+    "date": "2026-06-06",
+    "count": 14
+   },
+   {
+    "date": "2026-06-07",
+    "count": 23
+   },
+   {
+    "date": "2026-06-08",
+    "count": 3
+   },
+   {
+    "date": "2026-06-09",
+    "count": 19
+   },
+   {
+    "date": "2026-06-10",
+    "count": 4
+   },
+   {
+    "date": "2026-06-11",
+    "count": 1
+   },
+   {
+    "date": "2026-06-12",
+    "count": 1
+   },
+   {
+    "date": "2026-06-13",
+    "count": 22
+   },
+   {
+    "date": "2026-06-14",
+    "count": 15
+   },
+   {
+    "date": "2026-06-15",
+    "count": 2
+   },
+   {
+    "date": "2026-06-16",
+    "count": 3
+   },
+   {
+    "date": "2026-06-17",
+    "count": 4
+   },
+   {
+    "date": "2026-06-18",
+    "count": 4
+   },
+   {
+    "date": "2026-06-19",
+    "count": 12
+   },
+   {
+    "date": "2026-06-20",
+    "count": 1
+   },
+   {
+    "date": "2026-06-21",
+    "count": 14
+   },
+   {
+    "date": "2026-06-22",
+    "count": 6
+   },
+   {
+    "date": "2026-06-23",
+    "count": 3
+   },
+   {
+    "date": "2026-06-24",
+    "count": 1
+   },
+   {
+    "date": "2026-06-25",
+    "count": 1
+   },
+   {
+    "date": "2026-06-26",
+    "count": 3
+   },
+   {
+    "date": "2026-06-27",
+    "count": 1
+   },
+   {
+    "date": "2026-06-28",
+    "count": 1
+   },
+   {
+    "date": "2026-06-29",
+    "count": 2
+   },
+   {
+    "date": "2026-06-30",
+    "count": 5
+   },
+   {
+    "date": "2026-07-01",
+    "count": 10
+   },
+   {
+    "date": "2026-07-02",
+    "count": 3
+   },
+   {
+    "date": "2026-07-03",
+    "count": 1
+   },
+   {
+    "date": "2026-07-04",
+    "count": 2
+   },
+   {
+    "date": "2026-07-05",
+    "count": 3
+   },
+   {
+    "date": "2026-07-06",
+    "count": 10
+   },
+   {
+    "date": "2026-07-07",
+    "count": 4
+   },
+   {
+    "date": "2026-07-08",
+    "count": 3
+   },
+   {
+    "date": "2026-07-09",
+    "count": 1
+   },
+   {
+    "date": "2026-07-10",
+    "count": 1
+   },
+   {
+    "date": "2026-07-11",
+    "count": 1
+   },
+   {
+    "date": "2026-07-12",
+    "count": 8
+   },
+   {
+    "date": "2026-07-13",
+    "count": 1
+   },
+   {
+    "date": "2026-07-14",
+    "count": 1
+   },
+   {
+    "date": "2026-07-15",
+    "count": 1
+   },
+   {
+    "date": "2026-07-16",
+    "count": 1
+   },
+   {
+    "date": "2026-07-17",
+    "count": 1
+   },
+   {
+    "date": "2026-07-18",
+    "count": 1
+   },
+   {
+    "date": "2026-07-19",
+    "count": 1
+   },
+   {
+    "date": "2026-07-20",
+    "count": 1
+   },
+   {
+    "date": "2026-07-21",
+    "count": 1
+   },
+   {
+    "date": "2026-07-22",
+    "count": 1
+   },
+   {
+    "date": "2026-07-23",
+    "count": 1
+   },
+   {
+    "date": "2026-07-24",
+    "count": 1
+   },
+   {
+    "date": "2026-07-25",
+    "count": 1
+   },
+   {
+    "date": "2026-07-26",
+    "count": 2
+   },
+   {
+    "date": "2026-07-27",
+    "count": 1
+   },
+   {
+    "date": "2026-07-28",
+    "count": 1
+   },
+   {
+    "date": "2026-07-29",
+    "count": 1
+   },
+   {
+    "date": "2026-07-30",
+    "count": 1
+   },
+   {
+    "date": "2026-07-31",
+    "count": 1
+   },
+   {
+    "date": "2026-08-01",
+    "count": 1
+   },
+   {
+    "date": "2026-08-02",
+    "count": 1
+   },
+   {
+    "date": "2026-08-03",
+    "count": 1
+   },
+   {
+    "date": "2026-08-04",
+    "count": 6
+   },
+   {
+    "date": "2026-08-05",
+    "count": 1
+   },
+   {
+    "date": "2026-08-06",
+    "count": 3
+   },
+   {
+    "date": "2026-08-07",
+    "count": 2
+   },
+   {
+    "date": "2026-08-08",
+    "count": 3
+   },
+   {
+    "date": "2026-08-09",
+    "count": 2
+   },
+   {
+    "date": "2026-08-10",
+    "count": 2
+   },
+   {
+    "date": "2026-08-11",
+    "count": 1
+   },
+   {
+    "date": "2026-08-12",
+    "count": 2
+   },
+   {
+    "date": "2026-08-13",
+    "count": 2
+   },
+   {
+    "date": "2026-08-14",
+    "count": 2
+   },
+   {
+    "date": "2026-08-15",
+    "count": 1
+   },
+   {
+    "date": "2026-08-16",
+    "count": 3
+   },
+   {
+    "date": "2026-08-17",
+    "count": 1
+   },
+   {
+    "date": "2026-08-18",
+    "count": 2
+   },
+   {
+    "date": "2026-08-19",
+    "count": 1
+   },
+   {
+    "date": "2026-08-20",
+    "count": 1
+   },
+   {
+    "date": "2026-08-21",
+    "count": 1
+   },
+   {
+    "date": "2026-08-22",
+    "count": 1
+   },
+   {
+    "date": "2026-08-23",
+    "count": 1
+   },
+   {
+    "date": "2026-08-24",
+    "count": 1
+   },
+   {
+    "date": "2026-08-25",
+    "count": 2
+   },
+   {
+    "date": "2026-08-26",
+    "count": 1
+   },
+   {
+    "date": "2026-08-27",
+    "count": 1
+   },
+   {
+    "date": "2026-08-28",
+    "count": 1
+   },
+   {
+    "date": "2026-08-29",
+    "count": 1
+   },
+   {
+    "date": "2026-08-30",
+    "count": 1
+   },
+   {
+    "date": "2026-08-31",
+    "count": 1
+   },
+   {
+    "date": "2026-09-01",
+    "count": 1
+   },
+   {
+    "date": "2026-09-02",
+    "count": 1
+   },
+   {
+    "date": "2026-09-03",
+    "count": 3
+   },
+   {
+    "date": "2026-09-04",
+    "count": 1
+   },
+   {
+    "date": "2026-09-05",
+    "count": 1
+   },
+   {
+    "date": "2026-09-06",
+    "count": 1
+   },
+   {
+    "date": "2026-09-07",
+    "count": 1
+   },
+   {
+    "date": "2026-09-08",
+    "count": 1
+   },
+   {
+    "date": "2026-09-09",
+    "count": 1
+   },
+   {
+    "date": "2026-09-10",
+    "count": 1
+   },
+   {
+    "date": "2026-09-11",
+    "count": 1
+   },
+   {
+    "date": "2026-09-12",
+    "count": 1
+   },
+   {
+    "date": "2026-09-13",
+    "count": 1
+   },
+   {
+    "date": "2026-09-14",
+    "count": 1
+   },
+   {
+    "date": "2026-09-15",
+    "count": 1
+   },
+   {
+    "date": "2026-09-16",
+    "count": 1
+   },
+   {
+    "date": "2026-09-17",
+    "count": 1
+   },
+   {
+    "date": "2026-09-18",
+    "count": 1
+   },
+   {
+    "date": "2026-09-19",
+    "count": 1
+   },
+   {
+    "date": "2026-09-20",
+    "count": 1
+   },
+   {
+    "date": "2026-09-21",
+    "count": 1
+   },
+   {
+    "date": "2026-09-22",
+    "count": 1
+   },
+   {
+    "date": "2026-09-23",
+    "count": 1
+   },
+   {
+    "date": "2026-09-24",
+    "count": 1
+   },
+   {
+    "date": "2026-09-25",
+    "count": 1
+   },
+   {
+    "date": "2026-09-26",
+    "count": 1
+   },
+   {
+    "date": "2026-09-27",
+    "count": 1
+   },
+   {
+    "date": "2026-10-06",
+    "count": 1
+   },
+   {
+    "date": "2026-10-07",
+    "count": 1
+   },
+   {
+    "date": "2026-10-08",
+    "count": 2
+   },
+   {
+    "date": "2026-10-11",
+    "count": 1
+   },
+   {
+    "date": "2026-10-12",
+    "count": 1
+   },
+   {
+    "date": "2026-10-13",
+    "count": 3
+   },
+   {
+    "date": "2026-10-15",
+    "count": 1
+   },
+   {
+    "date": "2026-10-16",
+    "count": 6
+   },
+   {
+    "date": "2026-10-17",
+    "count": 19
+   },
+   {
+    "date": "2026-10-18",
+    "count": 18
+   },
+   {
+    "date": "2026-10-21",
+    "count": 1
+   },
+   {
+    "date": "2026-10-22",
+    "count": 3
+   },
+   {
+    "date": "2026-10-24",
+    "count": 3
+   },
+   {
+    "date": "2026-10-25",
+    "count": 5
+   },
+   {
+    "date": "2026-10-27",
+    "count": 2
+   },
+   {
+    "date": "2026-10-28",
+    "count": 2
+   },
+   {
+    "date": "2026-10-29",
+    "count": 1
+   },
+   {
+    "date": "2026-10-31",
+    "count": 6
+   },
+   {
+    "date": "2026-11-03",
+    "count": 6
+   },
+   {
+    "date": "2026-11-05",
+    "count": 5
+   },
+   {
+    "date": "2026-11-06",
+    "count": 2
+   },
+   {
+    "date": "2026-11-07",
+    "count": 1
+   },
+   {
+    "date": "2026-11-08",
+    "count": 2
+   },
+   {
+    "date": "2026-11-09",
+    "count": 1
+   },
+   {
+    "date": "2026-11-10",
+    "count": 4
+   },
+   {
+    "date": "2026-11-11",
+    "count": 1
+   },
+   {
+    "date": "2026-11-12",
+    "count": 3
+   },
+   {
+    "date": "2026-11-14",
+    "count": 1
+   },
+   {
+    "date": "2026-11-15",
+    "count": 2
+   },
+   {
+    "date": "2026-11-16",
+    "count": 3
+   },
+   {
+    "date": "2026-11-17",
+    "count": 2
+   },
+   {
+    "date": "2026-11-19",
+    "count": 1
+   },
+   {
+    "date": "2026-11-20",
+    "count": 1
+   },
+   {
+    "date": "2026-11-21",
+    "count": 1
+   },
+   {
+    "date": "2026-11-22",
+    "count": 2
+   },
+   {
+    "date": "2026-11-23",
+    "count": 2
+   },
+   {
+    "date": "2026-11-24",
+    "count": 2
+   },
+   {
+    "date": "2026-11-25",
+    "count": 1
+   },
+   {
+    "date": "2026-11-26",
+    "count": 1
+   },
+   {
+    "date": "2026-11-28",
+    "count": 1
+   },
+   {
+    "date": "2026-12-03",
+    "count": 1
+   },
+   {
+    "date": "2026-12-05",
+    "count": 3
+   },
+   {
+    "date": "2026-12-06",
+    "count": 1
+   },
+   {
+    "date": "2026-12-07",
+    "count": 1
+   },
+   {
+    "date": "2026-12-13",
+    "count": 9
+   },
+   {
+    "date": "2026-12-14",
+    "count": 1
+   }
+  ],
+  "streak": 151,
+  "maxStreak": 151,
+  "totalActiveDays": 283,
+  "activeYears": [
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "recentAc": [
+   {
+    "title": "Count Fertile Pyramids in a Land",
+    "slug": "count-fertile-pyramids-in-a-land",
+    "ts": 1797267022
+   },
+   {
+    "title": "Subsequence After One Replacement",
+    "slug": "subsequence-after-one-replacement",
+    "ts": 1797181791
+   },
+   {
+    "title": "Maximum Product of Three Elements After One Replacement",
+    "slug": "maximum-product-of-three-elements-after-one-replacement",
+    "ts": 1797180097
+   },
+   {
+    "title": "Replace All Digits with Characters",
+    "slug": "replace-all-digits-with-characters",
+    "ts": 1797179674
+   },
+   {
+    "title": "Minimum Number of Food Buckets to Feed the Hamsters",
+    "slug": "minimum-number-of-food-buckets-to-feed-the-hamsters",
+    "ts": 1796618350
+   },
+   {
+    "title": "Valid Arrangement of Pairs",
+    "slug": "valid-arrangement-of-pairs",
+    "ts": 1796548258
+   },
+   {
+    "title": "Resulting String After Adjacent Removals",
+    "slug": "resulting-string-after-adjacent-removals",
+    "ts": 1796479851
+   },
+   {
+    "title": "Sort Items by Groups Respecting Dependencies",
+    "slug": "sort-items-by-groups-respecting-dependencies",
+    "ts": 1796325015
+   },
+   {
+    "title": "Maximum Number of Items From Sale II",
+    "slug": "maximum-number-of-items-from-sale-ii",
+    "ts": 1795886146
+   },
+   {
+    "title": "Stone Removal Game",
+    "slug": "stone-removal-game",
+    "ts": 1795711023
+   },
+   {
+    "title": "Smallest Unique Subarray",
+    "slug": "smallest-unique-subarray",
+    "ts": 1795624047
+   },
+   {
+    "title": "Maximum Subarray With Equal Products",
+    "slug": "maximum-subarray-with-equal-products",
+    "ts": 1795520004
+   },
+   {
+    "title": "Find Greatest Common Divisor of Array",
+    "slug": "find-greatest-common-divisor-of-array",
+    "ts": 1795519599
+   },
+   {
+    "title": "Product of the Last K Numbers",
+    "slug": "product-of-the-last-k-numbers",
+    "ts": 1795448891
+   },
+   {
+    "title": "Check if All A's Appears Before All B's",
+    "slug": "check-if-all-as-appears-before-all-bs",
+    "ts": 1795343653
+   },
+   {
+    "title": "Find Subtree Sizes After Changes",
+    "slug": "find-subtree-sizes-after-changes",
+    "ts": 1795239885
+   },
+   {
+    "title": "Maximize Consecutive Elements in an Array After Modification",
+    "slug": "maximize-consecutive-elements-in-an-array-after-modification",
+    "ts": 1795145723
+   },
+   {
+    "title": "Minimum Score by Changing Two Elements",
+    "slug": "minimum-score-by-changing-two-elements",
+    "ts": 1795059187
+   },
+   {
+    "title": "Minimum Changes to Make K Semi-palindromes",
+    "slug": "minimum-changes-to-make-k-semi-palindromes",
+    "ts": 1794936481
+   },
+   {
+    "title": "Calculate Digit Sum of a String",
+    "slug": "calculate-digit-sum-of-a-string",
+    "ts": 1794846521
+   }
+  ],
+  "languages": [
+   {
+    "language": "Java",
+    "solved": 950
+   },
+   {
+    "language": "Go",
+    "solved": 14
+   },
+   {
+    "language": "MySQL",
+    "solved": 5
+   },
+   {
+    "language": "C++",
+    "solved": 4
+   }
+  ],
+  "badges": [
+   {
+    "name": "500 Days Badge",
+    "icon": "https://assets.leetcode.com/static_assets/marketing/lg500.png",
+    "ts": "2026-03-16"
+   },
+   {
+    "name": "365 Days Badge",
+    "icon": "https://assets.leetcode.com/static_assets/marketing/lg365.png",
+    "ts": "2025-09-14"
+   },
+   {
+    "name": "200 Days Badge 2026",
+    "icon": "https://assets.leetcode.com/static_assets/others/200_1080_1080.png",
+    "ts": "2026-08-22"
+   },
+   {
+    "name": "100 Days Badge 2026",
+    "icon": "https://assets.leetcode.com/static_assets/others/100_1080_1080.png",
+    "ts": "2026-05-14"
+   },
+   {
+    "name": "50 Days Badge 2026",
+    "icon": "https://assets.leetcode.com/static_assets/others/50_1080_1080.png",
+    "ts": "2026-03-23"
+   },
+   {
+    "name": "Annual Badge 2025",
+    "icon": "https://assets.leetcode.com/static_assets/others/2025_lg.png",
+    "ts": "2025-12-07"
+   },
+   {
+    "name": "200 Days Badge 2025",
+    "icon": "https://assets.leetcode.com/static_assets/others/lg200.png",
+    "ts": "2025-08-08"
+   },
+   {
+    "name": "100 Days Badge 2025",
+    "icon": "https://assets.leetcode.com/static_assets/others/lg25100.png",
+    "ts": "2025-04-27"
+   },
+   {
+    "name": "50 Days Badge 2025",
+    "icon": "https://assets.leetcode.com/static_assets/others/lg2550.png",
+    "ts": "2025-03-08"
+   },
+   {
+    "name": "100 Days Badge 2024",
+    "icon": "https://assets.leetcode.com/static_assets/marketing/2024-100-lg.png",
+    "ts": "2024-12-22"
+   },
+   {
+    "name": "50 Days Badge 2024",
+    "icon": "https://assets.leetcode.com/static_assets/marketing/2024-50-lg.png",
+    "ts": "2024-10-21"
+   },
+   {
+    "name": "Aug LeetCoding Challenge",
+    "icon": "https://leetcode.com/static/images/badges/dcc-2026-8.png",
+    "ts": "2026-08-31"
+   },
+   {
+    "name": "Jul LeetCoding Challenge",
+    "icon": "https://leetcode.com/static/images/badges/dcc-2026-7.png",
+    "ts": "2026-07-31"
+   },
+   {
+    "name": "Jun LeetCoding Challenge",
+    "icon": "https://leetcode.com/static/images/badges/dcc-2026-6.png",
+    "ts": "2026-06-30"
+   },
+   {
+    "name": "May LeetCoding Challenge",
+    "icon": "https://leetcode.com/static/images/badges/dcc-2026-5.png",
+    "ts": "2026-05-31"
+   },
+   {
+    "name": "Nov LeetCoding Challenge",
+    "icon": "https://leetcode.com/static/images/badges/dcc-2025-11.png",
+    "ts": "2025-11-30"
+   },
+   {
+    "name": "Jul LeetCoding Challenge",
+    "icon": "https://leetcode.com/static/images/badges/dcc-2025-7.png",
+    "ts": "2025-07-31"
+   },
+   {
+    "name": "Jun LeetCoding Challenge",
+    "icon": "https://leetcode.com/static/images/badges/dcc-2025-6.png",
+    "ts": "2025-07-01"
+   },
+   {
+    "name": "May LeetCoding Challenge",
+    "icon": "https://leetcode.com/static/images/badges/dcc-2025-5.png",
+    "ts": "2025-05-31"
+   },
+   {
+    "name": "Apr LeetCoding Challenge",
+    "icon": "https://leetcode.com/static/images/badges/dcc-2025-4.png",
+    "ts": "2025-04-30"
+   },
+   {
+    "name": "Mar LeetCoding Challenge",
+    "icon": "https://leetcode.com/static/images/badges/dcc-2025-3.png",
+    "ts": "2025-03-31"
+   }
+  ]
+ },
+ "source": "live",
+ "fetchedAt": "2026-12-19T01:21:37.983Z"
+}
