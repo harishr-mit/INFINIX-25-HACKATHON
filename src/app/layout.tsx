@@ -5,6 +5,7 @@ import { Sidebar, AppMain } from "@/components/sidebar";
 import { Suspense } from "react";
 import { NavProgress } from "@/components/nav-progress";
 import { CursorGlow } from "@/components/cursor-glow";
+import { CommandPalette } from "@/components/command-palette";
 import { createClient } from "@/lib/supabase/server";
 
 const geistSans = Geist({
@@ -34,7 +35,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex">
         <Suspense><NavProgress /></Suspense>
-        <Sidebar unread={unread} isAdmin={isAdmin} />
+        <Sidebar unread={unread} isAdmin={isAdmin} userId={user?.id} />
+        {user && <CommandPalette userId={user.id} />}
         <CursorGlow />
         <AppMain>{children}</AppMain>
       </body>

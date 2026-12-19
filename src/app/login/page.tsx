@@ -3,8 +3,9 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { Input } from "@/components/ui/input";
-import { BarChart3, Bot, Gauge, Link2, Sparkles } from "lucide-react";
+import { BarChart3, Bot, Gauge, Link2, Play, Sparkles } from "lucide-react";
 import { PlatformBadge } from "@/components/kit";
 
 const PITCH = [
@@ -22,6 +23,7 @@ export default function Login() {
   const [name, setName] = useState("");
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  useEffect(() => { if (new URLSearchParams(location.search).has("demo")) setTimeout(() => setMsg("Demo account unavailable. Sign in with your own account."), 0); }, []);
   const sb = createClient();
   // already signed in: skip the form
   useEffect(() => { sb.auth.getUser().then(({ data }) => { if (data.user) router.replace("/dashboard"); }); }, [sb, router]);
@@ -67,6 +69,8 @@ export default function Login() {
             <Button type="submit" size="lg" className="w-full" disabled={busy}>{busy ? "Please wait…" : mode === "in" ? "Sign in" : "Sign up"}</Button>
           </form>
           <Button variant="outline" size="lg" className="w-full" onClick={google}>Continue with Google</Button>
+          <a href="/login/demo" className={`${buttonVariants({ variant: "secondary", size: "lg" })} w-full`}><Play className="size-4" /> Try the live demo</a>
+          <p className="text-center text-xs text-muted-foreground">No sign-up needed. Or <a href="/login/demo?as=weak" className="underline underline-offset-4 hover:text-foreground">view the weak-student demo</a>.</p>
           {msg && <p role="alert" className="text-sm text-red-400">{msg}</p>}
           <button className="text-sm text-primary underline underline-offset-4" onClick={() => setMode(mode === "in" ? "up" : "in")}>
             {mode === "in" ? "No account? Sign up" : "Have an account? Sign in"}

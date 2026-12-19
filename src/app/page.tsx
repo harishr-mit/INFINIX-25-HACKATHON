@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BarChart3, Bot, Brain, Building2, Flame, Gauge, Link2, Mic, Share2, Sparkles, Target, Trophy } from "lucide-react";
+import { ArrowRight, BarChart3, Bot, Brain, Building2, Flame, Gauge, Link2, Mic, Play, Share2, Sparkles, Target, Trophy } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "cn";
@@ -56,8 +56,10 @@ export default async function Landing() {
         </p>
         <div className="fade-up delay-3 mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link href={cta.href} className={cn(big, "glow")}>{cta.label} <ArrowRight className="size-4" /></Link>
-          <a href="#features" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 rounded-xl px-5 text-base")}>See what you get</a>
+          {!user && <a href="/login/demo" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 rounded-xl px-5 text-base")}><Play className="size-4" /> Try the live demo</a>}
+          <a href="#features" className={cn(buttonVariants({ variant: "ghost", size: "lg" }), "h-11 rounded-xl px-5 text-base")}>See what you get</a>
         </div>
+        {!user && <p className="fade-up delay-3 mt-4 text-xs text-muted-foreground">One click, no sign-up. Or <a href="/login/demo?as=weak" className="underline underline-offset-4 hover:text-foreground">view the weak-student demo</a> to see the contrast.</p>}
       </header>
 
       {/* static product preview: fake but plausible numbers, built from the same kit the app uses */}

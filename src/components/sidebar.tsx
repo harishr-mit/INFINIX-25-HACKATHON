@@ -3,7 +3,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { Bell, LayoutDashboard, BarChart3, Bot, Building2, Plug, Code2, Brain, Mic, PenLine, Target, FolderGit2, User, Settings, Shield, LogOut, Menu, X, Sparkles, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Bell, LayoutDashboard, BarChart3, Bot, Building2, Plug, Code2, Brain, Mic, PenLine, Target, FolderGit2, User, Settings, Shield, LogOut, Menu, X, Sparkles, Swords, Trophy, Crosshair, CalendarClock, FileText, Share2, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 type Item = { href: string; label: string; hint: string; icon: typeof Bell };
 type Group = { title: string; items: Item[] };
@@ -13,6 +13,13 @@ const groups: Group[] = [
     { href: "/analytics", label: "Analytics", hint: "Deep analytics for every source", icon: BarChart3 },
     { href: "/coach", label: "Coach", hint: "AI plan and what to fix next", icon: Bot },
     { href: "/companies", label: "Companies", hint: "Gap analysis for your target companies", icon: Building2 },
+  ] },
+  { title: "Insights", items: [
+    { href: "/contests", label: "Contests", hint: "Upcoming contests and your past performance", icon: CalendarClock },
+    { href: "/practice-next", label: "Practice next", hint: "Recommended problems for your weak topics", icon: Crosshair },
+    { href: "/compare", label: "Compare", hint: "You versus any handle, side by side", icon: Swords },
+    { href: "/leaderboard", label: "Leaderboard", hint: "Cohort ranks", icon: Trophy },
+    { href: "/report", label: "Report", hint: "Printable placement readiness report", icon: FileText },
   ] },
   { title: "Platforms", items: [
     { href: "/onboarding", label: "Connected accounts", hint: "LeetCode, Codeforces and GitHub", icon: Plug },
@@ -36,7 +43,7 @@ const account: Item[] = [
 const adminItem: Item = { href: "/admin", label: "Admin", hint: "Cohort overview and interviewer approvals", icon: Shield };
 
 /** Routes that render full-bleed without the app shell. */
-const bare = (p: string) => p === "/" || p.startsWith("/login") || p.startsWith("/u/") || p.startsWith("/feedback/");
+export const bare = (p: string) => p === "/" || p.startsWith("/login") || p.startsWith("/u/") || p.startsWith("/feedback/");
 
 /** <main> wrapper: app padding inside the shell, none on bare routes (landing, login, public profile). */
 export function AppMain({ children }: { children: ReactNode }) {
@@ -44,7 +51,7 @@ export function AppMain({ children }: { children: ReactNode }) {
   return <main className={bare(path) ? "min-w-0 flex-1" : "min-w-0 flex-1 px-4 pb-10 pt-20 sm:px-6 md:p-8"}>{children}</main>;
 }
 
-export function Sidebar({ unread = 0, isAdmin = false }: { unread?: number; isAdmin?: boolean }) {
+export function Sidebar({ unread = 0, isAdmin = false, userId }: { unread?: number; isAdmin?: boolean; userId?: string }) {
   const path = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -87,12 +94,14 @@ export function Sidebar({ unread = 0, isAdmin = false }: { unread?: number; isAd
           </Link>
           <button onClick={() => setOpen(false)} aria-label="Close menu" className="grid size-9 place-items-center rounded-md hover:bg-muted md:hidden"><X className="size-5" /></button>
         </div>
+        <button onClick={() => window.dispatchEvent(new Event("open-palette"))} className={`mt-2 hidden items-center justify-between rounded-lg border border-white/10 px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground md:flex ${collapsed ? "md:hidden" : ""}`} aria-label="Open command palette"><span>Search</span><kbd className="rounded border border-white/15 px-1.5">Ctrl K</kbd></button>
         <nav aria-label="Main" className="flex flex-1 flex-col gap-0.5">
           {isAdmin && <>{head("Manage")}{rule}{link(adminItem)}</>}
           {groups.map((g) => <div key={g.title} className="flex flex-col gap-0.5">{head(g.title)}{rule}{g.items.map(link)}</div>)}
         </nav>
         <nav aria-label="Account" className="mt-2 flex flex-col gap-0.5 border-t border-sidebar-border pt-1">
           {head("Account")}
+          {userId && link({ href: `/u/${userId}`, label: "Share profile", hint: "Your public portfolio page", icon: Share2 })}
           {account.map(link)}
           <button onClick={out} className={`nav-link mt-1 flex items-center gap-3 rounded-lg px-3 py-[0.45rem] text-left text-[0.92rem] text-muted-foreground hover:text-foreground ${collapsed ? "md:justify-center md:px-0" : ""}`} title="Sign out"><LogOut className="size-[1.15rem] shrink-0" /> <span className={hide}>Sign out</span></button>
           <button onClick={toggle} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} className={`nav-link mt-1 hidden items-center gap-3 rounded-lg px-3 py-[0.45rem] text-[0.85rem] text-muted-foreground md:flex ${collapsed ? "md:justify-center md:px-0" : ""}`}>
