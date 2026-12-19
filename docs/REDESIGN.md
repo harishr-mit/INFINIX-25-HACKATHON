@@ -23,7 +23,25 @@ Judges' expectation (user, 06:46): **analytics for almost everything possible.**
 - `fixtures/<platform>-<handle>.json`: snapshots of real responses (normalized) for the demo handles.
 - `src/lib/ai/gemini.ts` `askGemini(prompt, { json?: boolean })` → string|null; model `process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite"` (verified working 06:46; `gemini-2.5-flash` is retired), 15 s timeout, null on failure → callers show a rule-based fallback.
 
-Design system (agent A): dark-first, "love at first sight": deep near-black background, subtle grid/noise, glass cards, violet→cyan accent gradient, Geist/Inter, bento-grid layouts, animated number counters, smooth hover lifts. Tokens in `globals.css`; shared pieces in `src/components/ui/` and `src/components/kit/` (StatCard, SectionHeader, GradientText, PlatformBadge, EmptyState, Ring/Gauge, Sparkline).
+`src/lib/analytics/unified.ts` (agent C writes it FIRST; D/E/F code against this interface):
+```ts
+export const CANON_TOPICS: { slug: string; name: string }[]; // arrays, strings, hashing, two-pointers, sliding-window, stack-queue, linked-list, binary-search, sorting, trees, graphs, heap, greedy, dp, backtracking, tries, bit-manipulation, math, number-theory, geometry, implementation
+export type TopicCoverage = { slug: string; name: string; leetcode: number; codeforces: number; builtin: number; total: number; score: number /*0-100*/ };
+export type DayAll = { date: string; leetcode: number; codeforces: number; github: number; builtin: number; total: number };
+export type Insight = { kind: "strength" | "weakness" | "tip"; text: string; href?: string };
+export type Unified = {
+  readiness: number; // 0-100, weighted from breakdown
+  breakdown: { key: "dsa" | "cp" | "projects" | "aptitude" | "interviews" | "consistency"; label: string; score: number; weight: number; detail: string }[];
+  topics: TopicCoverage[]; calendar: DayAll[] /* last 365 days */;
+  totals: { solved: number; easy: number; medium: number; hard: number; contributions: number; contests: number; interviews: number; quizzes: number; activeDays: number; currentStreak: number; longestStreak: number };
+  platforms: { leetcode: PlatformResult<LeetCodeStats> | null; codeforces: PlatformResult<CodeforcesStats> | null; github: PlatformResult<GitHubStats> | null };
+  handles: Handles; builtin: unknown /* existing src/lib/analytics dataset */; insights: Insight[] /* rule-based */;
+};
+export const getUnified: (userId?: string) => Promise<Unified>; // React cache()-wrapped; userId → admin client (for /u/[id])
+```
+Integrations (agent B, done 99f9eb9): `getLeetCode/getCodeforces/getGitHub(handle)`, `getAllPlatforms(handles)`, `getHandles(userId?)`, `saveHandles` in `handles-actions.ts`, `askGemini(prompt,{json,system})` in `src/lib/ai/gemini.ts`. Demo handles set for aarav, diya, rohan, vikram (`scripts/demo-handles.ts`).
+
+Design system (agent A, done 133c545): dark-first, "love at first sight": deep near-black background, subtle grid/noise, glass cards, violet→cyan accent gradient, Geist/Inter, bento-grid layouts, animated number counters, smooth hover lifts. Tokens in `globals.css`; shared pieces in `src/components/ui/` and `src/components/kit/` (StatCard, SectionHeader, GradientText, PlatformBadge, EmptyState, Ring/Gauge, Sparkline).
 
 ## Information architecture
 | Route | What |
