@@ -1,0 +1,47 @@
+# Redesign: PlacePrep → aggregator + analytics hub (2026-12-19, deadline 13:00)
+
+## Pitch (one line)
+Connect LeetCode, Codeforces and GitHub once; PlacePrep merges them with built-in practice (aptitude, mock interviews, goals) into **one readiness score and analytics for everything**, plus a Gemini coach that tells you what to fix next.
+
+Judges' expectation (user, 06:46): **analytics for almost everything possible.** Every data source gets its own analytics view, and cross-source insights tie them together.
+
+## Hard rules for every agent
+- Branch `redesign`, main folder (no worktrees: `.env.local` is gitignored). Edit **only the files you own** (listed in your task).
+- No DB schema changes (no DDL access). Handles live in Supabase auth `user_metadata` `{ leetcode, codeforces, github }`.
+- Keys are server-only: `GEMINI_API_KEY`, `GITHUB_TOKEN`. Never `NEXT_PUBLIC_`. Never print them.
+- Don't run `next build` or `npm run dev` (parallel agents clobber `.next`). Check with `npx tsc --noEmit` and `npx eslint <your files>`.
+- Free APIs only. Every external fetch: server-side, `next: { revalidate: 3600 }`, 8 s timeout, **falls back to a fixture JSON** so the demo never shows an error.
+- Next 16 App Router (`proxy.ts`, not middleware), React 19, Tailwind 4, shadcn (base-ui), Recharts 3, lucide-react. No new deps without a strong reason (framer-motion style animation: use CSS / tw-animate-css).
+
+## Contracts (foundation, phase 1)
+`src/lib/integrations/` (agent B)
+- `types.ts`: `LeetCodeStats`, `CodeforcesStats`, `GitHubStats` (normalized shapes, documented there).
+- `leetcode.ts` `getLeetCode(handle)`: solved by difficulty + totals, acceptance, ranking, contest rating + history, topic tag counts (`tagProblemCounts`), submission calendar (day→count), recent AC list, languages, badges.
+- `codeforces.ts` `getCodeforces(handle)`: rating, maxRating, rank, rating history, solved problems by tag & by rating bucket, verdict distribution, languages, activity calendar.
+- `github.ts` (existing repo helpers stay) + `getGitHub(handle)`: profile, repos (stars, forks, language, pushed_at), language bytes aggregate, contribution calendar (GraphQL with GITHUB_TOKEN), commit streak, top repos.
+- `handles.ts`: `getHandles(userId)` / server action `saveHandles`.
+- `fixtures/<platform>-<handle>.json`: snapshots of real responses (normalized) for the demo handles.
+- `src/lib/ai/gemini.ts` `askGemini(prompt, { json?: boolean })` → string|null; model `process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite"` (verified working 06:46; `gemini-2.5-flash` is retired), 15 s timeout, null on failure → callers show a rule-based fallback.
+
+Design system (agent A): dark-first, "love at first sight": deep near-black background, subtle grid/noise, glass cards, violet→cyan accent gradient, Geist/Inter, bento-grid layouts, animated number counters, smooth hover lifts. Tokens in `globals.css`; shared pieces in `src/components/ui/` and `src/components/kit/` (StatCard, SectionHeader, GradientText, PlatformBadge, EmptyState, Ring/Gauge, Sparkline).
+
+## Information architecture
+| Route | What |
+|-|-|
+| `/` | Public landing: hero, live-looking product preview, platform logos, feature grid, CTA |
+| `/onboarding` | Connect handles (LeetCode, Codeforces, GitHub) with live validation + preview |
+| `/dashboard` | Command center: unified readiness score, per-platform cards, unified activity heatmap (all sources), weak topics, AI coach card, today's plan |
+| `/analytics` | Deep analytics hub, tabs: Overview · Coding (LC+CF+built-in, topic matrix) · LeetCode · Codeforces · GitHub/Projects · Aptitude · Interviews · Consistency (time-of-day, weekday, streaks) · Goals |
+| `/companies` | Target-company gap analysis: company topic profile vs your tag coverage → % match + missing topics |
+| `/coach` | Gemini coach: weekly plan, "what to fix next", ask-anything about your stats |
+| `/u/[id]` | Public shareable profile / portfolio (recruiter view) |
+| existing | dsa, problems, aptitude, interviews, goals, projects, log, profile, settings, admin: restyled, kept as built-in sources |
+
+## Phases
+- P1 (06:50–08:00, parallel): A design system + shell + landing + login · B integrations + AI + fixtures + demo handles seeded.
+- P2 (08:00–10:30, parallel): C dashboard + `src/lib/analytics/unified.ts` · D `/analytics` · E onboarding + settings connect + `/u/[id]` · F coach + companies · G restyle existing pages + ui-review A-list + demo data consistency.
+- P3 (10:30–12:15): build, browser walkthrough with screenshots, fixes. Freeze 12:15. Merge to main.
+
+## Decisions taken without the user (review these)
+- 06:45 Handles in auth `user_metadata`, not new columns (no DDL while user away).
+- 06:46 Gemini model `gemini-3.5-flash-lite` (2.5-flash retired for new keys).
