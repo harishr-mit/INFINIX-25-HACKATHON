@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { InterviewTabs } from "./tabs";
 import { BentoCard, BentoGrid, EmptyState, PageShell, SectionHeader, StatCard } from "@/components/kit";
 import { Columns, RubricRadar, Trend } from "@/components/charts";
+import { SlotChips, SlotInputs } from "./slots";
 import { CalendarClock, ClipboardCheck, Star, Trophy } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { applyInterviewer, requestInterview } from "./actions";
@@ -45,7 +46,8 @@ export default async function Interviews() {
     <Link key={r.id} href={`/interviews/${r.id}`} className="glass lift flex items-center justify-between gap-3 p-3">
       <div className="min-w-0">
         <div className="font-medium">{TYPES[r.type]} <span className="font-normal text-muted-foreground">· {who}</span></div>
-        <div className="text-sm text-muted-foreground">{r.topics?.join(", ") || "Any topics"}{r.scheduled_at ? ` · ${fmtDateTime(r.scheduled_at)}` : r.preferred_slots ? ` · prefers: ${r.preferred_slots}` : ""}</div>
+        <div className="text-sm text-muted-foreground">{r.topics?.join(", ") || "Any topics"}{r.scheduled_at ? ` · ${fmtDateTime(r.scheduled_at)}` : ""}</div>
+        {!r.scheduled_at && r.preferred_slots && <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">free: <SlotChips value={r.preferred_slots} /></div>}
       </div>
       {cta ? <span className="bg-brand-gradient shrink-0 rounded-md px-3 py-1.5 text-sm font-medium">{cta}</span> : <Badge variant="outline">{STATUS_LABEL[r.status]}</Badge>}
     </Link>
@@ -58,7 +60,7 @@ export default async function Interviews() {
       <form action={requestInterview} className="grid gap-3 sm:grid-cols-2">
         <label className="grid gap-1 text-sm">Interview type<select name="type" className={sel}>{Object.entries(TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
         <label className="grid gap-1 text-sm">Topics (comma separated)<Input name="topics" placeholder="e.g. Arrays, DBMS" /></label>
-        <label className="grid gap-1 text-sm sm:col-span-2">When are you free?<Input name="slots" placeholder="e.g. weekdays after 6 pm" /></label>
+        <SlotInputs />
         <Button type="submit" className="sm:col-span-2">Post request to the board</Button>
       </form>
     </section>

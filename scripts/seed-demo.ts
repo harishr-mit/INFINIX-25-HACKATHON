@@ -28,6 +28,8 @@ const NOW = Date.now();
 const midnightIST = (() => { const d = new Date(NOW + IST); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - IST; })();
 const at = (daysAgo: number, hour: number) => Math.min(midnightIST - daysAgo * DAY + hour * H, NOW - 5 * 60000);
 const iso = (t: number) => new Date(t).toISOString();
+const fut = (daysAhead: number, hour: number) => midnightIST + daysAhead * DAY + hour * H; // future instant (at() clamps to now)
+const slot = (daysAhead: number, hour: number) => new Date(fut(daysAhead, hour) + IST).toISOString().slice(0, 16); // datetime-local value, IST wall clock
 const istDay = (t: number) => new Date(t + IST).toISOString().slice(0, 10);
 const dayStr = (daysAgo: number) => istDay(midnightIST - daysAgo * DAY + 12 * H);
 
@@ -349,9 +351,9 @@ for (const [si, s] of students.entries()) {
   for (const [, kind] of mine) {
     const type = pick(["dsa", "hr", "system_design", "core_cs"]);
     const sched = kind === "scheduled";
-    const req = ok(await sb.from("interview_requests").insert({ student_id: id, type, topics: pick(TOPICS[type]), preferred_slots: pick(["Weekdays after 6 pm", "Weekend mornings", "Any evening this week"]), created_at: iso(at(1, 12)),
-      ...(sched ? { status: "scheduled", interviewer_id: pick(ivIds), scheduled_at: iso(at(-2, 18)), meet_link: "https://meet.google.com/abc-defg-hij" } : { status: "open" }) }).select("id").single(), "request");
-    if (sched) notes.push({ user_id: id, title: "Interview scheduled", body: `Your ${type.replace("_", " ")} mock interview is booked for ${new Date(at(-2, 18) + IST).toISOString().slice(0, 10)} at 6:00 pm. Open it for the meeting link.`, link: `/interviews/${req.id}`, read: false, created_at: iso(at(0, 9)) });
+    const req = ok(await sb.from("interview_requests").insert({ student_id: id, type, topics: pick(TOPICS[type]), preferred_slots: [slot(1, 18), slot(2, 19), slot(4, 10)].join(","), created_at: iso(at(1, 12)),
+      ...(sched ? { status: "scheduled", interviewer_id: pick(ivIds), scheduled_at: iso(fut(2, 19)), meet_link: "https://meet.google.com/abc-defg-hij" } : { status: "open" }) }).select("id").single(), "request");
+    if (sched) notes.push({ user_id: id, title: "Interview scheduled", body: `Your ${type.replace("_", " ")} mock interview is booked for ${new Date(fut(2, 19) + IST).toISOString().slice(0, 10)} at 7:00 pm. Open it for the meeting link.`, link: `/interviews/${req.id}`, read: false, created_at: iso(at(0, 9)) });
   }
   if (s.skill < 0.6 || si === 1) ok(await sb.from("interview_requests").insert({ student_id: id, type: "hr", topics: ["Introduction"], preferred_slots: "Evenings", status: "cancelled", created_at: iso(at(35, 12)) }), "cancelled request");
   const hit = goalOut.filter((g) => g.done && g.kind === "target");
