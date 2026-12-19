@@ -16,7 +16,7 @@ export async function proxy(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
   const p = request.nextUrl.pathname;
   // /feedback + /api/feedback: interviewers submit feedback via an unguessable link, without an account
-  const open = p.startsWith("/login") || p.startsWith("/auth") || p.startsWith("/feedback/") || p.startsWith("/api/feedback/");
+  const open = p.startsWith("/login") || p.startsWith("/auth") || p.startsWith("/feedback/") || p.startsWith("/u/") || p.startsWith("/api/feedback/");
   if (!user && !open) return NextResponse.redirect(new URL("/login", request.url));
   return response;
 }
