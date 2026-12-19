@@ -4,7 +4,7 @@ import { getAllPlatforms, getHandles, type CodeforcesStats, type GitHubStats, ty
 import { forUser, loadRaw } from "./load";
 import { aptitudeAreas, interviewSummary } from "./readiness";
 import { dayKey, lastDays, streaks } from "./streak";
-import { CANON_TOPICS, canonTopic, topicScore } from "./topics";
+import { CANON_TOPICS, CF_TAG_WEIGHT, canonTopic, mergeTagCounts, topicScore } from "./topics";
 
 export { CANON_TOPICS };
 export type TopicCoverage = { slug: string; name: string; leetcode: number; codeforces: number; builtin: number; total: number; score: number };
@@ -42,8 +42,13 @@ async function load(userId?: string) {
 function buildTopics(p: Unified["platforms"], b: Builtin) {
   const rows = new Map(CANON_TOPICS.map((t) => [t.slug, { ...t, leetcode: 0, codeforces: 0, builtin: 0, total: 0, score: 0 }]));
   const add = (tag: string, k: "leetcode" | "codeforces" | "builtin", n: number) => { const c = canonTopic(tag); if (c) rows.get(c)![k] += n; };
-  p.leetcode?.data.tags.forEach((t) => add(t.slug, "leetcode", t.solved));
-  p.codeforces?.data.solvedByTag.forEach((t) => add(t.tag, "codeforces", t.solved));
+  const merged = (tags: { tag: string; n: number }[], w: number) => {
+    const by = new Map<string, number[]>();
+    tags.forEach(({ tag, n }) => { const c = canonTopic(tag); if (c) by.set(c, [...(by.get(c) ?? []), n]); });
+    return [...by].map(([c, ns]) => [c, Math.round(mergeTagCounts(ns) * w)] as const);
+  };
+  merged(p.leetcode?.data.tags.map((t) => ({ tag: t.slug, n: t.solved })) ?? [], 1).forEach(([c, n]) => { rows.get(c)!.leetcode = n; });
+  merged(p.codeforces?.data.solvedByTag.map((t) => ({ tag: t.tag, n: t.solved })) ?? [], CF_TAG_WEIGHT).forEach(([c, n]) => { rows.get(c)!.codeforces = n; });
   const { ds } = b;
   const solved = new Set(ds.submissions.filter((s) => s.status === "accepted").map((s) => s.problem_id));
   const topicOf = new Map(ds.topics.map((t) => [t.id, t]));

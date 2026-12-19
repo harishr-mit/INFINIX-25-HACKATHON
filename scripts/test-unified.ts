@@ -1,6 +1,6 @@
 // node scripts/test-unified.ts: assert-based self-check of the pure unified-analytics helpers
 import assert from "node:assert/strict";
-import { CANON_TOPICS, canonTopic, topicScore } from "../src/lib/analytics/topics.ts";
+import { CANON_TOPICS, canonTopic, mergeTagCounts, topicScore } from "../src/lib/analytics/topics.ts";
 
 const cases: Record<string, string | null> = {
   "hash-table": "hashing", "dynamic-programming": "dp", "depth-first-search": "graphs", "breadth-first-search": "graphs", graph: "graphs", "union-find": "graphs",
@@ -17,4 +17,8 @@ assert.ok(Object.values(cases).every((v) => v === null || slugs.has(v)));
 assert.equal(topicScore(0), 0);
 assert.ok(topicScore(25) === 63 && topicScore(50) === 86 && topicScore(1000) === 100);
 assert.ok(topicScore(10) < topicScore(11));
+assert.equal(canonTopic("*special"), "implementation");
+assert.equal(canonTopic("string suffix structures"), "strings");
+assert.equal(mergeTagCounts([72, 61]), 102.5);
+assert.equal(mergeTagCounts([]), 0);
 console.log("test-unified: ok");
