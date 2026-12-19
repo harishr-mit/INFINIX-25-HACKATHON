@@ -1,0 +1,1773 @@
+{
+ "data": {
+  "handle": "shushant24",
+  "avatar": "https://userpic.codeforces.org/no-title.jpg",
+  "country": "India",
+  "city": "Patna",
+  "organization": "IIT Patna",
+  "rating": 1454,
+  "maxRating": 1487,
+  "rank": "specialist",
+  "maxRank": "specialist",
+  "friendOf": 40,
+  "contribution": 0,
+  "registeredAt": 1766236490,
+  "contests": 34,
+  "ratingHistory": [
+   {
+    "contestId": 2179,
+    "name": "Codeforces Round 1071 (Div. 3)",
+    "ts": 1766510100,
+    "rank": 15639,
+    "oldRating": 0,
+    "newRating": 403,
+    "delta": 403
+   },
+   {
+    "contestId": 2183,
+    "name": "Hello 2026",
+    "ts": 1767807300,
+    "rank": 9700,
+    "oldRating": 403,
+    "newRating": 720,
+    "delta": 317
+   },
+   {
+    "contestId": 2184,
+    "name": "Codeforces Round 1072 (Div. 3)",
+    "ts": 1768236600,
+    "rank": 5919,
+    "oldRating": 720,
+    "newRating": 982,
+    "delta": 262
+   },
+   {
+    "contestId": 2191,
+    "name": "Codeforces Round 1073 (Div. 2)",
+    "ts": 1768671300,
+    "rank": 7521,
+    "oldRating": 982,
+    "newRating": 1101,
+    "delta": 119
+   },
+   {
+    "contestId": 2189,
+    "name": "Codeforces Round 1075 (Div. 2)",
+    "ts": 1769186100,
+    "rank": 8496,
+    "oldRating": 1101,
+    "newRating": 1177,
+    "delta": 76
+   },
+   {
+    "contestId": 2188,
+    "name": "Codeforces Round 1077 (Div. 2)",
+    "ts": 1769708100,
+    "rank": 6032,
+    "oldRating": 1177,
+    "newRating": 1249,
+    "delta": 72
+   },
+   {
+    "contestId": 2200,
+    "name": "Codeforces Round 1084 (Div. 3)",
+    "ts": 1772211000,
+    "rank": 3776,
+    "oldRating": 1249,
+    "newRating": 1260,
+    "delta": 11
+   },
+   {
+    "contestId": 2208,
+    "name": "Codeforces Round 1086 (Div. 2)",
+    "ts": 1773506100,
+    "rank": 7456,
+    "oldRating": 1260,
+    "newRating": 1228,
+    "delta": -32
+   },
+   {
+    "contestId": 2209,
+    "name": "Codeforces Round 1087 (Div. 2)",
+    "ts": 1774110900,
+    "rank": 4342,
+    "oldRating": 1228,
+    "newRating": 1270,
+    "delta": 42
+   },
+   {
+    "contestId": 2211,
+    "name": "Nebius Round 2 (Codeforces Round 1088, Div. 1 + Div. 2)",
+    "ts": 1774718100,
+    "rank": 4615,
+    "oldRating": 1270,
+    "newRating": 1301,
+    "delta": 31
+   },
+   {
+    "contestId": 2218,
+    "name": "Codeforces Round 1090 (Div. 4)",
+    "ts": 1775321400,
+    "rank": 3576,
+    "oldRating": 1301,
+    "newRating": 1305,
+    "delta": 4
+   },
+   {
+    "contestId": 2228,
+    "name": "Codeforces Round 1098 (Div. 2)",
+    "ts": 1778950200,
+    "rank": 2427,
+    "oldRating": 1305,
+    "newRating": 1377,
+    "delta": 72
+   },
+   {
+    "contestId": 2230,
+    "name": "Educational Codeforces Round 190 (Rated for Div. 2)",
+    "ts": 1779122100,
+    "rank": 3327,
+    "oldRating": 1377,
+    "newRating": 1387,
+    "delta": 10
+   },
+   {
+    "contestId": 2231,
+    "name": "Codeforces Round 1099 (Div. 2)",
+    "ts": 1779381300,
+    "rank": 4505,
+    "oldRating": 1387,
+    "newRating": 1386,
+    "delta": -1
+   },
+   {
+    "contestId": 2229,
+    "name": "Spectral::Cup 2026 Round 2 (Codeforces Round 1100, Div. 1 + Div. 2)",
+    "ts": 1779557700,
+    "rank": 4078,
+    "oldRating": 1386,
+    "newRating": 1381,
+    "delta": -5
+   },
+   {
+    "contestId": 2232,
+    "name": "Codeforces Round 1101 (Div. 2)",
+    "ts": 1780158900,
+    "rank": 2127,
+    "oldRating": 1381,
+    "newRating": 1447,
+    "delta": 66
+   },
+   {
+    "contestId": 2234,
+    "name": "Codeforces Round 1102 (Div. 2)",
+    "ts": 1780851000,
+    "rank": 6666,
+    "oldRating": 1447,
+    "newRating": 1394,
+    "delta": -53
+   },
+   {
+    "contestId": 2237,
+    "name": "Order Capital Round 2 (Codeforces Round 1104, Div. 1 + Div. 2)",
+    "ts": 1781804100,
+    "rank": 6803,
+    "oldRating": 1394,
+    "newRating": 1348,
+    "delta": -46
+   },
+   {
+    "contestId": 2240,
+    "name": "Codeforces Round 1105 (Div. 2)",
+    "ts": 1782579900,
+    "rank": 3948,
+    "oldRating": 1348,
+    "newRating": 1346,
+    "delta": -2
+   },
+   {
+    "contestId": 2238,
+    "name": "Codeforces Round 1106 (Div. 2)",
+    "ts": 1782664500,
+    "rank": 5258,
+    "oldRating": 1346,
+    "newRating": 1316,
+    "delta": -30
+   },
+   {
+    "contestId": 2241,
+    "name": "Codeforces Round 1107 (Div. 3)",
+    "ts": 1782838200,
+    "rank": 7946,
+    "oldRating": 1316,
+    "newRating": 1271,
+    "delta": -45
+   },
+   {
+    "contestId": 2242,
+    "name": "Educational Codeforces Round 192 (Rated for Div. 2)",
+    "ts": 1783355700,
+    "rank": 5059,
+    "oldRating": 1271,
+    "newRating": 1276,
+    "delta": 5
+   },
+   {
+    "contestId": 2246,
+    "name": "Codeforces Round 1108 (Div. 2)",
+    "ts": 1783875000,
+    "rank": 2202,
+    "oldRating": 1276,
+    "newRating": 1357,
+    "delta": 81
+   },
+   {
+    "contestId": 2244,
+    "name": "Codeforces Round 1109 (Div. 3)",
+    "ts": 1784047800,
+    "rank": 4507,
+    "oldRating": 1357,
+    "newRating": 1344,
+    "delta": -13
+   },
+   {
+    "contestId": 2245,
+    "name": "Spectral::Cup 2026 Round 3 (Codeforces Round 1110, Div. 1 + Div. 2)",
+    "ts": 1784222100,
+    "rank": 3111,
+    "oldRating": 1344,
+    "newRating": 1372,
+    "delta": 28
+   },
+   {
+    "contestId": 2247,
+    "name": "Codeforces Round 1111 (Div. 2)",
+    "ts": 1784392500,
+    "rank": 3256,
+    "oldRating": 1372,
+    "newRating": 1377,
+    "delta": 5
+   },
+   {
+    "contestId": 2248,
+    "name": "Codeforces Round 1113 (Div. 2)",
+    "ts": 1785603900,
+    "rank": 3939,
+    "oldRating": 1377,
+    "newRating": 1370,
+    "delta": -7
+   },
+   {
+    "contestId": 2252,
+    "name": "Codeforces Round 1115 (Div. 2)",
+    "ts": 1786034100,
+    "rank": 3179,
+    "oldRating": 1370,
+    "newRating": 1407,
+    "delta": 37
+   },
+   {
+    "contestId": 2256,
+    "name": "Codeforces Round 1116 (Div. 2)",
+    "ts": 1786295100,
+    "rank": 2316,
+    "oldRating": 1407,
+    "newRating": 1433,
+    "delta": 26
+   },
+   {
+    "contestId": 2259,
+    "name": "Codeforces Round 1119 (Div. 3)",
+    "ts": 1788627600,
+    "rank": 1687,
+    "oldRating": 1433,
+    "newRating": 1458,
+    "delta": 25
+   },
+   {
+    "contestId": 2275,
+    "name": "Codeforces Round 1125 (Div. 3)",
+    "ts": 1791393300,
+    "rank": 1348,
+    "oldRating": 1458,
+    "newRating": 1485,
+    "delta": 27
+   },
+   {
+    "contestId": 2261,
+    "name": "WorldQuant Round 1 (Codeforces Round 1128, Div. 1 + Div. 2)",
+    "ts": 1792258500,
+    "rank": 2480,
+    "oldRating": 1485,
+    "newRating": 1487,
+    "delta": 2
+   },
+   {
+    "contestId": 2295,
+    "name": "Codeforces Round 1140 (Div. 3)",
+    "ts": 1797008400,
+    "rank": 1561,
+    "oldRating": 1487,
+    "newRating": 1484,
+    "delta": -3
+   },
+   {
+    "contestId": 2293,
+    "name": "Educational Codeforces Round 197 (Rated for Div. 2)",
+    "ts": 1797266100,
+    "rank": 2945,
+    "oldRating": 1484,
+    "newRating": 1454,
+    "delta": -30
+   }
+  ],
+  "bestRank": 1348,
+  "maxUp": 403,
+  "maxDown": -53,
+  "totalSubmissions": 520,
+  "solved": 326,
+  "solvedByTag": [
+   {
+    "tag": "greedy",
+    "solved": 170
+   },
+   {
+    "tag": "math",
+    "solved": 129
+   },
+   {
+    "tag": "implementation",
+    "solved": 70
+   },
+   {
+    "tag": "constructive algorithms",
+    "solved": 69
+   },
+   {
+    "tag": "brute force",
+    "solved": 60
+   },
+   {
+    "tag": "sortings",
+    "solved": 43
+   },
+   {
+    "tag": "dp",
+    "solved": 42
+   },
+   {
+    "tag": "number theory",
+    "solved": 32
+   },
+   {
+    "tag": "strings",
+    "solved": 28
+   },
+   {
+    "tag": "binary search",
+    "solved": 24
+   },
+   {
+    "tag": "games",
+    "solved": 23
+   },
+   {
+    "tag": "data structures",
+    "solved": 22
+   },
+   {
+    "tag": "bitmasks",
+    "solved": 18
+   },
+   {
+    "tag": "two pointers",
+    "solved": 18
+   },
+   {
+    "tag": "dfs and similar",
+    "solved": 9
+   },
+   {
+    "tag": "combinatorics",
+    "solved": 6
+   },
+   {
+    "tag": "*special",
+    "solved": 6
+   },
+   {
+    "tag": "graphs",
+    "solved": 5
+   },
+   {
+    "tag": "trees",
+    "solved": 5
+   },
+   {
+    "tag": "dsu",
+    "solved": 5
+   },
+   {
+    "tag": "geometry",
+    "solved": 4
+   },
+   {
+    "tag": "hashing",
+    "solved": 3
+   },
+   {
+    "tag": "2-sat",
+    "solved": 1
+   },
+   {
+    "tag": "fft",
+    "solved": 1
+   },
+   {
+    "tag": "schedules",
+    "solved": 1
+   },
+   {
+    "tag": "divide and conquer",
+    "solved": 1
+   },
+   {
+    "tag": "chinese remainder theorem",
+    "solved": 1
+   },
+   {
+    "tag": "graph matchings",
+    "solved": 1
+   }
+  ],
+  "solvedByRating": [
+   {
+    "rating": 0,
+    "solved": 21
+   },
+   {
+    "rating": 800,
+    "solved": 114
+   },
+   {
+    "rating": 900,
+    "solved": 22
+   },
+   {
+    "rating": 1000,
+    "solved": 35
+   },
+   {
+    "rating": 1100,
+    "solved": 32
+   },
+   {
+    "rating": 1200,
+    "solved": 27
+   },
+   {
+    "rating": 1300,
+    "solved": 29
+   },
+   {
+    "rating": 1400,
+    "solved": 18
+   },
+   {
+    "rating": 1500,
+    "solved": 16
+   },
+   {
+    "rating": 1600,
+    "solved": 5
+   },
+   {
+    "rating": 1700,
+    "solved": 4
+   },
+   {
+    "rating": 1800,
+    "solved": 2
+   },
+   {
+    "rating": 2000,
+    "solved": 1
+   }
+  ],
+  "verdicts": [
+   {
+    "verdict": "OK",
+    "count": 328
+   },
+   {
+    "verdict": "WRONG_ANSWER",
+    "count": 147
+   },
+   {
+    "verdict": "TIME_LIMIT_EXCEEDED",
+    "count": 21
+   },
+   {
+    "verdict": "SKIPPED",
+    "count": 14
+   },
+   {
+    "verdict": "COMPILATION_ERROR",
+    "count": 6
+   },
+   {
+    "verdict": "RUNTIME_ERROR",
+    "count": 3
+   },
+   {
+    "verdict": "CHALLENGED",
+    "count": 1
+   }
+  ],
+  "languages": [
+   {
+    "language": "C++17 (GCC 7-32)",
+    "submissions": 513,
+    "solved": 326
+   },
+   {
+    "language": "Kotlin 1.7",
+    "submissions": 7,
+    "solved": 0
+   }
+  ],
+  "calendar": [
+   {
+    "date": "2025-12-20",
+    "count": 1
+   },
+   {
+    "date": "2025-12-22",
+    "count": 1
+   },
+   {
+    "date": "2025-12-23",
+    "count": 3
+   },
+   {
+    "date": "2025-12-24",
+    "count": 10
+   },
+   {
+    "date": "2025-12-25",
+    "count": 4
+   },
+   {
+    "date": "2025-12-26",
+    "count": 2
+   },
+   {
+    "date": "2025-12-27",
+    "count": 4
+   },
+   {
+    "date": "2025-12-28",
+    "count": 4
+   },
+   {
+    "date": "2025-12-29",
+    "count": 4
+   },
+   {
+    "date": "2025-12-30",
+    "count": 1
+   },
+   {
+    "date": "2025-12-31",
+    "count": 2
+   },
+   {
+    "date": "2026-01-01",
+    "count": 2
+   },
+   {
+    "date": "2026-01-02",
+    "count": 1
+   },
+   {
+    "date": "2026-01-03",
+    "count": 1
+   },
+   {
+    "date": "2026-01-04",
+    "count": 1
+   },
+   {
+    "date": "2026-01-05",
+    "count": 1
+   },
+   {
+    "date": "2026-01-06",
+    "count": 2
+   },
+   {
+    "date": "2026-01-07",
+    "count": 3
+   },
+   {
+    "date": "2026-01-08",
+    "count": 2
+   },
+   {
+    "date": "2026-01-09",
+    "count": 1
+   },
+   {
+    "date": "2026-01-10",
+    "count": 1
+   },
+   {
+    "date": "2026-01-11",
+    "count": 1
+   },
+   {
+    "date": "2026-01-12",
+    "count": 4
+   },
+   {
+    "date": "2026-01-13",
+    "count": 2
+   },
+   {
+    "date": "2026-01-14",
+    "count": 4
+   },
+   {
+    "date": "2026-01-15",
+    "count": 3
+   },
+   {
+    "date": "2026-01-16",
+    "count": 1
+   },
+   {
+    "date": "2026-01-17",
+    "count": 3
+   },
+   {
+    "date": "2026-01-18",
+    "count": 3
+   },
+   {
+    "date": "2026-01-19",
+    "count": 1
+   },
+   {
+    "date": "2026-01-20",
+    "count": 1
+   },
+   {
+    "date": "2026-01-21",
+    "count": 1
+   },
+   {
+    "date": "2026-01-22",
+    "count": 1
+   },
+   {
+    "date": "2026-01-23",
+    "count": 4
+   },
+   {
+    "date": "2026-01-25",
+    "count": 2
+   },
+   {
+    "date": "2026-01-26",
+    "count": 1
+   },
+   {
+    "date": "2026-01-27",
+    "count": 3
+   },
+   {
+    "date": "2026-01-28",
+    "count": 1
+   },
+   {
+    "date": "2026-01-29",
+    "count": 5
+   },
+   {
+    "date": "2026-01-30",
+    "count": 1
+   },
+   {
+    "date": "2026-01-31",
+    "count": 1
+   },
+   {
+    "date": "2026-02-02",
+    "count": 1
+   },
+   {
+    "date": "2026-02-11",
+    "count": 1
+   },
+   {
+    "date": "2026-02-27",
+    "count": 4
+   },
+   {
+    "date": "2026-02-28",
+    "count": 2
+   },
+   {
+    "date": "2026-03-01",
+    "count": 2
+   },
+   {
+    "date": "2026-03-02",
+    "count": 8
+   },
+   {
+    "date": "2026-03-03",
+    "count": 3
+   },
+   {
+    "date": "2026-03-04",
+    "count": 3
+   },
+   {
+    "date": "2026-03-14",
+    "count": 5
+   },
+   {
+    "date": "2026-03-21",
+    "count": 7
+   },
+   {
+    "date": "2026-03-22",
+    "count": 2
+   },
+   {
+    "date": "2026-03-28",
+    "count": 4
+   },
+   {
+    "date": "2026-03-31",
+    "count": 4
+   },
+   {
+    "date": "2026-04-01",
+    "count": 14
+   },
+   {
+    "date": "2026-04-04",
+    "count": 7
+   },
+   {
+    "date": "2026-04-10",
+    "count": 2
+   },
+   {
+    "date": "2026-04-11",
+    "count": 1
+   },
+   {
+    "date": "2026-04-14",
+    "count": 2
+   },
+   {
+    "date": "2026-04-15",
+    "count": 2
+   },
+   {
+    "date": "2026-05-11",
+    "count": 3
+   },
+   {
+    "date": "2026-05-12",
+    "count": 8
+   },
+   {
+    "date": "2026-05-13",
+    "count": 6
+   },
+   {
+    "date": "2026-05-14",
+    "count": 4
+   },
+   {
+    "date": "2026-05-15",
+    "count": 2
+   },
+   {
+    "date": "2026-05-16",
+    "count": 5
+   },
+   {
+    "date": "2026-05-18",
+    "count": 5
+   },
+   {
+    "date": "2026-05-21",
+    "count": 5
+   },
+   {
+    "date": "2026-05-23",
+    "count": 6
+   },
+   {
+    "date": "2026-05-25",
+    "count": 7
+   },
+   {
+    "date": "2026-05-26",
+    "count": 5
+   },
+   {
+    "date": "2026-05-28",
+    "count": 2
+   },
+   {
+    "date": "2026-05-29",
+    "count": 5
+   },
+   {
+    "date": "2026-05-30",
+    "count": 12
+   },
+   {
+    "date": "2026-05-31",
+    "count": 3
+   },
+   {
+    "date": "2026-06-07",
+    "count": 5
+   },
+   {
+    "date": "2026-06-17",
+    "count": 1
+   },
+   {
+    "date": "2026-06-18",
+    "count": 8
+   },
+   {
+    "date": "2026-06-19",
+    "count": 2
+   },
+   {
+    "date": "2026-06-20",
+    "count": 6
+   },
+   {
+    "date": "2026-06-21",
+    "count": 1
+   },
+   {
+    "date": "2026-06-22",
+    "count": 4
+   },
+   {
+    "date": "2026-06-23",
+    "count": 4
+   },
+   {
+    "date": "2026-06-27",
+    "count": 10
+   },
+   {
+    "date": "2026-06-28",
+    "count": 4
+   },
+   {
+    "date": "2026-06-30",
+    "count": 10
+   },
+   {
+    "date": "2026-07-01",
+    "count": 11
+   },
+   {
+    "date": "2026-07-06",
+    "count": 3
+   },
+   {
+    "date": "2026-07-09",
+    "count": 5
+   },
+   {
+    "date": "2026-07-11",
+    "count": 5
+   },
+   {
+    "date": "2026-07-12",
+    "count": 3
+   },
+   {
+    "date": "2026-07-14",
+    "count": 6
+   },
+   {
+    "date": "2026-07-15",
+    "count": 1
+   },
+   {
+    "date": "2026-07-16",
+    "count": 3
+   },
+   {
+    "date": "2026-07-18",
+    "count": 4
+   },
+   {
+    "date": "2026-07-20",
+    "count": 1
+   },
+   {
+    "date": "2026-07-27",
+    "count": 2
+   },
+   {
+    "date": "2026-07-28",
+    "count": 5
+   },
+   {
+    "date": "2026-08-01",
+    "count": 3
+   },
+   {
+    "date": "2026-08-05",
+    "count": 8
+   },
+   {
+    "date": "2026-08-06",
+    "count": 4
+   },
+   {
+    "date": "2026-08-07",
+    "count": 4
+   },
+   {
+    "date": "2026-08-09",
+    "count": 7
+   },
+   {
+    "date": "2026-08-11",
+    "count": 5
+   },
+   {
+    "date": "2026-08-18",
+    "count": 3
+   },
+   {
+    "date": "2026-08-26",
+    "count": 2
+   },
+   {
+    "date": "2026-08-28",
+    "count": 3
+   },
+   {
+    "date": "2026-08-29",
+    "count": 4
+   },
+   {
+    "date": "2026-08-30",
+    "count": 3
+   },
+   {
+    "date": "2026-09-02",
+    "count": 3
+   },
+   {
+    "date": "2026-09-05",
+    "count": 6
+   },
+   {
+    "date": "2026-09-13",
+    "count": 4
+   },
+   {
+    "date": "2026-10-02",
+    "count": 7
+   },
+   {
+    "date": "2026-10-05",
+    "count": 4
+   },
+   {
+    "date": "2026-10-06",
+    "count": 6
+   },
+   {
+    "date": "2026-10-07",
+    "count": 10
+   },
+   {
+    "date": "2026-10-12",
+    "count": 5
+   },
+   {
+    "date": "2026-10-14",
+    "count": 3
+   },
+   {
+    "date": "2026-10-17",
+    "count": 6
+   },
+   {
+    "date": "2026-10-22",
+    "count": 8
+   },
+   {
+    "date": "2026-10-23",
+    "count": 1
+   },
+   {
+    "date": "2026-10-29",
+    "count": 1
+   },
+   {
+    "date": "2026-11-02",
+    "count": 3
+   },
+   {
+    "date": "2026-11-06",
+    "count": 1
+   },
+   {
+    "date": "2026-11-09",
+    "count": 5
+   },
+   {
+    "date": "2026-12-02",
+    "count": 5
+   },
+   {
+    "date": "2026-12-03",
+    "count": 6
+   },
+   {
+    "date": "2026-12-04",
+    "count": 4
+   },
+   {
+    "date": "2026-12-05",
+    "count": 1
+   },
+   {
+    "date": "2026-12-06",
+    "count": 3
+   },
+   {
+    "date": "2026-12-07",
+    "count": 2
+   },
+   {
+    "date": "2026-12-09",
+    "count": 5
+   },
+   {
+    "date": "2026-12-11",
+    "count": 8
+   },
+   {
+    "date": "2026-12-13",
+    "count": 2
+   },
+   {
+    "date": "2026-12-14",
+    "count": 5
+   },
+   {
+    "date": "2026-12-16",
+    "count": 2
+   },
+   {
+    "date": "2026-12-17",
+    "count": 8
+   }
+  ],
+  "acCalendar": [
+   {
+    "date": "2025-12-20",
+    "count": 1
+   },
+   {
+    "date": "2025-12-22",
+    "count": 1
+   },
+   {
+    "date": "2025-12-23",
+    "count": 2
+   },
+   {
+    "date": "2025-12-24",
+    "count": 6
+   },
+   {
+    "date": "2025-12-25",
+    "count": 2
+   },
+   {
+    "date": "2025-12-26",
+    "count": 1
+   },
+   {
+    "date": "2025-12-27",
+    "count": 1
+   },
+   {
+    "date": "2025-12-28",
+    "count": 2
+   },
+   {
+    "date": "2025-12-29",
+    "count": 1
+   },
+   {
+    "date": "2025-12-30",
+    "count": 1
+   },
+   {
+    "date": "2025-12-31",
+    "count": 1
+   },
+   {
+    "date": "2026-01-01",
+    "count": 2
+   },
+   {
+    "date": "2026-01-02",
+    "count": 1
+   },
+   {
+    "date": "2026-01-03",
+    "count": 1
+   },
+   {
+    "date": "2026-01-04",
+    "count": 1
+   },
+   {
+    "date": "2026-01-05",
+    "count": 1
+   },
+   {
+    "date": "2026-01-06",
+    "count": 1
+   },
+   {
+    "date": "2026-01-07",
+    "count": 2
+   },
+   {
+    "date": "2026-01-08",
+    "count": 1
+   },
+   {
+    "date": "2026-01-09",
+    "count": 1
+   },
+   {
+    "date": "2026-01-10",
+    "count": 1
+   },
+   {
+    "date": "2026-01-11",
+    "count": 1
+   },
+   {
+    "date": "2026-01-12",
+    "count": 3
+   },
+   {
+    "date": "2026-01-13",
+    "count": 1
+   },
+   {
+    "date": "2026-01-14",
+    "count": 1
+   },
+   {
+    "date": "2026-01-15",
+    "count": 2
+   },
+   {
+    "date": "2026-01-16",
+    "count": 1
+   },
+   {
+    "date": "2026-01-17",
+    "count": 3
+   },
+   {
+    "date": "2026-01-18",
+    "count": 2
+   },
+   {
+    "date": "2026-01-19",
+    "count": 1
+   },
+   {
+    "date": "2026-01-20",
+    "count": 1
+   },
+   {
+    "date": "2026-01-21",
+    "count": 1
+   },
+   {
+    "date": "2026-01-22",
+    "count": 1
+   },
+   {
+    "date": "2026-01-23",
+    "count": 3
+   },
+   {
+    "date": "2026-01-25",
+    "count": 1
+   },
+   {
+    "date": "2026-01-26",
+    "count": 1
+   },
+   {
+    "date": "2026-01-27",
+    "count": 1
+   },
+   {
+    "date": "2026-01-28",
+    "count": 1
+   },
+   {
+    "date": "2026-01-29",
+    "count": 3
+   },
+   {
+    "date": "2026-01-30",
+    "count": 1
+   },
+   {
+    "date": "2026-01-31",
+    "count": 1
+   },
+   {
+    "date": "2026-02-02",
+    "count": 1
+   },
+   {
+    "date": "2026-02-11",
+    "count": 1
+   },
+   {
+    "date": "2026-02-27",
+    "count": 4
+   },
+   {
+    "date": "2026-02-28",
+    "count": 1
+   },
+   {
+    "date": "2026-03-01",
+    "count": 2
+   },
+   {
+    "date": "2026-03-02",
+    "count": 1
+   },
+   {
+    "date": "2026-03-03",
+    "count": 1
+   },
+   {
+    "date": "2026-03-04",
+    "count": 1
+   },
+   {
+    "date": "2026-03-14",
+    "count": 2
+   },
+   {
+    "date": "2026-03-21",
+    "count": 5
+   },
+   {
+    "date": "2026-03-22",
+    "count": 1
+   },
+   {
+    "date": "2026-03-28",
+    "count": 3
+   },
+   {
+    "date": "2026-03-31",
+    "count": 4
+   },
+   {
+    "date": "2026-04-01",
+    "count": 4
+   },
+   {
+    "date": "2026-04-04",
+    "count": 5
+   },
+   {
+    "date": "2026-04-10",
+    "count": 2
+   },
+   {
+    "date": "2026-04-11",
+    "count": 1
+   },
+   {
+    "date": "2026-04-14",
+    "count": 1
+   },
+   {
+    "date": "2026-04-15",
+    "count": 1
+   },
+   {
+    "date": "2026-05-11",
+    "count": 1
+   },
+   {
+    "date": "2026-05-12",
+    "count": 6
+   },
+   {
+    "date": "2026-05-13",
+    "count": 4
+   },
+   {
+    "date": "2026-05-14",
+    "count": 2
+   },
+   {
+    "date": "2026-05-15",
+    "count": 2
+   },
+   {
+    "date": "2026-05-16",
+    "count": 3
+   },
+   {
+    "date": "2026-05-18",
+    "count": 3
+   },
+   {
+    "date": "2026-05-21",
+    "count": 3
+   },
+   {
+    "date": "2026-05-23",
+    "count": 4
+   },
+   {
+    "date": "2026-05-25",
+    "count": 2
+   },
+   {
+    "date": "2026-05-26",
+    "count": 4
+   },
+   {
+    "date": "2026-05-28",
+    "count": 2
+   },
+   {
+    "date": "2026-05-29",
+    "count": 2
+   },
+   {
+    "date": "2026-05-30",
+    "count": 8
+   },
+   {
+    "date": "2026-05-31",
+    "count": 1
+   },
+   {
+    "date": "2026-06-07",
+    "count": 3
+   },
+   {
+    "date": "2026-06-17",
+    "count": 1
+   },
+   {
+    "date": "2026-06-18",
+    "count": 5
+   },
+   {
+    "date": "2026-06-19",
+    "count": 1
+   },
+   {
+    "date": "2026-06-20",
+    "count": 5
+   },
+   {
+    "date": "2026-06-21",
+    "count": 1
+   },
+   {
+    "date": "2026-06-22",
+    "count": 2
+   },
+   {
+    "date": "2026-06-23",
+    "count": 2
+   },
+   {
+    "date": "2026-06-27",
+    "count": 9
+   },
+   {
+    "date": "2026-06-28",
+    "count": 3
+   },
+   {
+    "date": "2026-06-30",
+    "count": 3
+   },
+   {
+    "date": "2026-07-01",
+    "count": 2
+   },
+   {
+    "date": "2026-07-06",
+    "count": 3
+   },
+   {
+    "date": "2026-07-09",
+    "count": 2
+   },
+   {
+    "date": "2026-07-11",
+    "count": 4
+   },
+   {
+    "date": "2026-07-12",
+    "count": 3
+   },
+   {
+    "date": "2026-07-14",
+    "count": 4
+   },
+   {
+    "date": "2026-07-15",
+    "count": 1
+   },
+   {
+    "date": "2026-07-16",
+    "count": 3
+   },
+   {
+    "date": "2026-07-18",
+    "count": 3
+   },
+   {
+    "date": "2026-07-20",
+    "count": 1
+   },
+   {
+    "date": "2026-07-27",
+    "count": 1
+   },
+   {
+    "date": "2026-07-28",
+    "count": 3
+   },
+   {
+    "date": "2026-08-01",
+    "count": 3
+   },
+   {
+    "date": "2026-08-05",
+    "count": 5
+   },
+   {
+    "date": "2026-08-06",
+    "count": 3
+   },
+   {
+    "date": "2026-08-07",
+    "count": 2
+   },
+   {
+    "date": "2026-08-09",
+    "count": 4
+   },
+   {
+    "date": "2026-08-11",
+    "count": 4
+   },
+   {
+    "date": "2026-08-18",
+    "count": 3
+   },
+   {
+    "date": "2026-08-26",
+    "count": 2
+   },
+   {
+    "date": "2026-08-28",
+    "count": 2
+   },
+   {
+    "date": "2026-08-29",
+    "count": 2
+   },
+   {
+    "date": "2026-08-30",
+    "count": 2
+   },
+   {
+    "date": "2026-09-02",
+    "count": 2
+   },
+   {
+    "date": "2026-09-05",
+    "count": 5
+   },
+   {
+    "date": "2026-09-13",
+    "count": 3
+   },
+   {
+    "date": "2026-10-02",
+    "count": 6
+   },
+   {
+    "date": "2026-10-05",
+    "count": 3
+   },
+   {
+    "date": "2026-10-06",
+    "count": 3
+   },
+   {
+    "date": "2026-10-07",
+    "count": 5
+   },
+   {
+    "date": "2026-10-12",
+    "count": 3
+   },
+   {
+    "date": "2026-10-14",
+    "count": 1
+   },
+   {
+    "date": "2026-10-17",
+    "count": 4
+   },
+   {
+    "date": "2026-10-22",
+    "count": 1
+   },
+   {
+    "date": "2026-10-23",
+    "count": 1
+   },
+   {
+    "date": "2026-10-29",
+    "count": 1
+   },
+   {
+    "date": "2026-11-02",
+    "count": 3
+   },
+   {
+    "date": "2026-11-06",
+    "count": 1
+   },
+   {
+    "date": "2026-11-09",
+    "count": 3
+   },
+   {
+    "date": "2026-12-02",
+    "count": 4
+   },
+   {
+    "date": "2026-12-03",
+    "count": 4
+   },
+   {
+    "date": "2026-12-04",
+    "count": 4
+   },
+   {
+    "date": "2026-12-05",
+    "count": 1
+   },
+   {
+    "date": "2026-12-06",
+    "count": 3
+   },
+   {
+    "date": "2026-12-07",
+    "count": 1
+   },
+   {
+    "date": "2026-12-09",
+    "count": 5
+   },
+   {
+    "date": "2026-12-11",
+    "count": 5
+   },
+   {
+    "date": "2026-12-13",
+    "count": 2
+   },
+   {
+    "date": "2026-12-14",
+    "count": 3
+   },
+   {
+    "date": "2026-12-16",
+    "count": 2
+   },
+   {
+    "date": "2026-12-17",
+    "count": 3
+   }
+  ],
+  "streak": 0,
+  "maxStreak": 33,
+  "totalActiveDays": 137,
+  "recentSolved": [
+   {
+    "name": "Add and Protect (easy version)",
+    "contestId": 2297,
+    "index": "D1",
+    "ts": 1797516463
+   },
+   {
+    "name": "Cut by GCD",
+    "contestId": 2297,
+    "index": "B",
+    "ts": 1797512317
+   },
+   {
+    "name": "Insert a Number",
+    "contestId": 2297,
+    "index": "A",
+    "ts": 1797509937
+   },
+   {
+    "name": "MEX and XOR",
+    "contestId": 2297,
+    "index": "C",
+    "ts": 1797439979
+   },
+   {
+    "name": "Weight of All Permutations",
+    "contestId": 2293,
+    "index": "D",
+    "ts": 1797436130
+   },
+   {
+    "name": "Suitable Pairs",
+    "contestId": 2293,
+    "index": "C",
+    "ts": 1797264355
+   },
+   {
+    "name": "Divisibility and XOR",
+    "contestId": 2293,
+    "index": "B",
+    "ts": 1797260466
+   },
+   {
+    "name": "Sticky Key",
+    "contestId": 2293,
+    "index": "A",
+    "ts": 1797259258
+   },
+   {
+    "name": "Yet Another Problem About Pairs Satisfying an Inequality",
+    "contestId": 1703,
+    "index": "F",
+    "rating": 1300,
+    "ts": 1797188284
+   },
+   {
+    "name": "Unexpected Precipitation",
+    "contestId": 2292,
+    "index": "D",
+    "ts": 1797167721
+   },
+   {
+    "name": "Division Path",
+    "contestId": 2295,
+    "index": "E",
+    "ts": 1797004445
+   },
+   {
+    "name": "Big Jumps",
+    "contestId": 2295,
+    "index": "D",
+    "ts": 1797003157
+   },
+   {
+    "name": "Tedious Problem",
+    "contestId": 2295,
+    "index": "C",
+    "ts": 1797002183
+   },
+   {
+    "name": "Banana Boxes",
+    "contestId": 2295,
+    "index": "B",
+    "ts": 1797001103
+   },
+   {
+    "name": "Keys and Lockers",
+    "contestId": 2295,
+    "index": "A",
+    "ts": 1797000774
+   },
+   {
+    "name": "Disgusting + GCD (Constructive Version)",
+    "contestId": 2284,
+    "index": "C1",
+    "rating": 1300,
+    "ts": 1796827171
+   },
+   {
+    "name": "Introduction to the Niche Internet",
+    "contestId": 2284,
+    "index": "B",
+    "rating": 1100,
+    "ts": 1796826760
+   },
+   {
+    "name": "15K4JR3B (Hard Version)",
+    "contestId": 2284,
+    "index": "A2",
+    "rating": 800,
+    "ts": 1796826072
+   },
+   {
+    "name": "15K4JR3B (Easy Version)",
+    "contestId": 2284,
+    "index": "A1",
+    "rating": 800,
+    "ts": 1796825807
+   },
+   {
+    "name": "Big XOR",
+    "contestId": 2283,
+    "index": "C",
+    "rating": 1300,
+    "ts": 1796825556
+   }
+  ]
+ },
+ "source": "live",
+ "fetchedAt": "2026-12-19T01:42:13.970Z"
+}
