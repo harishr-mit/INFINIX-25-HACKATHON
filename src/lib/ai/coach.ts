@@ -10,6 +10,12 @@ export type CoachPlan = {
   source: "gemini" | "offline";
 };
 
+// shortcut: per-instance memory cache of the last Gemini plan (6 h); lost on restart, fine for demo.
+const g = globalThis as unknown as { __coachPlans?: Map<string, { at: number; plan: CoachPlan }> };
+const plans = (g.__coachPlans ??= new Map());
+export const getCachedPlan = (id: string) => { const e = plans.get(id); return e && Date.now() - e.at < 6 * 3600_000 ? e.plan : null; };
+export const setCachedPlan = (id: string, plan: CoachPlan) => { if (plan.source === "gemini") plans.set(id, { at: Date.now(), plan }); };
+
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 export function buildContext(u: Unified, targets: string[] = []) {
@@ -71,5 +77,5 @@ export async function chat(u: Unified, targets: string[], message: string): Prom
   );
   if (ai) return { answer: ai.trim(), source: "gemini" };
   const p = fallbackPlan(u);
-  return { answer: `**Offline mode** (AI unavailable). ${p.summary}\n\n${p.focus.map((f) => `- **${f.topic}**: ${f.actions[0]}`).join("\n")}`, source: "offline" };
+  return { answer: `**Quick answer** (AI unavailable). ${p.summary}\n\n${p.focus.map((f) => `- **${f.topic}**: ${f.actions[0]}`).join("\n")}`, source: "offline" };
 }

@@ -27,6 +27,7 @@ export default async function Companies({ searchParams }: { searchParams: Promis
 
   return (
     <PageShell title="Target companies" subtitle="How close you are to each company's typical focus. Company profiles are approximate, based on public interview experiences.">
+      {chosen && <Detail {...chosen} />}
       <BentoGrid>
         {rows.map(({ c, m, pinned }) => (
           <Link key={c.slug} href={`/companies?c=${c.slug}`} scroll={false} className={`glass lift fade-up flex items-center gap-3 p-4 sm:col-span-3 lg:col-span-4 ${chosen?.c.slug === c.slug ? "ring-2 ring-primary/70" : ""}`}>
@@ -38,7 +39,7 @@ export default async function Companies({ searchParams }: { searchParams: Promis
           </Link>
         ))}
       </BentoGrid>
-      {chosen ? <Detail {...chosen} /> : <EmptyState icon={Building2} title="Pick a company" hint="Select a card to see your gap analysis, missing topics and a 4-week plan." />}
+      {!chosen && <EmptyState icon={Building2} title="Pick a company" hint="Select a card to see your gap analysis, missing topics and a 4-week plan." />}
     </PageShell>
   );
 }
@@ -49,7 +50,7 @@ async function Detail({ c, m }: { c: Company; m: ReturnType<typeof matchCompany>
   const ai = await askGemini(prompt);
   const plan = ai?.trim() || fallbackPlan(c, m);
   return (
-    <section className="space-y-4" id="detail">
+    <section className="scroll-mt-4 space-y-4" id="detail">
       <SectionHeader title={<span className="flex items-center gap-3"><Avatar c={c} size={32} />{c.name}</span>} description={`Match ${m.match}%: topics ${m.topic}% · volume ${m.volume}% · aptitude ${m.aptitude}% (importance ${Math.round(c.aptitude * 100)}%)`} />
       <BentoGrid>
         <BentoCard span={7} title="Company focus vs you">
@@ -76,7 +77,7 @@ async function Detail({ c, m }: { c: Company; m: ReturnType<typeof matchCompany>
             </ul>
           )}
         </BentoCard>
-        <BentoCard span={7} title="Close the gap in 4 weeks" icon={Sparkles} action={<span className="text-xs text-muted-foreground">{ai ? "Powered by Gemini" : "offline mode"}</span>}>
+        <BentoCard span={7} title="Close the gap in 4 weeks" icon={Sparkles} action={<span className="text-xs text-muted-foreground">{ai ? "Gemini" : "Quick plan"}</span>}>
           <p className="text-sm leading-relaxed">{plan}</p>
         </BentoCard>
         <BentoCard span={5} title="Typical rounds">

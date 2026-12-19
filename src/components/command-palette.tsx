@@ -5,15 +5,15 @@ import { CornerDownLeft, Search } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { bare } from "@/components/sidebar";
 
-type Cmd = { label: string; hint?: string; href?: string; run?: () => void };
+type Cmd = { label: string; kw?: string; hint?: string; href?: string; run?: () => void };
 const TABS = [["overview", "Overview"], ["topics", "Topics"], ["leetcode", "LeetCode"], ["codeforces", "Codeforces"], ["github", "GitHub & projects"], ["practice", "Aptitude & interviews"], ["consistency", "Consistency"]];
 const PAGES: Cmd[] = [
   { label: "Dashboard", href: "/dashboard" }, { label: "Analytics", href: "/analytics" },
-  ...TABS.map(([k, l]) => ({ label: `Analytics: ${l}`, href: `/analytics?tab=${k}` })),
-  { label: "Coach", href: "/coach" }, { label: "Companies", href: "/companies" }, { label: "Contests", href: "/contests" },
-  { label: "Practice next", href: "/practice-next" }, { label: "Compare", href: "/compare" }, { label: "Leaderboard", href: "/leaderboard" },
-  { label: "Placement report", hint: "printable PDF", href: "/report" }, { label: "DSA", href: "/dsa" }, { label: "Aptitude", href: "/aptitude" },
-  { label: "Mock interviews", href: "/interviews" }, { label: "Log solves", href: "/log" }, { label: "Goals", href: "/goals" }, { label: "Projects", href: "/projects" },
+  ...TABS.map(([k, l]) => ({ label: `Analytics: ${l}`, kw: k === "github" ? "github repos commits" : k === "practice" ? "quiz interview" : "", href: `/analytics?tab=${k}` })),
+  { label: "Coach", kw: "ai gemini plan chat", href: "/coach" }, { label: "Companies", kw: "target interview google amazon", href: "/companies" }, { label: "Contests", kw: "codeforces leetcode code", href: "/contests" },
+  { label: "Practice next", kw: "recommend problems leetcode code", href: "/practice-next" }, { label: "Compare", href: "/compare" }, { label: "Leaderboard", href: "/leaderboard" },
+  { label: "Placement report", hint: "printable PDF", href: "/report" }, { label: "DSA", kw: "code coding problems leetcode practice", href: "/dsa" }, { label: "Aptitude", kw: "quiz quant reasoning test", href: "/aptitude" },
+  { label: "Mock interviews", kw: "interview mock hr", href: "/interviews" }, { label: "Log solves", kw: "add problem code submit", href: "/log" }, { label: "Goals", kw: "plan todo targets", href: "/goals" }, { label: "Projects", kw: "github repos portfolio", href: "/projects" },
   { label: "Profile", href: "/profile" }, { label: "Settings", href: "/settings" }, { label: "Connected accounts", hint: "LeetCode, Codeforces, GitHub", href: "/onboarding" },
 ];
 
@@ -47,7 +47,7 @@ export function CommandPalette({ userId }: { userId: string }) {
   const results = useMemo(() => {
     const k = q.trim().toLowerCase().replace(/\s+/g, "");
     if (!k) return cmds;
-    return cmds.map((c) => [c, score(k, c.label.replace(/\s+/g, ""))] as const).filter(([, s]) => s !== null).sort((a, b) => a[1]! - b[1]!).map(([c]) => c);
+    return cmds.map((c) => [c, [score(k, c.label.replace(/\s+/g, "")), ...(c.kw?.split(" ") ?? []).map((w) => { const s = score(k, w); return s === null ? null : s + 20; })].reduce<number | null>((m, s) => (s === null ? m : m === null ? s : Math.min(m, s)), null)] as const).filter(([, s]) => s !== null).sort((a, b) => a[1]! - b[1]!).map(([c]) => c);
   }, [q, cmds]);
 
   useEffect(() => {

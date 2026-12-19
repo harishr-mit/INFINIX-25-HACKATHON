@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getUnified } from "@/lib/analytics/unified";
-import { chat, generatePlan } from "@/lib/ai/coach";
+import { chat, generatePlan, setCachedPlan } from "@/lib/ai/coach";
 
 // shortcut: in-memory per-instance limiter (10/min/user); use a shared store if deployed multi-instance.
 const hits = new Map<string, number[]>();
@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   const [u, { data: me }] = await Promise.all([getUnified(), sb.from("profiles").select("target_companies").eq("id", user.id).single()]);
   const targets = (me?.target_companies as string[] | null) ?? [];
-  if (body.plan) return NextResponse.json({ plan: await generatePlan(u, targets) });
+  if (body.plan) { const plan = await generatePlan(u, targets); setCachedPlan(user.id, plan); return NextResponse.json({ plan }); }
   const message = typeof body.message === "string" ? body.message.trim() : "";
   if (!message) return NextResponse.json({ error: "Empty message" }, { status: 400 });
   return NextResponse.json(await chat(u, targets, message));

@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AlertTriangle, Send, Sparkles, Wand2 } from "lucide-react";
 import type { CoachPlan } from "@/lib/ai/coach";
 
@@ -15,9 +15,9 @@ function Md({ text }: { text: string }) {
   return <div className="space-y-2 text-sm leading-relaxed">{out}</div>;
 }
 
-const Badge = ({ src }: { src: string }) => <span className="rounded-full border border-white/15 px-2 py-0.5 text-xs text-muted-foreground">{src === "gemini" ? "Powered by Gemini" : "offline mode"}</span>;
+const Badge = ({ src }: { src: string }) => <span className="rounded-full border border-white/15 px-2 py-0.5 text-xs text-muted-foreground">{src === "gemini" ? "Gemini" : "Quick plan"}</span>;
 
-export function CoachBoard({ initialPlan, fix, readiness }: { initialPlan: CoachPlan; fix: Fix[]; readiness: ReactNode }) {
+export function CoachBoard({ initialPlan, auto, fix, readiness }: { initialPlan: CoachPlan; auto: boolean; fix: Fix[]; readiness: ReactNode }) {
   const [plan, setPlan] = useState(initialPlan);
   const [busy, setBusy] = useState(false);
   const [msgs, setMsgs] = useState<{ role: "me" | "ai"; text: string; src?: string }[]>([]);
@@ -31,6 +31,8 @@ export function CoachBoard({ initialPlan, fix, readiness }: { initialPlan: Coach
     return j;
   };
   const generate = async () => { setBusy(true); try { setPlan((await post({ plan: true })).plan); } catch (e) { setMsgs((m) => [...m, { role: "ai", text: (e as Error).message }]); } setBusy(false); };
+  const started = useRef(false);
+  useEffect(() => { if (auto && !started.current) { started.current = true; void generate(); } });
   const ask = async (text: string) => {
     if (!text.trim() || thinking) return;
     setMsgs((m) => [...m, { role: "me", text }]); setQ(""); setThinking(true);
@@ -48,7 +50,7 @@ export function CoachBoard({ initialPlan, fix, readiness }: { initialPlan: Coach
           <p className="mt-1 text-sm text-muted-foreground">{plan.summary}</p>
         </div>
         <button onClick={generate} disabled={busy} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:opacity-90 disabled:opacity-60">
-          <Sparkles className={`size-4 ${busy ? "animate-pulse" : ""}`} />{busy ? "Thinking..." : "Generate my plan"}
+          <Sparkles className={`size-4 ${busy ? "animate-pulse" : ""}`} />{busy ? "Thinking..." : "Regenerate plan"}
         </button>
       </section>
 
@@ -56,7 +58,9 @@ export function CoachBoard({ initialPlan, fix, readiness }: { initialPlan: Coach
         <div className="flex gap-2 rounded-xl border border-warning/40 bg-warning/10 p-3 text-sm"><AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" /><ul className="space-y-1">{plan.warnings.map((w, i) => <li key={i}>{w}</li>)}</ul></div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="relative">
+      {busy && <div className="absolute inset-0 z-10 grid place-items-center rounded-xl bg-background/50 backdrop-blur-[2px]"><span className="glass flex items-center gap-2 px-4 py-2 text-sm"><Sparkles className="size-4 animate-pulse text-primary" />Coach is thinking…</span></div>}
+      <div className={`grid gap-4 lg:grid-cols-3 ${busy ? "animate-pulse" : ""}`}>
         <section className="glass fade-up p-4 lg:col-span-1">
           <h3 className="mb-3 flex items-center gap-2 text-sm font-medium text-muted-foreground"><Wand2 className="size-4 text-primary" />What should I fix next?</h3>
           <ol className="space-y-3">
@@ -80,6 +84,7 @@ export function CoachBoard({ initialPlan, fix, readiness }: { initialPlan: Coach
             </div>
           ))}
         </section>
+      </div>
       </div>
 
       <section className="glass fade-up p-4">
