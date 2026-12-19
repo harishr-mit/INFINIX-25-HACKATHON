@@ -95,7 +95,7 @@ export function buildUnified(handles: Handles, platforms: Unified["platforms"], 
   const breadth = topics.filter((t) => t.total >= 3).length;
   const dsaHas = !!lc || accepted.size + ds.manual.length > 0;
   const dsa = dsaHas ? 0.8 * sat(wsum + bw, 250) + 0.2 * (100 * breadth) / CANON_TOPICS.length : 0;
-  const dsaDetail = dsaHas ? `${(lc?.solved.all ?? 0) + accepted.size + ds.manual.length} solved (${easy}E/${medium}M/${hard}H), ${breadth}/${CANON_TOPICS.length} topics with 3+ solves${lc ? "" : ". Connect LeetCode"}` : "Nothing solved yet. Connect LeetCode or solve a built-in problem";
+  const dsaDetail = dsaHas ? `${(lc?.solved.all ?? 0) + accepted.size + ds.manual.length} solved (${(lc?.solved.easy ?? 0) + bi.easy}E/${(lc?.solved.medium ?? 0) + bi.medium}M/${(lc?.solved.hard ?? 0) + bi.hard}H), ${breadth}/${CANON_TOPICS.length} topics with 3+ solves${lc ? "" : ". Connect LeetCode"}` : "Nothing solved yet. Connect LeetCode or solve a built-in problem";
   const rating = cf?.rating ?? null;
   const cpScore = cf
     ? rating ? 0.7 * clamp(((rating - 800) / 1200) * 100) + 0.3 * clamp((cf.contests / 15) * 100) : sat(cf.solved, 60)
@@ -133,7 +133,7 @@ function buildInsights(c: Pick<Unified, "topics" | "calendar" | "totals" | "plat
   const dsaSlug = new Map(c.builtin.ds.topics.flatMap((t) => { const k = canonTopic(t.slug) ?? canonTopic(t.name); return k && t.area === "dsa" ? [[k, t.slug] as const] : []; }));
   const hrefOf = (slug: string) => (dsaSlug.has(slug) ? `/dsa/${dsaSlug.get(slug)}` : "/analytics?tab=coding");
 
-  const top = [...topics].sort((a, b) => b.total - a.total)[0];
+  const top = [...topics].filter((t) => t.slug !== "implementation").sort((a, b) => b.total - a.total)[0];
   const core = topics.filter((t) => CORE.includes(t.slug)).sort((a, b) => a.total - b.total)[0];
   if (top && top.total > 0 && core && core.slug !== top.slug && core.total < top.total * 0.5) {
     out.push({ kind: "weakness", text: `${core.name}: ${core.total} solved vs ${top.total} in ${top.name}, your biggest gap`, href: hrefOf(core.slug) });
