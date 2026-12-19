@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CalendarCheck, Flame, Lightbulb, ListChecks, Target, TrendingDown, TrendingUp, Trophy } from "lucide-react";
+import { CalendarCheck, CalendarRange, Flame, Lightbulb, ListChecks, Target, TrendingDown, TrendingUp, Trophy } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { dayKey } from "@/lib/analytics/streak";
 import { CANON_TOPICS, canonTopic } from "@/lib/analytics/topics";
 import { getUnified } from "@/lib/analytics/unified";
 import { BentoCard, BentoGrid, PageShell, Ring, StatCard } from "@/components/kit";
-import { BuiltinCard, CodeforcesCard, CoachTeaser, ConnectCard, GitHubCard, LeetCodeCard } from "@/components/dashboard/cards";
+import { BuiltinCard, CodeforcesCard, CoachTeaser, ConnectCard, GitHubCard, LeetCodeCard, WeeklyCard } from "@/components/dashboard/cards";
+import { LineC } from "@/components/analytics/charts";
 import { UnifiedHeatmap } from "@/components/dashboard/heatmap";
 
 export const metadata = { title: "Dashboard | PlacePrep" };
@@ -71,6 +72,12 @@ export default async function Dashboard() {
         {p.codeforces ? <CodeforcesCard r={p.codeforces} /> : <ConnectCard platform="codeforces" text="Track your rating curve, rank and tag-wise solves." />}
         {p.github ? <GitHubCard r={p.github} contributions={t.contributions} /> : <ConnectCard platform="github" text="Show contributions, top languages and stars." />}
         <BuiltinCard quizzes={t.quizzes} interviews={t.interviews} solved={b.metrics.solved} projects={b.projects.length} />
+
+        <BentoCard span={7} title="Readiness over time (estimated)" icon={TrendingUp}>
+          {u.readinessTrend.length >= 2 ? <LineC data={u.readinessTrend.map((m) => ({ x: m.month, y: m.readiness }))} name="Readiness" domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} height={210} /> : <p className="text-sm text-muted-foreground">Not enough history yet. Keep practising and connect a platform to see the curve.</p>}
+          <p className="mt-2 text-[11px] text-muted-foreground">Estimated: month-end snapshots rebuilt from your activity calendar, rating history, quizzes and interviews. The last point is today&apos;s score.</p>
+        </BentoCard>
+        <BentoCard span={5} title="This week vs last week" icon={CalendarRange}><WeeklyCard {...u.weekly} /></BentoCard>
 
         <BentoCard span={12} title="Activity across everything, last 12 months" icon={CalendarCheck}><UnifiedHeatmap days={u.calendar} /></BentoCard>
 

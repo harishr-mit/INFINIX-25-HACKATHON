@@ -1,7 +1,7 @@
 import { Activity, Award, BarChart3, Code2, Flame, GitBranch, GitPullRequest, Globe, History, Languages, ListChecks, Medal, Star, Target, TrendingUp, Trophy } from "lucide-react";
 import { BentoGrid, Ring, StatCard } from "@/components/kit";
 import { ColsC, DonutC, LineC } from "@/components/analytics/charts";
-import { BarList, CalHeat, NoData, Panel, fmtDate, pct, sum } from "@/components/analytics/parts";
+import { BarList, CalHeat, NoData, Panel, fmtDate, niceAxis, pct, sum } from "@/components/analytics/parts";
 import type { Ctx } from "./ctx";
 
 const DIFF = [["easy", "Easy", "var(--chart-3)"], ["medium", "Medium", "var(--chart-4)"], ["hard", "Hard", "var(--chart-5)"]] as const;
@@ -52,7 +52,7 @@ export function LeetCode({ u }: Ctx) {
 
       <Panel span={7} title="Contest rating history" icon={TrendingUp}
         caption={lc.contestHistory.length ? `Peak ${Math.max(...hist.map((h) => h.y))}, now ${hist[hist.length - 1].y}${lc.contest?.topPercentage ? `, top ${lc.contest.topPercentage}% globally` : ""}.` : undefined}>
-        {hist.length ? <LineC data={hist} name="Rating" color="var(--chart-4)" /> : <NoData text="No contests attended yet" />}
+        {hist.length ? <LineC data={hist} name="Rating" color="var(--chart-4)" {...niceAxis(hist.map((h) => h.y))} /> : <NoData text="No contests attended yet" />}
       </Panel>
       <Panel span={5} title="Recent accepted" icon={History} caption={lc.recentAc[0] ? `Latest AC: ${lc.recentAc[0].title}.` : undefined}>
         {lc.recentAc.length ? (
@@ -85,7 +85,7 @@ export function Codeforces({ u }: Ctx) {
   const cf = u.platforms.codeforces?.data;
   if (!cf) return <BentoGrid><Panel span={12} title="Codeforces" icon={Code2} empty="Codeforces" /></BentoGrid>;
   const hist = cf.ratingHistory.map((r) => ({ x: new Date(r.ts * 1000).toLocaleDateString("en-GB", { month: "short", year: "2-digit" }), y: r.newRating, label: `${r.name} (${r.delta >= 0 ? "+" : ""}${r.delta})` }));
-  const top = Math.max(cf.maxRating ?? 0, ...hist.map((h) => h.y), 1300) + 100, bottom = Math.max(0, Math.min(...hist.map((h) => h.y), 1200) - 200);
+  const ax = niceAxis(hist.map((h) => h.y), 200, [cf.maxRating ?? 0, 1200, 1400]), [bottom, top] = ax.domain;
   const bands = BANDS.map(([lo, , color], i) => ({ from: lo, to: BANDS[i + 1]?.[0] ?? top, color })).filter((b) => b.to > bottom && b.from < top);
   const rated = cf.solvedByRating.filter((r) => r.rating > 0).map((r) => ({ name: String(r.rating), value: r.solved, color: bandColor(r.rating) }));
   const unrated = cf.solvedByRating.find((r) => r.rating === 0)?.solved ?? 0;
@@ -104,7 +104,7 @@ export function Codeforces({ u }: Ctx) {
       </div>
 
       <Panel span={8} title="Rating history" icon={TrendingUp} caption={hist.length ? `${cf.rank ?? "Unrated"}${cf.maxRating ? `, peak ${cf.maxRating}` : ""}; biggest jump +${cf.maxUp ?? 0}, biggest drop ${cf.maxDown ?? 0}.` : undefined}>
-        {hist.length ? <LineC data={hist} name="Rating" color="var(--chart-6)" bands={bands} domain={[bottom, top]} height={280} /> : <NoData text="No rated contests yet" />}
+        {hist.length ? <LineC data={hist} name="Rating" color="var(--chart-6)" bands={bands} domain={ax.domain} ticks={ax.ticks} height={280} /> : <NoData text="No rated contests yet" />}
       </Panel>
       <Panel span={4} title="Contest stats" icon={Flame} caption="Rating moves per contest.">
         <dl className="grid grid-cols-2 gap-2 text-center text-sm">

@@ -18,12 +18,39 @@ export type Unified = {
   totals: { solved: number; easy: number; medium: number; hard: number; contributions: number; contests: number; interviews: number; quizzes: number; activeDays: number; currentStreak: number; longestStreak: number };
   platforms: { leetcode: PlatformResult<LeetCodeStats> | null; codeforces: PlatformResult<CodeforcesStats> | null; github: PlatformResult<GitHubStats> | null };
   handles: Handles; builtin: Builtin; insights: Insight[];
+  /** ESTIMATED readiness at each month end (activity-driven parts recomputed from calendars, rating history and dated quizzes/interviews). Last point = current readiness. */
+  readinessTrend: { month: string; readiness: number }[];
+  /** Last 7 days vs the 7 before. */
+  weekly: { thisWeek: WeekStats; lastWeek: WeekStats };
 };
+export type WeekStats = { solves: number; activeDays: number; contributions: number; quizzes: number; quizAccuracy: number | null; interviews: number };
 
 const clamp = (x: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, x));
 const sat = (x: number, k: number) => 100 * (1 - Math.exp(-Math.max(0, x) / k)); // saturating curve, 0 -> 0
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const CORE = ["arrays", "strings", "hashing", "binary-search", "trees", "graphs", "dp", "greedy"];
+
+type ScoreIn = {
+  wTotal: number; breadth: number; cf: { rating: number | null; contests: number; solved: number } | null; lcRating: number | null;
+  gh: { repos: number; stars: number; langs: number } | null; contribs: number; nb: number;
+  quizzes: number; qAcc: number; ivCount: number; ivAvg: number; act90: number; streak: number;
+};
+/** The six 0-100 scores (unrounded), shared by the live breakdown and the estimated monthly trend so they cannot drift apart. */
+function scoreParts(i: ScoreIn, dsaHas: boolean) {
+  const dsa = dsaHas ? 0.8 * sat(i.wTotal, 1000) + 0.2 * (100 * i.breadth) / CANON_TOPICS.length : 0;
+  const cp = i.cf
+    ? i.cf.rating ? 0.7 * clamp(((i.cf.rating - 800) / 1600) * 100) + 0.3 * clamp((i.cf.contests / 30) * 100) : sat(i.cf.solved, 60)
+    : i.lcRating ? clamp(((i.lcRating - 1200) / 1000) * 100) * 0.8 : 0;
+  const ghScore = i.gh ? 0.35 * sat(i.contribs, 1000) + 0.25 * sat(i.gh.repos, 15) + 0.15 * sat(i.gh.stars, 60) + 0.25 * clamp((i.gh.langs / 10) * 100) : 0;
+  const bp = sat(i.nb, 3);
+  const projects = i.gh && i.nb ? 0.7 * ghScore + 0.3 * bp : i.gh ? ghScore : bp;
+  const aptitude = i.quizzes ? i.qAcc * (0.5 + 0.5 * Math.min(1, i.quizzes / 8)) : 0;
+  const interviews = i.ivCount ? clamp(i.ivAvg * 20) * (0.6 + 0.4 * Math.min(1, i.ivCount / 3)) : 0;
+  const consistency = 0.6 * clamp((i.act90 / 60) * 100) + 0.4 * clamp((i.streak / 30) * 100);
+  return { dsa, cp, projects, aptitude, interviews, consistency };
+}
+const WEIGHT = { dsa: 0.28, cp: 0.14, projects: 0.14, aptitude: 0.14, interviews: 0.12, consistency: 0.18 };
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 async function load(userId?: string) {
   const sb = userId ? createAdmin() : await createClient();
@@ -97,38 +124,75 @@ export function buildUnified(handles: Handles, platforms: Unified["platforms"], 
   // breakdown
   const wsum = lc ? lc.solved.easy + 2 * lc.solved.medium + 3 * lc.solved.hard : 0;
   const bw = bi.easy + 2 * bi.medium + 3 * bi.hard;
-  const breadth = topics.filter((t) => t.total >= 3).length;
+  const breadth = topics.filter((t) => t.total >= 5).length;
   const dsaHas = !!lc || accepted.size + ds.manual.length > 0;
-  const dsa = dsaHas ? 0.8 * sat(wsum + bw, 250) + 0.2 * (100 * breadth) / CANON_TOPICS.length : 0;
-  const dsaDetail = dsaHas ? `${(lc?.solved.all ?? 0) + accepted.size + ds.manual.length} solved (${(lc?.solved.easy ?? 0) + bi.easy}E/${(lc?.solved.medium ?? 0) + bi.medium}M/${(lc?.solved.hard ?? 0) + bi.hard}H), ${breadth}/${CANON_TOPICS.length} topics with 3+ solves${lc ? "" : ". Connect LeetCode"}` : "Nothing solved yet. Connect LeetCode or solve a built-in problem";
+  const dsaDetail = dsaHas ? `${(lc?.solved.all ?? 0) + accepted.size + ds.manual.length} solved (${(lc?.solved.easy ?? 0) + bi.easy}E/${(lc?.solved.medium ?? 0) + bi.medium}M/${(lc?.solved.hard ?? 0) + bi.hard}H), ${breadth}/${CANON_TOPICS.length} topics with 5+ solves${lc ? "" : ". Connect LeetCode"}` : "Nothing solved yet. Connect LeetCode or solve a built-in problem";
   const rating = cf?.rating ?? null;
-  const cpScore = cf
-    ? rating ? 0.7 * clamp(((rating - 800) / 1200) * 100) + 0.3 * clamp((cf.contests / 15) * 100) : sat(cf.solved, 60)
-    : lc?.contest?.rating ? clamp(((lc.contest.rating - 1200) / 1000) * 100) * 0.8 : 0;
   const cpDetail = cf ? `Rating ${rating ?? "unrated"}${cf.rank ? ` (${cf.rank})` : ""}, ${cf.contests} contests, ${cf.solved} solved` : lc?.contest?.rating ? `LeetCode contest rating ${Math.round(lc.contest.rating)}. Connect Codeforces for more` : "Connect Codeforces to score contest skill";
   const nb = builtin.projects.length;
-  const ghScore = gh ? 0.35 * sat(totals.contributions, 400) + 0.25 * sat(gh.repos.length, 8) + 0.15 * sat(gh.stars, 20) + 0.25 * clamp((gh.languages.length / 5) * 100) : 0;
-  const bpScore = sat(nb, 3);
-  const projects = gh && nb ? 0.7 * ghScore + 0.3 * bpScore : gh ? ghScore : bpScore;
   const projDetail = [gh ? `${totals.contributions} contributions, ${gh.repos.length} repos, ${gh.stars} stars, ${gh.languages.length} languages` : "Connect GitHub", nb ? `${nb} built-in ${nb === 1 ? "project" : "projects"}` : ""].filter(Boolean).join("; ");
   const qTotal = ds.attempts.reduce((s, a) => s + a.total, 0);
   const qAcc = qTotal ? (100 * ds.attempts.reduce((s, a) => s + a.score, 0)) / qTotal : 0;
-  const aptitude = ds.attempts.length ? qAcc * (0.5 + 0.5 * Math.min(1, ds.attempts.length / 8)) : 0;
   const iv = interviewSummary(ds);
-  const interviews = iv.count ? clamp(iv.average * 20) * (0.6 + 0.4 * Math.min(1, iv.count / 3)) : 0;
   const act90 = calendar.slice(-90).filter((d) => d.total > 0).length;
-  const consistency = 0.6 * clamp((act90 / 45) * 100) + 0.4 * clamp((st.current / 14) * 100);
+  const ghIn = gh ? { repos: gh.repos.length, stars: gh.stars, langs: gh.languages.length } : null;
+  const sc = scoreParts({
+    wTotal: wsum + bw, breadth, cf: cf ? { rating, contests: cf.contests, solved: cf.solved } : null, lcRating: lc?.contest?.rating ?? null,
+    gh: ghIn, contribs: totals.contributions, nb, quizzes: ds.attempts.length, qAcc, ivCount: iv.count, ivAvg: iv.average, act90, streak: st.current,
+  }, dsaHas);
   const breakdown: Unified["breakdown"] = [
-    { key: "dsa", label: "DSA", score: dsa, weight: 0.28, detail: dsaDetail },
-    { key: "cp", label: "Competitive programming", score: cpScore, weight: 0.14, detail: cpDetail },
-    { key: "projects", label: "Projects & GitHub", score: projects, weight: 0.14, detail: projDetail },
-    { key: "aptitude", label: "Aptitude", score: aptitude, weight: 0.14, detail: ds.attempts.length ? `${Math.round(qAcc)}% accuracy over ${ds.attempts.length} quizzes` : "No quizzes yet. Take an aptitude quiz" },
-    { key: "interviews", label: "Mock interviews", score: interviews, weight: 0.12, detail: iv.count ? `${iv.count} completed, average ${iv.average}/5` : "No scored mock interviews yet. Book one" },
-    { key: "consistency", label: "Consistency", score: consistency, weight: 0.18, detail: `${act90} active days in the last 90, current streak ${st.current}` },
+    { key: "dsa", label: "DSA", score: sc.dsa, weight: WEIGHT.dsa, detail: dsaDetail },
+    { key: "cp", label: "Competitive programming", score: sc.cp, weight: WEIGHT.cp, detail: cpDetail },
+    { key: "projects", label: "Projects & GitHub", score: sc.projects, weight: WEIGHT.projects, detail: projDetail },
+    { key: "aptitude", label: "Aptitude", score: sc.aptitude, weight: WEIGHT.aptitude, detail: ds.attempts.length ? `${Math.round(qAcc)}% accuracy over ${ds.attempts.length} quizzes` : "No quizzes yet. Take an aptitude quiz" },
+    { key: "interviews", label: "Mock interviews", score: sc.interviews, weight: WEIGHT.interviews, detail: iv.count ? `${iv.count} completed, average ${iv.average}/5` : "No scored mock interviews yet. Book one" },
+    { key: "consistency", label: "Consistency", score: sc.consistency, weight: WEIGHT.consistency, detail: `${act90} active days in the last 90, current streak ${st.current}` },
   ].map((x) => ({ ...x, score: Math.round(clamp(x.score)) })) as Unified["breakdown"];
   const readiness = Math.round(breakdown.reduce((s, x) => s + x.score * x.weight, 0));
 
-  return { readiness, breakdown, topics, calendar, totals, platforms, handles, builtin, insights: buildInsights({ topics, calendar, totals, platforms, builtin, handles, today }) };
+  // estimated trend: month-end snapshots. shortcut: solves before the 365-day calendar are assumed constant (base), per-day solves = calendar actions; refine if platforms expose dated solves
+  const solveAct = (d: DayAll) => d.leetcode + d.codeforces + d.builtin;
+  const cumAll = calendar.reduce((s, d) => s + solveAct(d), 0), base = Math.max(0, totals.solved - cumAll);
+  const trend: Unified["readinessTrend"] = [];
+  for (let k = 11; k >= 0; k--) {
+    const last = k === 0;
+    const cut = last ? dayKey(today) : dayKey(new Date(today.getFullYear(), today.getMonth() - k + 1, 0, 12));
+    const upto = calendar.filter((d) => d.date <= cut);
+    const frac = cumAll + base ? (base + upto.reduce((s, d) => s + solveAct(d), 0)) / (base + cumAll) : 1;
+    const cutMs = new Date(cut + "T23:59:59").getTime() / 1000;
+    const ch = cf?.ratingHistory.filter((r) => r.ts <= cutMs) ?? [];
+    const lh = lc?.contestHistory.filter((r) => r.ts <= cutMs) ?? [];
+    const dsAt = { ...ds, attempts: ds.attempts.filter((a) => dayKey(a.created_at) <= cut), interviews: ds.interviews.filter((i) => dayKey(i.at) <= cut) };
+    const q = dsAt.attempts.reduce((s, a) => s + a.total, 0), ivAt = interviewSummary(dsAt);
+    const win = upto.slice(-90), days = Array.from(win, (d) => d.total > 0), stAt = streaks(upto.filter((d) => d.total > 0).map((d) => d.date), new Date(cut + "T12:00:00"));
+    const hasDsa = (wsum + bw) * frac > 0;
+    const part = scoreParts({
+      wTotal: (wsum + bw) * frac, breadth: topics.filter((t) => t.total * frac >= 5).length,
+      cf: cf ? { rating: ch.length ? ch[ch.length - 1].newRating : null, contests: ch.length, solved: cf.solved * frac } : null, lcRating: lh.length ? lh[lh.length - 1].rating : null,
+      gh: ghIn, contribs: last ? totals.contributions : upto.reduce((s, d) => s + d.github, 0), nb,
+      quizzes: dsAt.attempts.length, qAcc: q ? (100 * dsAt.attempts.reduce((s, a) => s + a.score, 0)) / q : 0, ivCount: ivAt.count, ivAvg: ivAt.average,
+      act90: (days.filter(Boolean).length / Math.max(1, days.length)) * 90, streak: stAt.current,
+    }, hasDsa);
+    const r = last ? readiness : Math.round(Object.entries(WEIGHT).reduce((s, [key, w]) => s + Math.round(clamp(part[key as keyof typeof part])) * w, 0));
+    trend.push({ month: `${MON[+cut.slice(5, 7) - 1]} ${cut.slice(2, 4)}`, readiness: r });
+  }
+  const first = trend.findIndex((x) => x.readiness > 0);
+  const readinessTrend = trend.slice(Math.max(0, Math.min(first < 0 ? trend.length - 1 : first, trend.length - 2)));
+
+  // this week vs last week (7-day windows ending today)
+  const wk = (keys: string[]): WeekStats => {
+    const set = new Set(keys), days = calendar.filter((d) => set.has(d.date)), inW = (t: string) => set.has(dayKey(t));
+    const at = ds.attempts.filter((a) => inW(a.created_at)), tot = at.reduce((s, a) => s + a.total, 0);
+    return {
+      solves: days.reduce((s, d) => s + d.leetcode + d.codeforces, 0) + ds.submissions.filter((x) => x.status === "accepted" && inW(x.created_at)).length + ds.manual.filter((m) => inW(m.solved_at)).length,
+      activeDays: days.filter((d) => d.total > 0).length, contributions: days.reduce((s, d) => s + d.github, 0), quizzes: at.length,
+      quizAccuracy: tot ? Math.round((100 * at.reduce((s, a) => s + a.score, 0)) / tot) : null, interviews: ds.interviews.filter((i) => i.status === "completed" && inW(i.at)).length,
+    };
+  };
+  const k14 = lastDays(14, today);
+  const weekly = { thisWeek: wk(k14.slice(7)), lastWeek: wk(k14.slice(0, 7)) };
+
+  return { readiness, breakdown, topics, calendar, totals, platforms, handles, builtin, insights: buildInsights({ topics, calendar, totals, platforms, builtin, handles, today }), readinessTrend, weekly };
 }
 
 function buildInsights(c: Pick<Unified, "topics" | "calendar" | "totals" | "platforms" | "builtin" | "handles"> & { today: Date }): Insight[] {

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, Link2, Plus, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, Link2, Minus, Plus, Sparkles } from "lucide-react";
 import { AnimatedNumber, PlatformBadge, Sparkline, platformColor, type Platform } from "@/components/kit";
 import type { PlatformResult } from "@/lib/integrations";
 import type { CodeforcesStats, GitHubStats, LeetCodeStats } from "@/lib/integrations";
@@ -91,5 +91,34 @@ export function CoachTeaser() {
         <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">Open coach<ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" /></span>
       </div>
     </Link>
+  );
+}
+
+type Week = { solves: number; activeDays: number; contributions: number; quizzes: number; quizAccuracy: number | null; interviews: number };
+function Delta({ now, prev, unit = "" }: { now: number | null; prev: number | null; unit?: string }) {
+  if (now === null || prev === null) return <span className="text-xs text-muted-foreground">no comparison</span>;
+  const d = now - prev, Icon = d > 0 ? ArrowUp : d < 0 ? ArrowDown : Minus;
+  return <span className={`inline-flex items-center gap-0.5 text-xs tabular-nums ${d > 0 ? "text-success" : d < 0 ? "text-destructive" : "text-muted-foreground"}`}><Icon className="size-3" />{d > 0 ? "+" : ""}{d}{unit}</span>;
+}
+/** Last 7 days vs the 7 before: arrows + deltas. */
+export function WeeklyCard({ thisWeek: a, lastWeek: b }: { thisWeek: Week; lastWeek: Week }) {
+  const rows: { label: string; now: number | null; prev: number | null; unit?: string }[] = [
+    { label: "Solves & submissions", now: a.solves, prev: b.solves }, { label: "Active days", now: a.activeDays, prev: b.activeDays },
+    { label: "GitHub contributions", now: a.contributions, prev: b.contributions },
+    { label: "Quiz accuracy", now: a.quizAccuracy, prev: b.quizAccuracy, unit: "%" }, { label: "Mock interviews", now: a.interviews, prev: b.interviews },
+  ];
+  const quiet = rows.every((r) => !r.now && !r.prev);
+  return (
+    <div>
+      <ul className="divide-y divide-white/8">
+        {rows.map((r) => (
+          <li key={r.label} className="flex items-center justify-between gap-3 py-2 text-sm">
+            <span className="text-muted-foreground">{r.label}</span>
+            <span className="flex items-center gap-3"><span className="font-medium tabular-nums">{r.now === null ? "n/a" : `${r.now}${r.unit ?? ""}`}</span><Delta now={r.now} prev={r.prev} unit={r.unit} /></span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-[11px] text-muted-foreground">{quiet ? "Nothing in the last 14 days. One solve starts your week." : "Last 7 days vs the 7 before."}</p>
+    </div>
   );
 }

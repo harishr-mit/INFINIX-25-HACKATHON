@@ -37,8 +37,8 @@ export function canonTopic(tag: string): string | null {
   return LOOKUP.get(k) ?? null;
 }
 
-/** Diminishing returns: 0 solved = 0, 25 = 63, 50 = 86, 100 = 98. */
-export const topicScore = (total: number, k = 25) => Math.round(100 * (1 - Math.exp(-Math.max(0, total) / k)));
+/** Diminishing returns, deliberately stingy so strong students still differ: 0 solved = 0, 25 = 32, 50 = 54, 100 = 78, 150 = 90. */
+export const topicScore = (total: number, k = 65) => Math.round(100 * (1 - Math.exp(-Math.max(0, total) / k)));
 
 /** Tags of one problem overlap (tree + binary-tree, dfs + bfs + graph), so several tags of one platform in the same topic count as max + half the rest, not the sum. */
 export const mergeTagCounts = (counts: number[]) => { const m = Math.max(0, ...counts); return m + 0.5 * (counts.reduce((a, b) => a + b, 0) - m); };

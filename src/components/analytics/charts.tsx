@@ -10,8 +10,8 @@ const tip = { contentStyle: { background: SURFACE, border: "1px solid oklch(1 0 
 type Row = Record<string, string | number | null | undefined>;
 
 /** Line/area over x labels. bands = coloured y-ranges (e.g. Codeforces rank colours). Row.label (optional) is shown as the tooltip heading. */
-export function LineC({ data, x = "x", y = "y", name, color = PALETTE[0], domain, bands, height = 240, area = true }: {
-  data: Row[]; x?: string; y?: string; name: string; color?: string; domain?: [number | "auto", number | "auto"]; bands?: { from: number; to: number; color: string; label?: string }[]; height?: number; area?: boolean;
+export function LineC({ data, x = "x", y = "y", name, color = PALETTE[0], domain, ticks, bands, height = 240, area = true }: {
+  data: Row[]; x?: string; y?: string; name: string; color?: string; domain?: [number | "auto", number | "auto"]; ticks?: number[]; bands?: { from: number; to: number; color: string; label?: string }[]; height?: number; area?: boolean;
 }) {
   const id = `lc${name.replace(/\W/g, "")}`;
   const Chart = area ? AreaChart : LineChart;
@@ -20,7 +20,7 @@ export function LineC({ data, x = "x", y = "y", name, color = PALETTE[0], domain
       <Chart data={data} margin={{ left: -12, right: 10, top: 8 }}>
         <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={color} stopOpacity={0.3} /><stop offset="100%" stopColor={color} stopOpacity={0} /></linearGradient></defs>
         <CartesianGrid vertical={false} stroke={GRID} />
-        <XAxis dataKey={x} {...axis} minTickGap={28} /><YAxis domain={domain ?? ["auto", "auto"]} allowDecimals={false} {...axis} axisLine={false} />
+        <XAxis dataKey={x} {...axis} minTickGap={28} /><YAxis domain={domain ?? ["auto", "auto"]} ticks={ticks} allowDecimals={false} {...axis} axisLine={false} />
         {bands?.map((b) => <ReferenceArea key={b.from} y1={b.from} y2={b.to} fill={b.color} fillOpacity={0.1} stroke="none" ifOverflow="hidden" />)}
         <Tooltip {...tip} labelFormatter={(l, p) => String((p?.[0]?.payload as Row | undefined)?.label ?? l)} />
         {area

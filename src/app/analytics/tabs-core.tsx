@@ -43,7 +43,6 @@ export function Overview(c: Ctx) {
   const wd = weekdayData(cal), bestDay = best(wd);
   const ev = events(c), hours = Array.from({ length: 24 }, (_, h) => ({ name: hourLabel(h), value: ev.filter((t) => istHour(t) === h).length }));
   const peak = best(hours);
-  const mon = monthly(cal, "sum");
   const recent = sum(cal.slice(-30).map((d) => d.total)), prev = sum(cal.slice(-60, -30).map((d) => d.total));
   const bd = [...u.breakdown].sort((a, b) => b.score - a.score);
   const heat = cal.map((d) => ({ date: d.date, count: d.total }));
@@ -62,9 +61,9 @@ export function Overview(c: Ctx) {
       <Panel span={5} title="Readiness breakdown" icon={Radar} caption={bd.length ? `Strongest: ${bd[0].label} (${bd[0].score}). Weakest: ${bd[bd.length - 1].label} (${bd[bd.length - 1].score}).` : undefined}>
         <RadarC data={u.breakdown.map((b) => ({ label: b.label, value: b.score }))} />
       </Panel>
-      <Panel span={7} title="Cross-platform activity (last 12 months)" icon={TrendingUp}
-        caption={prev || recent ? `Last 30 days: ${recent} actions, ${prev ? `${recent >= prev ? "up" : "down"} ${Math.abs(pct(recent - prev, prev))}% vs the 30 before` : "no activity in the 30 before"}.` : "No activity logged in the last 60 days."}>
-        {mon.length ? <LineC data={mon.map((m) => ({ x: m.name, y: m.value }))} name="Actions" color="var(--chart-2)" /> : <NoData />}
+      <Panel span={7} title="Readiness over time (estimated)" icon={TrendingUp}
+        caption={u.readinessTrend.length >= 2 ? `Estimated from month-end snapshots of your activity, ratings, quizzes and interviews: ${u.readinessTrend[0].readiness} in ${u.readinessTrend[0].month}, ${u.readiness} now. Last 30 days: ${recent} actions${prev ? `, ${recent >= prev ? "up" : "down"} ${Math.abs(pct(recent - prev, prev))}% vs the 30 before` : ""}.` : "Not enough history for a trend yet."}>
+        {u.readinessTrend.length >= 2 ? <LineC data={u.readinessTrend.map((m) => ({ x: m.month, y: m.readiness }))} name="Readiness" color="var(--chart-2)" domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} /> : <NoData />}
       </Panel>
 
       <Panel span={12} title="Combined activity heatmap" icon={CalendarDays} caption={`${u.totals.activeDays} active days across LeetCode, Codeforces, GitHub and PlacePrep; longest streak ${u.totals.longestStreak} days.`}>

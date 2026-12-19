@@ -10,6 +10,14 @@ export const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 export const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
 export const dowOf = (date: string) => new Date(`${date}T00:00:00Z`).getUTCDay();
 export const fmtDate = (ts: number) => new Date(ts * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "2-digit" });
+/** Rounded y axis for rating charts: domain snaps to multiples of `step`, ticks every step (doubled until at most 7). Pass `extra` to force values into range. */
+export function niceAxis(values: number[], step = 200, extra: number[] = []) {
+  const all = [...values, ...extra], lo = Math.floor(Math.min(...all) / step) * step;
+  let hi = Math.ceil(Math.max(...all) / step) * step; if (hi === lo) hi += step;
+  let st = step; while ((hi - lo) / st > 7) st += step;
+  hi = lo + Math.ceil((hi - lo) / st) * st;
+  return { domain: [lo, hi] as [number, number], ticks: Array.from({ length: (hi - lo) / st + 1 }, (_, i) => lo + i * st) };
+}
 export const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
 /** Bento tile: title, chart/content, one-line computed "so what" caption. `empty` = source name → shows a Connect CTA instead of children. */
